@@ -435,12 +435,12 @@ p { line-height: 1.5; }
 
 .cloud-tournament-card {
   --art-blend-solid: #f8faff;
-  --art-blend-mid: rgba(248, 250, 255, .72);
-  --art-blend-soft: rgba(248, 250, 255, .28);
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
   align-items: center;
   min-height: 168px;
+  gap: 16px;
   overflow: hidden;
   isolation: isolate;
   padding: 18px 20px;
@@ -450,12 +450,12 @@ p { line-height: 1.5; }
 }
 
 .cloud-tournament-art {
-  position: absolute;
+  position: relative;
   z-index: 0;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 92%;
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background:
     radial-gradient(ellipse at 75% 30%, rgba(255, 255, 255, .36), transparent 34%),
@@ -465,24 +465,9 @@ p { line-height: 1.5; }
   background-size: cover;
 }
 
-.cloud-tournament-art-backdrop {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: blur(12px) brightness(.7);
-  opacity: .8;
-  transform: scale(1.12);
-  clip-path: polygon(168px 0, 100% 0, 100% 100%, 0 100%);
-  pointer-events: none;
-  user-select: none;
-}
-
 .cloud-tournament-art-image {
   position: absolute;
-  z-index: 1;
+  z-index: 0;
   inset: 0;
   display: block;
   width: 100%;
@@ -496,16 +481,9 @@ p { line-height: 1.5; }
 
 .cloud-tournament-art::after {
   position: absolute;
-  z-index: 2;
+  z-index: 1;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    var(--art-blend-solid) 0%,
-    var(--art-blend-solid) 5%,
-    var(--art-blend-mid) 28%,
-    var(--art-blend-soft) 56%,
-    rgba(0, 0, 0, 0) 78%
-  );
+  background: linear-gradient(110deg, var(--art-blend-solid), transparent 24%);
   content: "";
 }
 
@@ -523,7 +501,14 @@ p { line-height: 1.5; }
 
 .cloud-tournament-art { background-position: center; background-repeat: no-repeat; background-size: cover; }
 
-.cloud-tournament-content { position: relative; z-index: 1; width: min(55%, 420px); }
+.cloud-tournament-content {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  min-width: 0;
+}
 
 .artwork-pan-preview { cursor: grab; touch-action: none; user-select: none; }
 
@@ -1165,8 +1150,6 @@ button:focus-visible { outline: 3px solid #89a3f4; outline-offset: 2px; }
 
 .dark-theme .cloud-tournament-card {
   --art-blend-solid: #1b2940;
-  --art-blend-mid: rgba(27, 41, 64, .72);
-  --art-blend-soft: rgba(27, 41, 64, .28);
   border-color: #334159;
   background: #1b2940;
 }
@@ -1420,13 +1403,17 @@ button:focus-visible { outline: 3px solid #89a3f4; outline-offset: 2px; }
   .dark-theme .site-navigation .dashboard-tab[aria-selected="true"] { border-color: #43516a; color: #b5c7ff; background: #25375c; }
   .dark-theme .mobile-profile-link { border-color: #334159; color: #b5c7ff; }
   .dark-theme .mobile-profile-link:hover:not(:disabled) { background: #25375c; }
-  .cloud-tournament-card { min-height: 154px; padding: 14px; }
-  .cloud-tournament-content { width: 60%; }
-  .cloud-tournament-art {
-    width: 96%;
+  .cloud-tournament-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 12px;
+    min-height: 154px;
+    padding: 14px;
   }
-  .cloud-tournament-art-backdrop {
-    clip-path: polygon(154px 0, 100% 0, 100% 100%, 0 100%);
+  .cloud-tournament-content { grid-column: 1; grid-row: 1; }
+  .cloud-tournament-art {
+    grid-column: 1;
+    grid-row: 2;
   }
   .artwork-editor { padding: 14px; }
   .cloud-tournament-card h3 { font-size: 1rem; }

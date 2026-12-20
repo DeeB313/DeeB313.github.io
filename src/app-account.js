@@ -524,20 +524,19 @@ function createTournamentCard(listing, positionOverride) {
     listing.bannerPosition,
     tournamentArtworkPositions[card.dataset.game]
   );
-  const artworkBackdrop = document.createElement("img");
-  artworkBackdrop.className = "cloud-tournament-art-backdrop";
-  artworkBackdrop.alt = "";
-  artworkBackdrop.draggable = false;
-  if (artworkPath) artworkBackdrop.src = artworkPath;
   const artworkImage = document.createElement("img");
   artworkImage.className = "cloud-tournament-art-image";
   artworkImage.alt = "";
   artworkImage.draggable = false;
   artworkImage.artworkPosition = artworkPosition;
   if (artworkPath) artworkImage.src = artworkPath;
-  artwork.append(artworkBackdrop, artworkImage);
-  const updateArtworkImage = () =>
+  artwork.append(artworkImage);
+  const updateArtworkImage = () => {
+    if (artworkImage.naturalWidth && artworkImage.naturalHeight) {
+      artwork.style.aspectRatio = artworkImage.naturalWidth + " / " + artworkImage.naturalHeight;
+    }
     applyArtworkImagePosition(artwork, artworkImage, artworkPosition);
+  };
   artworkImage.addEventListener("load", updateArtworkImage);
   requestAnimationFrame(updateArtworkImage);
   const content = document.createElement("div");
