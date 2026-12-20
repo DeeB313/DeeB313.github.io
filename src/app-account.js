@@ -16,7 +16,7 @@ let tournamentArtworkPositions = {
   Other: { x: 50, y: 50, zoom: 100 }
 };
 const minArtworkZoom = 100;
-const maxArtworkZoom = 300;
+const maxArtworkZoom = 400;
 const artworkZoomStep = 25;
 let artworkEditorPosition = { x: 50, y: 50, zoom: 100 };
 let editingTournamentPosition = { x: 50, y: 50, zoom: 100 };
@@ -524,13 +524,18 @@ function createTournamentCard(listing, positionOverride) {
     listing.bannerPosition,
     tournamentArtworkPositions[card.dataset.game]
   );
+  const artworkBackdrop = document.createElement("img");
+  artworkBackdrop.className = "cloud-tournament-art-backdrop";
+  artworkBackdrop.alt = "";
+  artworkBackdrop.draggable = false;
+  if (artworkPath) artworkBackdrop.src = artworkPath;
   const artworkImage = document.createElement("img");
   artworkImage.className = "cloud-tournament-art-image";
   artworkImage.alt = "";
   artworkImage.draggable = false;
   artworkImage.artworkPosition = artworkPosition;
   if (artworkPath) artworkImage.src = artworkPath;
-  artwork.append(artworkImage);
+  artwork.append(artworkBackdrop, artworkImage);
   const updateArtworkImage = () =>
     applyArtworkImagePosition(artwork, artworkImage, artworkPosition);
   artworkImage.addEventListener("load", updateArtworkImage);
@@ -597,10 +602,10 @@ function artworkImageBounds(artwork, image, zoom) {
   if (!image.naturalWidth || !image.naturalHeight || !bounds.width || !bounds.height) {
     return { x: 0, y: 0 };
   }
-  const coverScale = Math.max(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight);
+  const containScale = Math.min(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight);
   return {
-    x: Math.max(0, image.naturalWidth * coverScale * zoom / 100 - bounds.width),
-    y: Math.max(0, image.naturalHeight * coverScale * zoom / 100 - bounds.height)
+    x: Math.abs(image.naturalWidth * containScale * zoom / 100 - bounds.width),
+    y: Math.abs(image.naturalHeight * containScale * zoom / 100 - bounds.height)
   };
 }
 
