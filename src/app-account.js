@@ -531,12 +531,8 @@ function createTournamentCard(listing, positionOverride) {
   artworkImage.artworkPosition = artworkPosition;
   if (artworkPath) artworkImage.src = artworkPath;
   artwork.append(artworkImage);
-  const updateArtworkImage = () => {
-    if (artworkImage.naturalWidth && artworkImage.naturalHeight) {
-      artwork.style.aspectRatio = artworkImage.naturalWidth + " / " + artworkImage.naturalHeight;
-    }
+  const updateArtworkImage = () =>
     applyArtworkImagePosition(artwork, artworkImage, artworkPosition);
-  };
   artworkImage.addEventListener("load", updateArtworkImage);
   requestAnimationFrame(updateArtworkImage);
   const content = document.createElement("div");
@@ -601,19 +597,23 @@ function artworkImageBounds(artwork, image, zoom) {
   if (!image.naturalWidth || !image.naturalHeight || !bounds.width || !bounds.height) {
     return { x: 0, y: 0 };
   }
-  const containScale = Math.min(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight);
+  const coverScale = Math.max(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight);
   return {
-    x: Math.abs(image.naturalWidth * containScale * zoom / 100 - bounds.width),
-    y: Math.abs(image.naturalHeight * containScale * zoom / 100 - bounds.height)
+    x: Math.max(0, image.naturalWidth * coverScale * zoom / 100 - bounds.width),
+    y: Math.max(0, image.naturalHeight * coverScale * zoom / 100 - bounds.height)
   };
 }
 
 function applyArtworkImagePosition(artwork, image, position) {
+  const bounds = artwork.getBoundingClientRect();
+  if (!image.naturalWidth || !image.naturalHeight || !bounds.width || !bounds.height) return;
+  const coverScale = Math.max(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight);
+  const zoomScale = coverScale * position.zoom / 100;
   const overflow = artworkImageBounds(artwork, image, position.zoom);
-  const offsetX = (50 - position.x) / 50 * overflow.x / 2;
-  const offsetY = (50 - position.y) / 50 * overflow.y / 2;
-  image.style.transform = "translate3d(" + offsetX + "px, " + offsetY + "px, 0) scale(" +
-    position.zoom / 100 + ")";
+  image.style.width = image.naturalWidth * zoomScale + "px";
+  image.style.height = image.naturalHeight * zoomScale + "px";
+  image.style.left = -overflow.x * position.x / 100 + "px";
+  image.style.top = -overflow.y * position.y / 100 + "px";
 }
 
 function updateArtworkPositionOutputs(position, positionOutput, zoomOutput) {
