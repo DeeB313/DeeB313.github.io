@@ -153,6 +153,9 @@
                 <option value="Other">Other</option>
               </select>
             </label>
+            <label for="listing-description">Description
+              <textarea id="listing-description" maxlength="500" rows="3"></textarea>
+            </label>
             <button id="create-listing-button" type="button">Create tournament</button>
           </div>
           <section class="artwork-editor" id="tournament-artwork-editor" hidden>
@@ -196,6 +199,51 @@
             <p class="account-status" id="listing-detail-feedback" role="status" aria-live="polite"></p>
           </div>
         </section>
+        <dialog class="tournament-listing-editor" id="tournament-listing-editor" aria-labelledby="tournament-listing-editor-title">
+          <form id="tournament-listing-editor-form">
+            <h2 id="tournament-listing-editor-title">Edit tournament</h2>
+            <div class="tournament-details">
+              <label for="listing-edit-name">Tournament name
+                <input id="listing-edit-name" type="text" maxlength="80" required>
+              </label>
+              <label for="listing-edit-date">Tournament date
+                <input id="listing-edit-date" type="date" required>
+              </label>
+              <label for="listing-edit-location">Location
+                <input id="listing-edit-location" type="text" maxlength="120" required>
+              </label>
+              <label for="listing-edit-game">Game
+                <select id="listing-edit-game">
+                  <option value="YGO">YGO</option>
+                  <option value="OPTCG">OPTCG</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+              <label for="listing-edit-description">Description
+                <textarea id="listing-edit-description" maxlength="500" rows="3"></textarea>
+              </label>
+            </div>
+            <section class="listing-banner-editor" aria-labelledby="listing-banner-editor-title">
+              <h3 id="listing-banner-editor-title">Banner framing</h3>
+              <p class="hint">Drag the framing sliders to choose which part of the game image appears.</p>
+              <div class="artwork-controls">
+                <label for="listing-edit-x">Horizontal framing <output id="listing-edit-x-value" for="listing-edit-x">50%</output>
+                  <input id="listing-edit-x" type="range" min="0" max="100" step="1" value="50">
+                </label>
+                <label for="listing-edit-y">Vertical framing <output id="listing-edit-y-value" for="listing-edit-y">50%</output>
+                  <input id="listing-edit-y" type="range" min="0" max="100" step="1" value="50">
+                </label>
+              </div>
+              <h4>Preview</h4>
+              <div id="listing-edit-preview"></div>
+            </section>
+            <p class="listing-edit-status" id="listing-edit-status" role="status" aria-live="polite"></p>
+            <div class="listing-edit-actions">
+              <button class="secondary" id="listing-edit-cancel" type="button">Cancel</button>
+              <button id="listing-edit-save" type="submit">Save changes</button>
+            </div>
+          </form>
+        </dialog>
         <section class="dashboard-panel" id="manage-users-panel" role="tabpanel" aria-labelledby="manage-users-tab" hidden>
           <div class="admin-panel">
             <div class="admin-panel-heading">

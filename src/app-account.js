@@ -15,6 +15,7 @@ let tournamentArtworkPositions = {
   OPTCG: { x: 50, y: 50 },
   Other: { x: 50, y: 50 }
 };
+let editingTournamentListing = null;
 
 function canManageTournaments() {
   return !cloudConfigured || signedInRole === "admin" || signedInRole === "approved";
@@ -147,6 +148,9 @@ function closeProfilePage() {
 }
 
 function updateAccessControls() {
+  if ((!signedInUser || !canManageTournaments()) && tournamentListingEditor.open) {
+    tournamentListingEditor.close();
+  }
   authControls.hidden = !cloudConfigured || Boolean(signedInUser);
   accountPanel.hidden = cloudConfigured && (!authStateReady || Boolean(signedInUser));
   signedInControls.hidden = !cloudConfigured || !signedInUser;
@@ -511,7 +515,10 @@ function createTournamentCard(listing, positionOverride) {
   artwork.setAttribute("aria-hidden", "true");
   const artworkPath = tournamentArtworkPaths[card.dataset.game];
   if (artworkPath) artwork.style.backgroundImage = 'url("' + artworkPath + '")';
-  const artworkPosition = positionOverride || tournamentArtworkPositions[card.dataset.game];
+  const artworkPosition = positionOverride || normalizedArtworkPosition(
+    listing.bannerPosition,
+    tournamentArtworkPositions[card.dataset.game]
+  );
   artwork.style.backgroundPosition = artworkPosition.x + "% " + artworkPosition.y + "%";
   const content = document.createElement("div");
   content.className = "cloud-tournament-content";
@@ -523,6 +530,23 @@ function createTournamentCard(listing, positionOverride) {
   content.append(gameLabel, title);
   card.append(artwork, content);
   return { card, content };
+}
+
+function appendTournamentEditButton(card, listing) {
+  if (!signedInUser || !canManageTournaments()) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "tournament-edit-button";
+  button.title = "Edit tournament banner and information";
+  button.setAttribute(
+    "aria-label",
+    "Edit banner and information for " + (listing.name || "Untitled tournament")
+  );
+  button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">' +
+    '<path d="M12 2v20M2 12h20M12 2 9 5m3-3 3 3M12 22l-3-3m3 3 3-3M2 12l3-3m-3 3 3 3m16-3-3-3m3 3-3 3"/>' +
+    '</svg>';
+  button.addEventListener("click", () => openTournamentListingEditor(listing));
+  card.append(button);
 }
 
 function normalizedArtworkPosition(position, fallback) {
@@ -591,11 +615,18 @@ function renderCurrentTournamentListings(listings) {
       listing.location || "Location not set",
       listing.registrations.length + " registered"
     ].join(" · ");
+    if (listing.description) {
+      const description = document.createElement("p");
+      description.className = "cloud-tournament-description";
+      description.textContent = listing.description;
+      content.append(description);
+    }
     const viewButton = document.createElement("button");
     viewButton.type = "button";
     viewButton.textContent = "View details";
     viewButton.addEventListener("click", () => openCloudTournamentDetails(listing));
     content.append(details, viewButton);
+    appendTournamentEditButton(card, listing);
     cloudTournamentList.append(card);
   });
   if (openListingDetailsId) {
@@ -619,13 +650,157 @@ function renderPastTournamentListings(listings) {
       ((state.players && state.players.length) || 0) + " players · " +
       ((state.swissRounds && state.swissRounds.length) || 0) + " Swiss rounds · " +
       ((state.cutRounds && state.cutRounds.length) || 0) + " top-cut rounds";
+    if (listing.description) {
+      const description = document.createElement("p");
+      description.className = "cloud-tournament-description";
+      description.textContent = listing.description;
+      content.append(description);
+    }
     const viewButton = document.createElement("button");
     viewButton.type = "button";
     viewButton.textContent = "View standings and scores";
     viewButton.addEventListener("click", () => watchCloudTournament(listing.id, false));
     content.append(details, viewButton);
+    appendTournamentEditButton(card, listing);
     pastCloudTournamentList.append(card);
   });
+}
+
+function openTournamentListingEditor(listing) {
+  if (!signedInUser || !canManageTournaments()) return;
+  editingTournamentListing = listing;
+  listingEditNameInput.value = listing.name || "";
+  listingEditDateInput.value = listing.date || "";
+  listingEditLocationInput.value = listing.location || "";
+  listingEditGameInput.value = listing.game ||
+    (listing.state && listing.state.game) || "Other";
+  listingEditDescriptionInput.value = listing.description || "";
+  const game = listingEditGameInput.value;
+  const position = normalizedArtworkPosition(
+    listing.bannerPosition,
+    tournamentArtworkPositions[game] || defaultTournamentArtworkPositions.Other
+  );
+  listingEditXInput.value = String(position.x);
+  listingEditYInput.value = String(position.y);
+  listingEditStatus.textContent = "";
+  renderTournamentListingEditorPreview();
+  tournamentListingEditor.showModal();
+}
+
+function renderTournamentListingEditorPreview() {
+  if (!editingTournamentListing) return;
+  const position = {
+    x: Number(listingEditXInput.value),
+    y: Number(listingEditYInput.value)
+  };
+  listingEditXValue.value = position.x + "%";
+  listingEditYValue.value = position.y + "%";
+  listingEditXValue.textContent = position.x + "%";
+  listingEditYValue.textContent = position.y + "%";
+  const listing = {
+    ...editingTournamentListing,
+    name: listingEditNameInput.value.trim() || "Tournament name",
+    date: listingEditDateInput.value || "Date not set",
+    location: listingEditLocationInput.value.trim() || "Location not set",
+    game: listingEditGameInput.value,
+    description: listingEditDescriptionInput.value.trim(),
+    bannerPosition: position
+  };
+  const { card, content } = createTournamentCard(listing, position);
+  const details = document.createElement("p");
+  details.textContent = [
+    listing.date,
+    listing.location,
+    (Array.isArray(editingTournamentListing.registrations)
+      ? editingTournamentListing.registrations.length
+      : 0) + " registered"
+  ].join(" · ");
+  content.append(details);
+  if (listing.description) {
+    const description = document.createElement("p");
+    description.className = "cloud-tournament-description";
+    description.textContent = listing.description;
+    content.append(description);
+  }
+  listingEditPreview.replaceChildren(card);
+}
+
+async function saveTournamentListingEdits(event) {
+  event.preventDefault();
+  if (!editingTournamentListing || !signedInUser || !canManageTournaments()) {
+    listingEditStatus.textContent = "You no longer have permission to edit this tournament.";
+    return;
+  }
+  const name = listingEditNameInput.value.trim();
+  const date = listingEditDateInput.value;
+  const location = listingEditLocationInput.value.trim();
+  const game = listingEditGameInput.value;
+  const description = listingEditDescriptionInput.value.trim();
+  const bannerPosition = {
+    x: Number(listingEditXInput.value),
+    y: Number(listingEditYInput.value)
+  };
+  if (!name || name.length > 80 || !date || !location || location.length > 120 ||
+    description.length > 500 || !Object.prototype.hasOwnProperty.call(tournamentArtworkPaths, game)) {
+    listingEditStatus.textContent = "Enter a valid name, date, location, game, and description.";
+    return;
+  }
+  if (!Number.isInteger(bannerPosition.x) || bannerPosition.x < 0 || bannerPosition.x > 100 ||
+    !Number.isInteger(bannerPosition.y) || bannerPosition.y < 0 || bannerPosition.y > 100) {
+    listingEditStatus.textContent = "Choose a valid banner position.";
+    return;
+  }
+  listingEditSaveButton.disabled = true;
+  listingEditCancelButton.disabled = true;
+  listingEditStatus.textContent = "Saving tournament details…";
+  const listing = editingTournamentListing;
+  const update = {
+    name,
+    date,
+    location,
+    game,
+    description,
+    bannerPosition,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+  if (listing.state) {
+    update["state.name"] = name;
+    update["state.date"] = date;
+    update["state.location"] = location;
+    update["state.game"] = game;
+  }
+  try {
+    await firestore.collection("tournaments").doc(listing.id).update(update);
+    const updatedListing = {
+      ...listing,
+      name,
+      date,
+      location,
+      game,
+      description,
+      bannerPosition
+    };
+    if (listing.state) {
+      updatedListing.state = {
+        ...listing.state,
+        name,
+        date,
+        location,
+        game
+      };
+    }
+    cloudTournamentRecords.set(listing.id, updatedListing);
+    renderCloudTournamentListings(Array.from(cloudTournamentRecords.values()));
+    listingStatus.textContent = "Tournament details updated.";
+    listingStatus.hidden = false;
+    tournamentListingEditor.close();
+  } catch (error) {
+    console.error("Could not update tournament details.", error);
+    listingEditStatus.textContent = "Could not save tournament details: " + error.message;
+  } finally {
+    listingEditSaveButton.disabled = false;
+    listingEditCancelButton.disabled = false;
+  }
 }
 
 function openCloudTournamentDetails(listing) {
@@ -746,8 +921,9 @@ async function createTournamentListing() {
   const date = document.querySelector("#listing-date").value;
   const location = listingLocationInput.value.trim();
   const game = listingGameInput.value;
-  if (!name || !date || !location) {
-    listingStatus.textContent = "Enter a tournament name, date, and location.";
+  const description = listingDescriptionInput.value.trim();
+  if (!name || !date || !location || description.length > 500) {
+    listingStatus.textContent = "Enter a tournament name, date, location, and a description under 500 characters.";
     return;
   }
   if (!canManageTournaments() || !signedInUser) {
@@ -760,6 +936,7 @@ async function createTournamentListing() {
       date,
       location,
       game,
+      description,
       status: "registration",
       createdBy: signedInUser.uid,
       createdAt: firebase.firestore.FieldValue.serverTimestamp(),
@@ -767,6 +944,7 @@ async function createTournamentListing() {
     });
     document.querySelector("#listing-name").value = "";
     listingLocationInput.value = "";
+    listingDescriptionInput.value = "";
     listingStatus.textContent = "Tournament listing created.";
     selectDashboardTab("current");
   } catch (error) {
@@ -1144,6 +1322,25 @@ document.querySelector("#sign-out-button").addEventListener("click", async () =>
 });
 
 document.querySelector("#create-listing-button").addEventListener("click", createTournamentListing);
+tournamentListingEditorForm.addEventListener("submit", saveTournamentListingEdits);
+listingEditCancelButton.addEventListener("click", () => tournamentListingEditor.close());
+tournamentListingEditor.addEventListener("close", () => {
+  editingTournamentListing = null;
+  listingEditPreview.replaceChildren();
+});
+tournamentListingEditor.addEventListener("cancel", event => {
+  if (listingEditSaveButton.disabled) event.preventDefault();
+});
+[
+  listingEditNameInput,
+  listingEditDateInput,
+  listingEditLocationInput,
+  listingEditGameInput,
+  listingEditDescriptionInput,
+  listingEditXInput,
+  listingEditYInput
+].forEach(input => input.addEventListener("input", renderTournamentListingEditorPreview));
+listingEditGameInput.addEventListener("change", renderTournamentListingEditorPreview);
 artworkGameInput.addEventListener("change", loadTournamentArtworkEditorPosition);
 artworkXInput.addEventListener("input", renderTournamentArtworkPreview);
 artworkYInput.addEventListener("input", renderTournamentArtworkPreview);
