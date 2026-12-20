@@ -1,13 +1,14 @@
 # Swiss Bracket
 
-A simple, dependency-free Swiss tournament and top-cut bracket that runs in your browser.
+A simple Swiss tournament and top-cut bracket. The app needs no build step; Firebase's SDK is included from its CDN for the optional online features.
 
-## Run
+## Run locally
 
 Open `index.html` in a modern browser. Enter a tournament name and date, then enter one unique player name per line.
 
 - Enter each player's game score for every best-of-three match. Record partial scores when time expires (for example 1-0 or 1-1); a tied Swiss match is a draw, while a tied top-cut match asks you to choose who advances. Round scores are saved together when you select **Next round**, **Finalize**, or the corresponding top-cut action.
 - Generate another round whenever all current matches have results. The tournament can continue for as many rounds as you choose.
+- Use **Undo last round** to remove a newly created Swiss round and return to the previous one. If you have entered scores in the round being removed, the app asks before discarding them.
 - Finalize after any completed round, then choose how many top-seeded players advance.
 - Top-cut matches pair the highest seed against the lowest seed. Enter scores and generate subsequent elimination rounds to find the champion.
 - In the intro, choose the folder containing `index.html`. The app creates a `tournament-results` folder there and saves one JSON file per completed event. Open **Past events** to see a card for every JSON file and view its matchups. The browser asks permission to access the folder; this requires Chrome or Edge with the File System Access API.
@@ -18,3 +19,24 @@ Open `index.html` in a modern browser. Enter a tournament name and date, then en
 - Edit the corner countdown directly while it is stopped (enter minutes, `MM:SS`, or `H:MM:SS`, from 1 minute to 24 hours), then start, pause, or reset it. It stops at zero. Use the sun/moon button to switch themes.
 
 An odd-sized Swiss round gives a bye to the lowest-standing player who has not received one yet. If avoiding rematches is impossible, the pairing generator allows a rematch.
+
+## Online accounts and tournaments
+
+The app can use Firebase Authentication and Cloud Firestore for shared tournament listings, registration, permissions, and live standings. Without Firebase configuration it remains in local-only mode; local mode has no account security or shared data.
+
+### Configure Firebase
+
+1. Create a Firebase project. In **Authentication**, enable the Email/Password provider. Create a **Cloud Firestore** database.
+2. Register a Firebase web app. Its configuration is currently in `firebase-config.js`; replace it if you use a different Firebase project.
+3. In Firestore **Rules**, publish the contents of `firestore.rules`. Do this before sharing the site; the rules enforce registration and editing permissions.
+4. Create an account on the site. In Firebase Console → Authentication, copy that account's UID. In Firestore, create `users/{UID}` with fields `email`, `displayName`, and `role: "admin"` (plus `createdAt` if desired). This bootstraps the first administrator.
+5. Deploy from GitHub using **Repository Settings → Pages → Build and deployment → Deploy from a branch**, select the default branch and `/ (root)`. Add the published `*.github.io` domain to Firebase Authentication's authorized domains if Firebase requests it.
+
+The Firebase web config is public client configuration, not a secret. Do not put service-account keys in this repository. Site visitors can view tournament listings and live standings. New accounts default to `user` and may register; admins can set an account to `approved` (tournament management) or `viewer` (spectator only). Admins can manage access levels. Tournament scores and round changes are written to Firestore when an authorized manager proceeds the event.
+
+## Suggested next additions
+
+- Export/restore online events and scheduled backups.
+- Registration limits, waitlists, and check-in.
+- An audit trail for score approvals and tournament changes.
+- Optional email notifications for pairings and round starts.

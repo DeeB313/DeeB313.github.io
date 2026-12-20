@@ -13,6 +13,8 @@
 
     * { box-sizing: border-box; }
 
+    [hidden] { display: none !important; }
+
     body { min-height: 100vh; margin: 0; padding: 24px 16px; background: #f1f4fa; }
 
     main { max-width: 1100px; margin: 0 auto; }
@@ -74,6 +76,30 @@
     .past-event-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
 
     .past-event-card { padding: 14px; border: 1px solid #e0e5ef; border-radius: 12px; background: #f8faff; }
+
+    .account-panel, .cloud-tournament-panel { margin: 12px 0; }
+
+    .account-form { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; }
+
+    .account-form label { margin: 0; }
+
+    .account-form input { width: min(230px, 100%); }
+
+    .account-status, .cloud-status { margin: 8px 0 0; font-size: .84rem; }
+
+    .cloud-tournament-list { display: grid; gap: 10px; margin-top: 12px; }
+
+    .cloud-tournament-card { padding: 12px; border: 1px solid #e0e5ef; border-radius: 12px; background: #f8faff; }
+
+    .cloud-tournament-card h3 { margin: 0 0 5px; font-size: 1rem; }
+
+    .cloud-tournament-card p { margin: 4px 0; font-size: .84rem; }
+
+    .cloud-tournament-card button { margin: 8px 6px 0 0; }
+
+    .user-approval-list { display: grid; gap: 8px; margin-top: 10px; }
+
+    .user-approval-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
     .past-event-card h3 { margin: 0 0 8px; overflow-wrap: anywhere; font-size: 1rem; }
 
@@ -454,6 +480,8 @@
 
     .dark-theme .past-event-card { border-color: #334159; background: #1b2940; }
 
+    .dark-theme .cloud-tournament-card { border-color: #334159; background: #1b2940; }
+
     .dark-theme .past-event-card p { color: #a0aec3; }
 
     .dark-theme .past-event-error { border-color: #a66c6c; }
@@ -463,6 +491,8 @@
     .dark-theme .tab-button { color: #a0aec3; }
 
     .dark-theme .tab-button:hover:not(:disabled) { color: #e4eaf5; background: #25375c; }
+
+    .dark-theme .account-status, .dark-theme .cloud-status { color: #a0aec3; }
 
     .dark-theme .tab-button[aria-selected="true"] {
       border-color: #29364b;
@@ -524,6 +554,9 @@
       .bracket { gap: 28px; }
       .round-actions { align-items: flex-start; flex-direction: column; }
       .tournament-banner { align-items: flex-start; flex-direction: column; }
+      .account-form { align-items: stretch; flex-direction: column; }
+      .account-form input { width: 100%; }
+      .user-approval-row { align-items: flex-start; flex-direction: column; }
       .results-folder-tools { align-items: flex-start; flex-direction: column; }
     }
 
@@ -555,7 +588,52 @@
       </aside>
     </header>
 
+    <section class="card account-panel" id="account-panel">
+      <h2>Account</h2>
+      <p class="cloud-status" id="cloud-status" role="status" aria-live="polite"></p>
+      <div id="auth-controls">
+        <div class="account-form">
+          <label for="account-name">Display name
+            <input id="account-name" type="text" maxlength="60" autocomplete="name">
+          </label>
+          <label for="account-email">Email
+            <input id="account-email" type="email" autocomplete="email">
+          </label>
+          <label for="account-password">Password
+            <input id="account-password" type="password" minlength="6" autocomplete="current-password">
+          </label>
+          <button id="sign-in-button" type="button">Sign in</button>
+          <button class="secondary" id="sign-up-button" type="button">Create account</button>
+        </div>
+      </div>
+      <div id="signed-in-controls" hidden>
+        <p id="account-identity"></p>
+        <button class="secondary" id="sign-out-button" type="button">Sign out</button>
+      </div>
+      <p class="account-status" id="account-status" role="status" aria-live="polite"></p>
+      <section id="admin-users" hidden>
+        <h3>Manage access</h3>
+        <p class="hint">Approved users can manage tournaments. Users can register; viewers can only watch.</p>
+        <div class="user-approval-list" id="user-approval-list"></div>
+      </section>
+    </section>
+
     <div id="setup-screen">
+      <section class="card cloud-tournament-panel" id="cloud-tournament-panel" hidden>
+        <h2>Online tournaments</h2>
+        <p class="hint">Registered player display names are visible to everyone viewing the listing.</p>
+        <div class="tournament-details" id="create-listing-form" hidden>
+          <label for="listing-name">Tournament name
+            <input id="listing-name" type="text" maxlength="80" placeholder="e.g. Friday game night">
+          </label>
+          <label for="listing-date">Tournament date
+            <input id="listing-date" type="date">
+          </label>
+          <button id="create-listing-button" type="button">Create tournament listing</button>
+        </div>
+        <p class="account-status" id="listing-status" role="status" aria-live="polite"></p>
+        <div class="cloud-tournament-list" id="cloud-tournament-list"></div>
+      </section>
       <div class="view-tabs" role="tablist" aria-label="Tournament menu">
         <button class="tab-button" id="new-event-tab" type="button" role="tab" aria-selected="true" aria-controls="new-event-panel">New tournament</button>
         <button class="tab-button" id="past-events-tab" type="button" role="tab" aria-selected="false" aria-controls="past-events-panel" tabindex="-1">Past events</button>
@@ -623,6 +701,7 @@
           <div class="round-actions">
             <p class="status" id="swiss-status"></p>
             <div>
+              <button class="secondary" id="undo-round-button" type="button" hidden>Undo last round</button>
               <button id="next-round-button">Next round</button>
               <button class="secondary" id="finalize-button">Finalize</button>
             </div>
@@ -677,6 +756,10 @@
     </section>
   </main>
 
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
   <script>
     const setupScreen = document.querySelector("#setup-screen");
     const tournament = document.querySelector("#tournament");
@@ -704,6 +787,7 @@
     const swissBracket = document.querySelector("#swiss-bracket");
     const swissCurrent = document.querySelector("#swiss-current");
     const swissStatus = document.querySelector("#swiss-status");
+    const undoRoundButton = document.querySelector("#undo-round-button");
     const nextRoundButton = document.querySelector("#next-round-button");
     const finalizeButton = document.querySelector("#finalize-button");
     const cutSetup = document.querySelector("#cut-setup");
@@ -728,6 +812,21 @@
     const timerDisplay = document.querySelector("#timer-display");
     const timerToggle = document.querySelector("#timer-toggle");
     const themeToggle = document.querySelector("#theme-toggle");
+    const cloudStatus = document.querySelector("#cloud-status");
+    const accountStatus = document.querySelector("#account-status");
+    const listingStatus = document.querySelector("#listing-status");
+    const authControls = document.querySelector("#auth-controls");
+    const signedInControls = document.querySelector("#signed-in-controls");
+    const accountIdentity = document.querySelector("#account-identity");
+    const cloudTournamentPanel = document.querySelector("#cloud-tournament-panel");
+    const cloudTournamentList = document.querySelector("#cloud-tournament-list");
+    const createListingForm = document.querySelector("#create-listing-form");
+    const adminUsersPanel = document.querySelector("#admin-users");
+    const userApprovalList = document.querySelector("#user-approval-list");
+    const firebaseConfig = window.FIREBASE_CONFIG;
+    const cloudConfigured = Boolean(firebaseConfig && firebaseConfig.apiKey &&
+      firebaseConfig.authDomain && firebaseConfig.projectId && firebaseConfig.appId &&
+      !String(firebaseConfig.apiKey).includes("REPLACE"));
 
     let players = [];
     let swissRounds = [];
@@ -749,6 +848,416 @@
     let timerEditInitialValue = "";
     let previewImageUrl = null;
     let bracketImageBlob = null;
+    let firebaseAuth = null;
+    let firestore = null;
+    let signedInUser = null;
+    let signedInRole = "viewer";
+    let tournamentListingsUnsubscribe = null;
+    let registrationListeners = new Map();
+    let cloudTournamentRecords = new Map();
+    let userProfileUnsubscribe = null;
+    let adminUsersUnsubscribe = null;
+    let cloudTournamentUnsubscribe = null;
+    let cloudTournamentId = null;
+    let cloudTournamentCompleted = false;
+
+    function canManageTournaments() {
+      return !cloudConfigured || signedInRole === "admin" || signedInRole === "approved";
+    }
+
+    function canRegisterForTournaments() {
+      return signedInRole === "user" || signedInRole === "approved" || signedInRole === "admin";
+    }
+
+    function uniqueRegistrationNames(registrations) {
+      const usedNames = new Set();
+      return registrations.map((registration, index) => {
+        const baseName = registration.displayName || "Player " + (index + 1);
+        let name = baseName;
+        let suffix = 2;
+        while (usedNames.has(name.toLocaleLowerCase())) {
+          name = baseName + " (" + suffix + ")";
+          suffix += 1;
+        }
+        usedNames.add(name.toLocaleLowerCase());
+        return name;
+      });
+    }
+
+    function updateAccessControls() {
+      authControls.hidden = !cloudConfigured || Boolean(signedInUser);
+      signedInControls.hidden = !cloudConfigured || !signedInUser;
+      createListingForm.hidden = !cloudConfigured || !canManageTournaments();
+      adminUsersPanel.hidden = !cloudConfigured || signedInRole !== "admin";
+      document.querySelector("#setup").hidden = cloudConfigured;
+      newEventPanel.hidden = cloudConfigured;
+      document.querySelector("#setup-screen > .view-tabs").hidden = cloudConfigured;
+      document.querySelector(".results-folder-tools").hidden = cloudConfigured;
+      chooseResultsFolderButton.hidden = cloudConfigured && !canManageTournaments();
+      chooseResultsFolderTournamentButton.hidden = cloudConfigured && !canManageTournaments();
+      saveResultsButton.hidden = cloudConfigured;
+      if (signedInUser) {
+        accountIdentity.textContent = signedInUser.email + " · " + signedInRole;
+      }
+      if (cloudConfigured && signedInRole === "admin") {
+        startAdminUsersListener();
+      } else if (adminUsersUnsubscribe) {
+        adminUsersUnsubscribe();
+        adminUsersUnsubscribe = null;
+        userApprovalList.replaceChildren();
+      }
+      if (cloudConfigured && tournamentListingsUnsubscribe === null) {
+        startTournamentListingsListener();
+      }
+      if (cloudTournamentRecords.size) {
+        renderCloudTournamentListings(Array.from(cloudTournamentRecords.values()));
+      }
+      if (!cloudConfigured) {
+        cloudTournamentPanel.hidden = true;
+      }
+    }
+
+    function startAdminUsersListener() {
+      if (!firestore || adminUsersUnsubscribe) return;
+      adminUsersUnsubscribe = firestore.collection("users").orderBy("email").onSnapshot(snapshot => {
+        userApprovalList.replaceChildren();
+        snapshot.forEach(userDocument => {
+          const user = userDocument.data();
+          const row = document.createElement("div");
+          row.className = "user-approval-row";
+          const identity = document.createElement("span");
+          identity.textContent = (user.displayName || user.email || userDocument.id) +
+            (user.email && user.displayName ? " · " + user.email : "");
+          const roleSelect = document.createElement("select");
+          ["user", "viewer", "approved", "admin"].forEach(role => {
+            const option = document.createElement("option");
+            option.value = role;
+            option.textContent = role;
+            roleSelect.append(option);
+          });
+          roleSelect.value = user.role || "user";
+          roleSelect.setAttribute("aria-label", "Access level for " + identity.textContent);
+          roleSelect.addEventListener("change", async () => {
+            roleSelect.disabled = true;
+            try {
+              await firestore.collection("users").doc(userDocument.id).update({ role: roleSelect.value });
+              accountStatus.textContent = "Updated access for " + identity.textContent + ".";
+            } catch (error) {
+              console.error("Could not update user access.", error);
+              accountStatus.textContent = "Could not update user access: " + error.message;
+              roleSelect.value = user.role || "user";
+            } finally {
+              roleSelect.disabled = false;
+            }
+          });
+          row.append(identity, roleSelect);
+          userApprovalList.append(row);
+        });
+      }, error => {
+        console.error("Could not load user accounts.", error);
+        accountStatus.textContent = "Could not load user accounts: " + error.message;
+      });
+    }
+
+    function startTournamentListingsListener() {
+      if (!firestore || tournamentListingsUnsubscribe) return;
+      cloudTournamentPanel.hidden = false;
+      tournamentListingsUnsubscribe = firestore.collection("tournaments").orderBy("date", "asc")
+        .onSnapshot(snapshot => {
+          const currentIds = new Set(snapshot.docs.map(document => document.id));
+          snapshot.docs.forEach(tournamentDocument => {
+            const id = tournamentDocument.id;
+            const previous = cloudTournamentRecords.get(id);
+            cloudTournamentRecords.set(id, {
+              id,
+              ...tournamentDocument.data(),
+              registrations: previous ? previous.registrations : []
+            });
+            if (!registrationListeners.has(id)) {
+              const unsubscribe = tournamentDocument.ref.collection("registrations").onSnapshot(
+                registrationsSnapshot => {
+                  const listing = cloudTournamentRecords.get(id);
+                  if (!listing) return;
+                  listing.registrations = registrationsSnapshot.docs.map(registration => registration.data());
+                  renderCloudTournamentListings(Array.from(cloudTournamentRecords.values()));
+                },
+                error => {
+                  console.error("Could not watch tournament registrations.", error);
+                  listingStatus.textContent = "Could not watch registrations: " + error.message;
+                }
+              );
+              registrationListeners.set(id, unsubscribe);
+            }
+          });
+          Array.from(cloudTournamentRecords.keys()).forEach(id => {
+            if (!currentIds.has(id)) {
+              cloudTournamentRecords.delete(id);
+              if (registrationListeners.has(id)) {
+                registrationListeners.get(id)();
+                registrationListeners.delete(id);
+              }
+            }
+          });
+          renderCloudTournamentListings(Array.from(cloudTournamentRecords.values()));
+        }, error => {
+          console.error("Could not load tournament listings.", error);
+          listingStatus.textContent = "Could not load tournament listings: " + error.message;
+        });
+    }
+
+    function renderCloudTournamentListings(listings) {
+      cloudTournamentList.replaceChildren();
+      if (!listings.length) {
+        listingStatus.textContent = "No online tournaments have been listed yet.";
+        return;
+      }
+      listingStatus.textContent = "";
+      listings.forEach(listing => {
+        const card = document.createElement("article");
+        card.className = "cloud-tournament-card";
+        const title = document.createElement("h3");
+        title.textContent = listing.name || "Untitled tournament";
+        card.append(title);
+        const details = document.createElement("p");
+        details.textContent = (listing.date || "Date not set") + " · " +
+          (listing.status || "registration") + " · " + listing.registrations.length + " registered";
+        card.append(details);
+        if (listing.registrations.length) {
+          const names = document.createElement("p");
+          names.textContent = "Players: " + listing.registrations
+            .map(registration => registration.displayName).filter(Boolean).join(", ");
+          card.append(names);
+        }
+        const currentRegistration = signedInUser && listing.registrations
+          .some(registration => registration.uid === signedInUser.uid);
+        if (listing.status === "registration" && !currentRegistration && canRegisterForTournaments()) {
+          const registerButton = document.createElement("button");
+          registerButton.type = "button";
+          registerButton.textContent = "Register";
+          registerButton.addEventListener("click", () => registerForTournament(listing));
+          card.append(registerButton);
+        } else if (currentRegistration) {
+          const registered = document.createElement("p");
+          registered.textContent = "You are registered.";
+          card.append(registered);
+        }
+        if (canManageTournaments() && listing.status === "registration") {
+          const startButton = document.createElement("button");
+          startButton.type = "button";
+          startButton.className = "secondary";
+          startButton.textContent = "Start tournament";
+          startButton.disabled = listing.registrations.length < 2;
+          startButton.addEventListener("click", () => {
+            startTournament({
+              name: listing.name,
+              date: listing.date,
+              playerNames: uniqueRegistrationNames(listing.registrations),
+              cloudId: listing.id
+            });
+          });
+          card.append(startButton);
+        }
+        if (listing.state && (listing.status === "active" || listing.status === "completed")) {
+          const viewButton = document.createElement("button");
+          viewButton.type = "button";
+          viewButton.textContent = "View live standings";
+          viewButton.addEventListener("click", () => watchCloudTournament(listing.id));
+          card.append(viewButton);
+        }
+        cloudTournamentList.append(card);
+      });
+    }
+
+    async function registerForTournament(listing) {
+      if (!signedInUser || !canRegisterForTournaments()) {
+        listingStatus.textContent = "Sign in with a participant account to register.";
+        return;
+      }
+      try {
+        const profile = await firestore.collection("users").doc(signedInUser.uid).get();
+        const displayName = profile.exists && profile.data().displayName
+          ? profile.data().displayName
+          : signedInUser.email;
+        await firestore.collection("tournaments").doc(listing.id)
+          .collection("registrations").doc(signedInUser.uid).set({
+            uid: signedInUser.uid,
+            displayName,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        listingStatus.textContent = "Registration saved for " + listing.name + ".";
+      } catch (error) {
+        console.error("Could not register for tournament.", error);
+        listingStatus.textContent = "Could not register: " + error.message;
+      }
+    }
+
+    async function createTournamentListing() {
+      const name = document.querySelector("#listing-name").value.trim();
+      const date = document.querySelector("#listing-date").value;
+      if (!name || !date) {
+        listingStatus.textContent = "Enter a tournament name and date.";
+        return;
+      }
+      if (!canManageTournaments() || !signedInUser) {
+        listingStatus.textContent = "Only approved accounts can create tournament listings.";
+        return;
+      }
+      try {
+        await firestore.collection("tournaments").add({
+          name,
+          date,
+          status: "registration",
+          createdBy: signedInUser.uid,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        document.querySelector("#listing-name").value = "";
+        listingStatus.textContent = "Tournament listing created.";
+      } catch (error) {
+        console.error("Could not create tournament listing.", error);
+        listingStatus.textContent = "Could not create listing: " + error.message;
+      }
+    }
+
+    async function watchCloudTournament(id) {
+      if (!firestore) return;
+      if (cloudTournamentUnsubscribe) cloudTournamentUnsubscribe();
+      cloudTournamentId = id;
+      cloudTournamentCompleted = false;
+      const documentRef = firestore.collection("tournaments").doc(id);
+      cloudTournamentUnsubscribe = documentRef.onSnapshot(snapshot => {
+        if (!snapshot.exists) {
+          listingStatus.textContent = "This tournament is no longer available.";
+          return;
+        }
+        const data = snapshot.data();
+        if (!data.state) {
+          listingStatus.textContent = "The tournament has not started yet.";
+          return;
+        }
+        try {
+          applyCloudTournamentState(data);
+          listingStatus.textContent = "";
+        } catch (error) {
+          console.error("Could not display the online tournament.", error);
+          listingStatus.textContent = "Could not display tournament: " + error.message;
+        }
+      }, error => {
+        console.error("Could not watch online tournament.", error);
+        listingStatus.textContent = "Could not watch tournament: " + error.message;
+      });
+    }
+
+    function initializeCloud() {
+      if (!cloudConfigured) {
+        cloudStatus.textContent = "Local-only mode: configure Firebase to enable accounts, shared tournaments, and live standings.";
+        updateAccessControls();
+        return;
+      }
+      if (!window.firebase || !firebase.initializeApp) {
+        cloudStatus.textContent = "Firebase SDK did not load. Check the network connection and reload.";
+        cloudTournamentPanel.hidden = false;
+        authControls.hidden = true;
+        return;
+      }
+      try {
+        firebase.initializeApp(firebaseConfig);
+        firebaseAuth = firebase.auth();
+        firestore = firebase.firestore();
+        cloudStatus.textContent = "Online tournament service connected.";
+        firebaseAuth.onAuthStateChanged(user => {
+          signedInUser = user;
+          signedInRole = user ? "user" : "viewer";
+          if (userProfileUnsubscribe) {
+            userProfileUnsubscribe();
+            userProfileUnsubscribe = null;
+          }
+          if (!user) {
+            accountStatus.textContent = "Sign in to register. Visitors can view live tournaments.";
+            updateAccessControls();
+            return;
+          }
+          const profileRef = firestore.collection("users").doc(user.uid);
+          userProfileUnsubscribe = profileRef.onSnapshot(async profileSnapshot => {
+            try {
+              if (!profileSnapshot.exists) {
+                signedInRole = "viewer";
+                accountStatus.textContent = "This account has no access profile. Contact an administrator.";
+                updateAccessControls();
+                return;
+              }
+              const profile = profileSnapshot.data();
+              signedInRole = profile.role || "user";
+              accountStatus.textContent = "Signed in. Access level: " + signedInRole + ".";
+              updateAccessControls();
+              if (swissRounds.length) renderSwissBracket();
+              if (cutRounds.length) renderCut();
+            } catch (error) {
+              console.error("Could not load the account profile.", error);
+              accountStatus.textContent = "Could not load account permissions: " + error.message;
+            }
+          }, error => {
+            console.error("Could not watch the account profile.", error);
+            accountStatus.textContent = "Could not load account permissions: " + error.message;
+          });
+          updateAccessControls();
+        });
+        updateAccessControls();
+      } catch (error) {
+        console.error("Could not initialize Firebase.", error);
+        cloudStatus.textContent = "Could not initialize Firebase: " + error.message;
+        authControls.hidden = true;
+      }
+    }
+
+    document.querySelector("#sign-in-button").addEventListener("click", async () => {
+      try {
+        await firebaseAuth.signInWithEmailAndPassword(
+          document.querySelector("#account-email").value.trim(),
+          document.querySelector("#account-password").value
+        );
+        accountStatus.textContent = "Signed in.";
+      } catch (error) {
+        console.error("Sign in failed.", error);
+        accountStatus.textContent = "Sign in failed: " + error.message;
+      }
+    });
+
+    document.querySelector("#sign-up-button").addEventListener("click", async () => {
+      const displayName = document.querySelector("#account-name").value.trim();
+      if (!displayName) {
+        accountStatus.textContent = "Enter a display name to create an account.";
+        return;
+      }
+      try {
+        const credential = await firebaseAuth.createUserWithEmailAndPassword(
+          document.querySelector("#account-email").value.trim(),
+          document.querySelector("#account-password").value
+        );
+        await credential.user.updateProfile({ displayName });
+        await firestore.collection("users").doc(credential.user.uid).set({
+          email: credential.user.email,
+          displayName,
+          role: "user",
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        accountStatus.textContent = "Account created. You can register for tournaments.";
+      } catch (error) {
+        console.error("Account creation failed.", error);
+        accountStatus.textContent = "Account creation failed: " + error.message;
+      }
+    });
+
+    document.querySelector("#sign-out-button").addEventListener("click", async () => {
+      try {
+        await firebaseAuth.signOut();
+      } catch (error) {
+        console.error("Sign out failed.", error);
+        accountStatus.textContent = "Sign out failed: " + error.message;
+      }
+    });
+
+    document.querySelector("#create-listing-button").addEventListener("click", createTournamentListing);
 
     function standings() {
       return [...players].sort((a, b) =>
@@ -1263,7 +1772,8 @@
         matches.style.gridTemplateColumns = "196px";
         column.style.width = "196px";
         round.matches.forEach((match, matchIndex) => {
-          const editable = isCurrent && (isCut ? !championDecided : !finalized) && Boolean(match.player2);
+          const editable = canManageTournaments() && isCurrent &&
+            (isCut ? !championDecided : !finalized) && Boolean(match.player2);
           const card = document.createElement("div");
           card.className = "match-card" + (editable ? " current-match" : "");
           card.dataset.matchIndex = String(matchIndex);
@@ -1581,11 +2091,15 @@
     function updateSwissControls() {
       const round = swissRounds[swissRounds.length - 1];
       const ready = roundScoresReady(round, swissBracket, false);
-      nextRoundButton.hidden = finalized;
+      const canEdit = canManageTournaments() && !viewingSavedTournament;
+      undoRoundButton.hidden = !canEdit || finalized || swissRounds.length < 2;
+      nextRoundButton.hidden = !canEdit || finalized;
       nextRoundButton.disabled = !ready;
-      finalizeButton.hidden = finalized;
+      finalizeButton.hidden = !canEdit || finalized;
       finalizeButton.disabled = !ready;
-      swissStatus.textContent = finalized ? "Tournament finalized." : ready ? "Round ready." : "";
+      swissStatus.textContent = !canEdit
+        ? "Read-only live standings."
+        : finalized ? "Tournament finalized." : ready ? "Round ready." : "";
     }
 
     function cutRoundComplete(round) {
@@ -1598,6 +2112,7 @@
     function updateCutControls() {
       const button = cutActions.querySelector('[data-action="advance-cut-round"]');
       if (!button || !cutRounds.length) return;
+      button.hidden = !canManageTournaments() || viewingSavedTournament;
       button.disabled = !roundScoresReady(cutRounds[cutRounds.length - 1], cutBracket, true);
     }
 
@@ -1616,9 +2131,9 @@
         const champion = matchWinner(finalMatch);
         if (champion) {
           championElement.textContent = "Champion: " + champion.name;
-          if (!viewingSavedTournament && !tournamentSaved) saveCompletedTournament();
+          if (!cloudConfigured && !viewingSavedTournament && !tournamentSaved) saveCompletedTournament();
         }
-      } else {
+      } else if (canManageTournaments() && !viewingSavedTournament) {
         const button = document.createElement("button");
         button.textContent = lastRound.matches.length === 1
           ? "Finalize tournament"
@@ -1639,6 +2154,8 @@
             cutRounds.push(makeRound(winners, new Set(), lastRound.number + 1, true));
           }
           renderCut();
+          cloudTournamentCompleted = lastRound.matches.length === 1;
+          persistCloudTournament(cloudTournamentCompleted ? "completed" : "active");
         });
         cutActions.append(button);
       }
@@ -1675,6 +2192,7 @@
         id: tournamentId,
         name: tournamentName,
         date: tournamentDate,
+        finalized,
         completedAt: new Date().toISOString(),
         players: players.map(player => ({
           id: player.id,
@@ -1700,9 +2218,9 @@
       pastEventsTab.setAttribute("aria-selected", String(showPastEvents));
       newEventTab.tabIndex = showPastEvents ? -1 : 0;
       pastEventsTab.tabIndex = showPastEvents ? 0 : -1;
-      newEventPanel.hidden = showPastEvents;
-      pastEventsPanel.hidden = !showPastEvents;
-      if (showPastEvents && resultsDirectoryHandle) refreshPastEvents();
+      newEventPanel.hidden = cloudConfigured || showPastEvents;
+      pastEventsPanel.hidden = cloudConfigured || !showPastEvents;
+      if (!cloudConfigured && showPastEvents && resultsDirectoryHandle) refreshPastEvents();
     }
 
     newEventTab.addEventListener("click", () => selectIntroTab(false));
@@ -1908,7 +2426,7 @@
       }
     }
 
-    function restoreTournamentRecord(record) {
+    function restoreTournamentRecord(record, allowIncomplete) {
       if (!record || record.version !== 1 || !Array.isArray(record.players) ||
         !Array.isArray(record.swissRounds) || !Array.isArray(record.cutRounds) ||
         !Array.isArray(record.cutSeeds)) {
@@ -1963,22 +2481,75 @@
       const roundsComplete = rounds => rounds.length > 0 && rounds.every(round =>
         round.matches.every(match => !match.player2 || match.result)
       );
-      if (!roundsComplete(restoredSwissRounds) ||
-        !restoredCutRounds.length ||
-        !restoredCutRounds.every(round => round.matches.every(match =>
-          !match.player2 || (match.result && (match.result !== "draw" || match.advancingPlayerId !== null))
-        ))) {
-        throw new Error("This tournament save does not contain completed match results.");
-      }
-      const finalRound = restoredCutRounds[restoredCutRounds.length - 1];
-      if (finalRound.matches.length !== 1 || !matchWinner(finalRound.matches[0])) {
-        throw new Error("This tournament save does not contain a decided champion.");
+      if (!allowIncomplete) {
+        if (!roundsComplete(restoredSwissRounds) ||
+          !restoredCutRounds.length ||
+          !restoredCutRounds.every(round => round.matches.every(match =>
+            !match.player2 || (match.result && (match.result !== "draw" || match.advancingPlayerId !== null))
+          ))) {
+          throw new Error("This tournament save does not contain completed match results.");
+        }
+        const finalRound = restoredCutRounds[restoredCutRounds.length - 1];
+        if (finalRound.matches.length !== 1 || !matchWinner(finalRound.matches[0])) {
+          throw new Error("This tournament save does not contain a decided champion.");
+        }
       }
       return {
         players: [...playersById.values()],
         swissRounds: restoredSwissRounds,
-        cutRounds: restoredCutRounds
+        cutRounds: restoredCutRounds,
+        finalized: Boolean(record.finalized || restoredCutRounds.length)
       };
+    }
+
+    async function persistCloudTournament(status) {
+      if (!cloudConfigured || !firestore || !cloudTournamentId || !canManageTournaments()) return;
+      try {
+        const state = buildTournamentRecord();
+        await firestore.collection("tournaments").doc(cloudTournamentId).set({
+          status,
+          state,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+        tournamentSaveStatus.textContent = "Live tournament updated.";
+      } catch (error) {
+        console.error("Could not save live tournament results.", error);
+        tournamentSaveStatus.textContent = "Could not save live results: " + error.message;
+      }
+    }
+
+    function applyCloudTournamentState(listing) {
+      const state = listing.state;
+      const restored = restoreTournamentRecord(state, true);
+      players = restored.players;
+      swissRounds = restored.swissRounds;
+      cutRounds = restored.cutRounds;
+      finalized = restored.finalized;
+      tournamentId = state.id || cloudTournamentId;
+      tournamentName = listing.name || state.name;
+      tournamentDate = listing.date || state.date;
+      currentTournamentRecord = state;
+      tournamentSaved = true;
+      viewingSavedTournament = false;
+      activeTournamentName.textContent = tournamentName;
+      activeTournamentDate.textContent = "Tournament date: " + tournamentDate;
+      tournamentSaveStatus.textContent = "Live results · " + (listing.status || "active");
+      saveResultsButton.hidden = true;
+      backToTournamentsButton.hidden = false;
+      setupScreen.hidden = true;
+      tournament.hidden = false;
+      selectIntroTab(false);
+      cutSetup.hidden = !finalized || cutRounds.length > 0 || !canManageTournaments();
+      cutCard.hidden = !cutRounds.length;
+      cutError.textContent = "";
+      selectSwissTab(false);
+      refreshStandings();
+      renderSwissBracket();
+      if (cutRounds.length) renderCut();
+      else {
+        cutActions.replaceChildren();
+        championElement.hidden = true;
+      }
     }
 
     function tournamentFileName(record) {
@@ -2084,34 +2655,52 @@
     function returnToTournaments() {
       tournament.hidden = true;
       setupScreen.hidden = false;
+      if (cloudTournamentUnsubscribe) {
+        cloudTournamentUnsubscribe();
+        cloudTournamentUnsubscribe = null;
+      }
+      cloudTournamentId = null;
       selectIntroTab(true);
     }
 
-    function startTournament() {
-      const eventName = tournamentNameInput.value.trim();
-      const eventDate = tournamentDateInput.value;
-      const names = namesInput.value.split(/\r?\n/).map(name => name.trim()).filter(Boolean);
+    function startTournament(options) {
+      const settings = options || {};
+      if (cloudConfigured && (!signedInUser || !canManageTournaments() || !settings.cloudId)) {
+        const message = "Sign in with an approved account and start from an online tournament listing.";
+        setupError.textContent = message;
+        listingStatus.textContent = message;
+        return;
+      }
+      const eventName = settings.name || tournamentNameInput.value.trim();
+      const eventDate = settings.date || tournamentDateInput.value;
+      const names = settings.playerNames || namesInput.value.split(/\r?\n/).map(name => name.trim()).filter(Boolean);
       const uniqueNames = new Set(names.map(name => name.toLocaleLowerCase()));
+      const showStartError = message => {
+        setupError.textContent = message;
+        if (cloudConfigured) listingStatus.textContent = message;
+      };
       if (!eventName) {
-        setupError.textContent = "Enter a tournament name.";
-        tournamentNameInput.focus();
+        showStartError("Enter a tournament name.");
+        if (!cloudConfigured) tournamentNameInput.focus();
         return;
       }
       if (!eventDate) {
-        setupError.textContent = "Choose a tournament date.";
-        tournamentDateInput.focus();
+        showStartError("Choose a tournament date.");
+        if (!cloudConfigured) tournamentDateInput.focus();
         return;
       }
       if (names.length < 2) {
-        setupError.textContent = "Enter at least two player names.";
+        showStartError("Enter at least two player names.");
         return;
       }
       if (uniqueNames.size !== names.length) {
-        setupError.textContent = "Player names must be unique.";
+        showStartError("Registered player names must be unique.");
         return;
       }
       setupError.textContent = "";
-      tournamentId = makeTournamentId();
+      tournamentId = settings.cloudId || makeTournamentId();
+      cloudTournamentId = settings.cloudId || null;
+      cloudTournamentCompleted = false;
       tournamentName = eventName;
       tournamentDate = eventDate;
       currentTournamentRecord = null;
@@ -2125,7 +2714,7 @@
         : "Choose the app folder to save results when the tournament is complete.";
       saveResultsButton.hidden = true;
       saveResultsButton.textContent = "Save results";
-      backToTournamentsButton.hidden = true;
+      backToTournamentsButton.hidden = !cloudTournamentId;
       players = names.map((name, order) => ({
         id: order,
         name,
@@ -2153,9 +2742,10 @@
       refreshStandings();
       swissRounds.push(makeRound(standings(), previousSwissPairs(), 1, false));
       renderSwissBracket();
+      if (cloudTournamentId) persistCloudTournament("active");
     }
 
-    document.querySelector("#start-button").addEventListener("click", startTournament);
+    document.querySelector("#start-button").addEventListener("click", () => startTournament());
     chooseResultsFolderButton.addEventListener("click", chooseResultsFolder);
     chooseResultsFolderTournamentButton.addEventListener("click", chooseResultsFolder);
     saveResultsButton.addEventListener("click", () => saveCompletedTournament(true));
@@ -2169,6 +2759,20 @@
       refreshStandings();
       swissRounds.push(makeRound(standings(), previousSwissPairs(), swissRounds.length + 1, false));
       renderSwissBracket();
+      persistCloudTournament("active");
+    });
+
+    undoRoundButton.addEventListener("click", () => {
+      if (swissRounds.length < 2 || finalized || viewingSavedTournament) return;
+      const currentRound = swissRounds[swissRounds.length - 1];
+      const hasDraftScores = currentRound.matches.some(match =>
+        match.scoreDraft && Object.values(match.scoreDraft).some(value => value !== "")
+      );
+      if (hasDraftScores && !window.confirm("Undo the last round and discard its entered scores?")) return;
+      swissRounds.pop();
+      refreshStandings();
+      renderSwissBracket();
+      persistCloudTournament("active");
     });
 
     finalizeButton.addEventListener("click", () => {
@@ -2179,9 +2783,10 @@
       refreshStandings();
       finalized = true;
       renderSwissBracket();
-      cutSetup.hidden = false;
+      cutSetup.hidden = !canManageTournaments();
       cutSizeInput.max = String(players.length);
       cutSizeInput.value = String(Math.min(8, players.length));
+      persistCloudTournament("active");
     });
 
     document.querySelector("#create-cut-button").addEventListener("click", () => {
@@ -2199,6 +2804,7 @@
       cutSetup.hidden = true;
       cutCard.hidden = false;
       renderCut();
+      persistCloudTournament("active");
     });
 
     window.addEventListener("resize", () => {
@@ -2211,6 +2817,8 @@
     });
 
     setDefaultTournamentDate();
+    document.querySelector("#listing-date").value = tournamentDateInput.value;
+    initializeCloud();
     initializeResultsFolder();
   </script>
 </body>
