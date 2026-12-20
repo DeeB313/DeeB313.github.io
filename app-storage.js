@@ -39,6 +39,7 @@ function buildTournamentRecord() {
       id: player.id,
       name: player.name,
       uid: player.uid || null,
+      photoURL: player.photoURL || null,
       order: player.order,
       wins: player.wins,
       losses: player.losses,
@@ -528,6 +529,7 @@ function startTournament(options) {
   const eventLocation = settings.location || "";
   const names = settings.playerNames || namesInput.value.split(/\r?\n/).map(name => name.trim()).filter(Boolean);
   const playerUids = settings.playerUids || names.map(() => null);
+  const playerPhotoURLs = settings.playerPhotoURLs || names.map(() => null);
   const uniqueNames = new Set(names.map(name => name.toLocaleLowerCase()));
   const showStartError = message => {
     setupError.textContent = message;
@@ -583,6 +585,7 @@ function startTournament(options) {
     id: order,
     name,
     uid: playerUids[order] || null,
+    photoURL: playerPhotoURLs[order] || null,
     order,
     wins: 0,
     losses: 0,

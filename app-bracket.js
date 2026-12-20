@@ -440,6 +440,18 @@ function createPlayerSlot(player, match, position, isCut, editable) {
   const nameLabel = document.createElement("span");
   nameLabel.className = "player-name-label";
   nameLabel.textContent = player.name;
+  const photoURL = player.photoURL || (
+    signedInUser && player.uid === signedInUser.uid && signedInProfile
+      ? signedInProfile.photoURL
+      : null
+  );
+  if (player.uid || photoURL) {
+    const avatar = document.createElement("img");
+    avatar.className = "player-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    setProfileImage(avatar, photoURL, "");
+    name.append(avatar);
+  }
   name.append(nameLabel);
   slot.append(name);
 

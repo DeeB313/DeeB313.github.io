@@ -121,6 +121,7 @@ const firebaseConfig = window.FIREBASE_CONFIG;
 const cloudConfigured = Boolean(firebaseConfig && firebaseConfig.apiKey &&
   firebaseConfig.authDomain && firebaseConfig.projectId && firebaseConfig.appId &&
   !String(firebaseConfig.apiKey).includes("REPLACE"));
+let authStateReady = !cloudConfigured;
 const defaultProfilePicture = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">' +
   '<rect width="128" height="128" rx="64" fill="#dce6fa"/>' +

@@ -627,10 +627,14 @@ button:focus-visible { outline: 3px solid #89a3f4; outline-offset: 2px; }
 .player-slot.is-draw { color: #8a6413; background: #fff7e2; }
 
 .player-slot.is-current-user {
-  --current-user-highlight-start: #e9f7ee;
-  --current-user-highlight-end: #d5efde;
+  --current-user-highlight-start: #e1f3e7;
+  --current-user-highlight-end: #c2e8cf;
   --current-user-highlight-glow: rgba(40, 139, 79, .16);
   background-color: var(--current-user-highlight-start);
+  box-shadow: inset 0 0 0 1px var(--current-user-highlight-glow);
+}
+
+.round-column.is-current-round .player-slot.is-current-user {
   animation: current-player-highlight-breathe 2.8s ease-in-out infinite alternate;
 }
 
@@ -678,6 +682,19 @@ button:focus-visible { outline: 3px solid #89a3f4; outline-offset: 2px; }
 .player-name {
   flex: 1 1 auto;
   min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.player-avatar {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border: 1px solid rgba(115, 130, 155, .25);
+  border-radius: 50%;
+  background-color: #f0f3f8;
+  object-fit: cover;
 }
 
 .player-name-label {
@@ -700,7 +717,7 @@ button:focus-visible { outline: 3px solid #89a3f4; outline-offset: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .player-slot.is-current-user {
+  .round-column.is-current-round .player-slot.is-current-user {
     animation: none;
     background-color: var(--current-user-highlight-start);
     box-shadow: inset 0 0 0 1px var(--current-user-highlight-glow);
@@ -969,6 +986,8 @@ button:focus-visible { outline: 3px solid #89a3f4; outline-offset: 2px; }
 
 .dark-theme .player-slot + .player-slot, .dark-theme .bye-badge { border-color: #334159; }
 
+.dark-theme .player-avatar { border-color: #43516a; background-color: #25344b; }
+
 .dark-theme .player-slot.is-winner { color: #a8e8c5; background: #153a30; }
 
 .dark-theme .player-slot.is-loser { color: #929db0; background: #202b3d; }
@@ -977,9 +996,10 @@ button:focus-visible { outline: 3px solid #89a3f4; outline-offset: 2px; }
 
 .dark-theme .player-slot.is-current-user {
   --current-user-highlight-start: #183b2c;
-  --current-user-highlight-end: #23503a;
+  --current-user-highlight-end: #2a6947;
   --current-user-highlight-glow: rgba(85, 201, 126, .22);
   background-color: var(--current-user-highlight-start);
+  box-shadow: inset 0 0 0 1px var(--current-user-highlight-glow);
 }
 
 .dark-theme .bye-badge { color: #9caac0; background: #152034; }

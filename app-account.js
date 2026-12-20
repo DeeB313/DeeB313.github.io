@@ -37,12 +37,15 @@ function uniqueRegistrationNames(registrations) {
 function attachRegistrationUids(listing) {
   if (!listing || !Array.isArray(listing.registrations)) return;
   const names = uniqueRegistrationNames(listing.registrations);
-  const uidByName = new Map(listing.registrations.map((registration, index) => [
+  const registrationByName = new Map(listing.registrations.map((registration, index) => [
     names[index],
-    registration.uid
+    registration
   ]));
   players.forEach(player => {
-    if (!player.uid && uidByName.has(player.name)) player.uid = uidByName.get(player.name);
+    const registration = registrationByName.get(player.name);
+    if (!registration) return;
+    if (!player.uid) player.uid = registration.uid;
+    if (!player.photoURL && registration.photoURL) player.photoURL = registration.photoURL;
   });
 }
 
@@ -124,7 +127,7 @@ function closeProfilePage() {
 
 function updateAccessControls() {
   authControls.hidden = !cloudConfigured || Boolean(signedInUser);
-  accountPanel.hidden = cloudConfigured && Boolean(signedInUser);
+  accountPanel.hidden = cloudConfigured && (!authStateReady || Boolean(signedInUser));
   signedInControls.hidden = !cloudConfigured || !signedInUser;
   if (!signedInUser) {
     profilePageOpen = false;
@@ -581,6 +584,7 @@ function renderCloudListingDetails(listing) {
         game: listing.game || "Other",
         playerNames: uniqueRegistrationNames(listing.registrations),
         playerUids: listing.registrations.map(registration => registration.uid || null),
+        playerPhotoURLs: listing.registrations.map(registration => registration.photoURL || null),
         cloudId: listing.id
       });
     });
@@ -608,18 +612,21 @@ async function registerForTournament(listing) {
   }
   try {
     const profile = await firestore.collection("users").doc(signedInUser.uid).get();
-    const displayName = profile.exists && profile.data().displayName
-      ? profile.data().displayName
+    const profileData = profile.exists ? profile.data() : {};
+    const displayName = profileData.displayName
+      ? profileData.displayName
       : signedInUser.email;
+    const photoURL = profileData.photoURL || null;
     await firestore.collection("tournaments").doc(listing.id)
       .collection("registrations").doc(signedInUser.uid).set({
         uid: signedInUser.uid,
         displayName,
+        photoURL,
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
     listing.registrations = listing.registrations.filter(
       registration => registration.uid !== signedInUser.uid
-    ).concat({ uid: signedInUser.uid, displayName });
+    ).concat({ uid: signedInUser.uid, displayName, photoURL });
     renderCloudListingDetails(listing);
     listingDetailFeedback.textContent = "Registration saved for " + listing.name + ".";
   } catch (error) {
@@ -717,22 +724,27 @@ async function watchCloudTournament(id, allowEditing) {
 
 function initializeCloud() {
   if (!cloudConfigured) {
+    authStateReady = true;
     cloudStatus.textContent = "Local-only mode: configure Firebase to enable accounts, shared tournaments, and live standings.";
     updateAccessControls();
     return;
   }
   if (!window.firebase || !firebase.initializeApp) {
+    authStateReady = true;
+    accountPanel.hidden = false;
     cloudStatus.textContent = "Firebase SDK did not load. Check the network connection and reload.";
     cloudTournamentPanel.hidden = true;
     authControls.hidden = true;
     return;
   }
   try {
+    accountStatus.textContent = "Checking sign-in…";
     firebase.initializeApp(firebaseConfig);
     firebaseAuth = firebase.auth();
     firestore = firebase.firestore();
     cloudStatus.textContent = "Online tournament service connected.";
     firebaseAuth.onAuthStateChanged(user => {
+      authStateReady = true;
       signedInUser = user;
       signedInProfile = null;
       signedInRole = "viewer";
@@ -786,6 +798,8 @@ function initializeCloud() {
     updateAccessControls();
   } catch (error) {
     console.error("Could not initialize Firebase.", error);
+    authStateReady = true;
+    accountPanel.hidden = false;
     cloudStatus.textContent = "Could not initialize Firebase: " + error.message;
     authControls.hidden = true;
   }
