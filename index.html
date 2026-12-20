@@ -79,13 +79,100 @@
 
     .account-panel, .cloud-tournament-panel { margin: 12px 0; }
 
-    .account-form { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; }
+    .account-panel {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(320px, 1fr);
+      align-items: center;
+      gap: 32px;
+      padding: 24px;
+    }
 
-    .account-form label { margin: 0; }
+    .account-intro .eyebrow {
+      margin: 0 0 8px;
+      color: #3156c6;
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
 
-    .account-form input { width: min(230px, 100%); }
+    .account-intro h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); }
 
-    .account-status, .cloud-status { margin: 8px 0 0; font-size: .84rem; }
+    .account-intro p { max-width: 430px; margin: 8px 0 0; color: #65728a; }
+
+    .account-access { width: 100%; max-width: 500px; justify-self: end; }
+
+    .auth-card {
+      padding: 16px;
+      border: 1px solid #e0e5ef;
+      border-radius: 14px;
+      background: #f8faff;
+    }
+
+    .auth-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-bottom: 16px;
+      padding: 4px;
+      border-radius: 10px;
+      background: #edf2ff;
+    }
+
+    .auth-mode-tab {
+      margin: 0;
+      padding: 9px 12px;
+      color: #596579;
+      background: transparent;
+      font-size: .88rem;
+    }
+
+    .auth-mode-tab[aria-pressed="true"] {
+      color: #2444a8;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(37, 51, 82, .14);
+    }
+
+    .account-form { display: grid; gap: 13px; }
+
+    .account-form label { margin: 0; font-size: .86rem; }
+
+    .account-form input { display: block; width: 100%; min-height: 44px; margin-top: 6px; }
+
+    .account-form button { width: 100%; margin: 2px 0 0; }
+
+    .auth-help { margin: -5px 0 0; color: #65728a; font-size: .76rem; }
+
+    .auth-reset-button {
+      display: block;
+      margin: 11px auto 0;
+      padding: 4px 8px;
+      color: #3156c6;
+      background: transparent;
+      font-size: .8rem;
+    }
+
+    .auth-reset-button:hover:not(:disabled) { color: #2444a8; background: transparent; transform: none; }
+
+    .account-status, .cloud-status { margin: 10px 0 0; font-size: .84rem; }
+
+    .account-user-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+    .account-user-row p { margin: 0; }
+
+    .account-role {
+      display: inline-flex;
+      margin-top: 6px !important;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: #3156c6;
+      background: #edf2ff;
+      font-size: .74rem;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    #admin-users { grid-column: 1 / -1; }
 
     .cloud-tournament-list { display: grid; gap: 10px; margin-top: 12px; }
 
@@ -494,6 +581,20 @@
 
     .dark-theme .account-status, .dark-theme .cloud-status { color: #a0aec3; }
 
+    .dark-theme .account-intro .eyebrow, .dark-theme .auth-reset-button { color: #b5c7ff; }
+
+    .dark-theme .account-intro p, .dark-theme .auth-help { color: #a0aec3; }
+
+    .dark-theme .auth-card { border-color: #334159; background: #101a2b; }
+
+    .dark-theme .auth-mode-tabs { background: #0e1522; }
+
+    .dark-theme .auth-mode-tab { color: #a0aec3; }
+
+    .dark-theme .auth-mode-tab[aria-pressed="true"] { color: #e4eaf5; background: #25375c; }
+
+    .dark-theme .account-role { color: #b5c7ff; background: #25375c; }
+
     .dark-theme .tab-button[aria-selected="true"] {
       border-color: #29364b;
       border-bottom-color: #172235;
@@ -554,7 +655,9 @@
       .bracket { gap: 28px; }
       .round-actions { align-items: flex-start; flex-direction: column; }
       .tournament-banner { align-items: flex-start; flex-direction: column; }
-      .account-form { align-items: stretch; flex-direction: column; }
+      .account-panel { grid-template-columns: 1fr; gap: 18px; padding: 18px; }
+      .account-access { max-width: none; justify-self: stretch; }
+      .account-form { align-items: stretch; }
       .account-form input { width: 100%; }
       .user-approval-row { align-items: flex-start; flex-direction: column; }
       .results-folder-tools { align-items: flex-start; flex-direction: column; }
@@ -589,28 +692,46 @@
     </header>
 
     <section class="card account-panel" id="account-panel">
-      <h2>Account</h2>
-      <p class="cloud-status" id="cloud-status" role="status" aria-live="polite"></p>
-      <div id="auth-controls">
-        <div class="account-form">
-          <label for="account-name">Display name
-            <input id="account-name" type="text" maxlength="60" autocomplete="name">
-          </label>
-          <label for="account-email">Email
-            <input id="account-email" type="email" autocomplete="email">
-          </label>
-          <label for="account-password">Password
-            <input id="account-password" type="password" minlength="6" autocomplete="current-password">
-          </label>
-          <button id="sign-in-button" type="button">Sign in</button>
-          <button class="secondary" id="sign-up-button" type="button">Create account</button>
+      <div class="account-intro">
+        <p class="eyebrow">Swiss Bracket account</p>
+        <h2 id="account-heading">Your tournament hub</h2>
+        <p id="account-description">Sign in to browse tournaments and live standings, or create an account to register as a player. You can spectate with a viewer account.</p>
+      </div>
+      <div class="account-access">
+        <p class="cloud-status" id="cloud-status" role="status" aria-live="polite"></p>
+        <div id="auth-controls">
+          <div class="auth-card">
+            <div class="auth-mode-tabs" role="group" aria-label="Account options">
+              <button class="auth-mode-tab" id="sign-in-tab" type="button" aria-pressed="true">Sign in</button>
+              <button class="auth-mode-tab" id="create-account-tab" type="button" aria-pressed="false">Create account</button>
+            </div>
+            <form class="account-form" id="account-form">
+              <label id="account-name-field" for="account-name" hidden>Display name
+                <input id="account-name" type="text" maxlength="60" autocomplete="name">
+              </label>
+              <label for="account-email">Email address
+                <input id="account-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              </label>
+              <label for="account-password">Password
+                <input id="account-password" type="password" minlength="6" autocomplete="current-password" placeholder="Your password" aria-describedby="password-help" required>
+              </label>
+              <p class="auth-help" id="password-help" hidden>Use at least 6 characters. Your password is kept private by Firebase.</p>
+              <button id="auth-submit-button" type="submit">Sign in</button>
+            </form>
+            <button class="auth-reset-button" id="reset-password-button" type="button">Forgot password?</button>
+          </div>
         </div>
+        <div id="signed-in-controls" hidden>
+          <div class="account-user-row">
+            <div>
+              <p id="account-identity"></p>
+              <p class="account-role" id="account-role"></p>
+            </div>
+            <button class="secondary" id="sign-out-button" type="button">Sign out</button>
+          </div>
+        </div>
+        <p class="account-status" id="account-status" role="status" aria-live="polite"></p>
       </div>
-      <div id="signed-in-controls" hidden>
-        <p id="account-identity"></p>
-        <button class="secondary" id="sign-out-button" type="button">Sign out</button>
-      </div>
-      <p class="account-status" id="account-status" role="status" aria-live="polite"></p>
       <section id="admin-users" hidden>
         <h3>Manage access</h3>
         <p class="hint">Approved users can manage tournaments. Users can register; viewers can only watch.</p>
@@ -815,9 +936,22 @@
     const cloudStatus = document.querySelector("#cloud-status");
     const accountStatus = document.querySelector("#account-status");
     const listingStatus = document.querySelector("#listing-status");
+    const accountHeading = document.querySelector("#account-heading");
+    const accountDescription = document.querySelector("#account-description");
     const authControls = document.querySelector("#auth-controls");
     const signedInControls = document.querySelector("#signed-in-controls");
     const accountIdentity = document.querySelector("#account-identity");
+    const accountRole = document.querySelector("#account-role");
+    const accountForm = document.querySelector("#account-form");
+    const accountNameField = document.querySelector("#account-name-field");
+    const accountNameInput = document.querySelector("#account-name");
+    const accountEmailInput = document.querySelector("#account-email");
+    const accountPasswordInput = document.querySelector("#account-password");
+    const authSubmitButton = document.querySelector("#auth-submit-button");
+    const passwordHelp = document.querySelector("#password-help");
+    const resetPasswordButton = document.querySelector("#reset-password-button");
+    const signInTab = document.querySelector("#sign-in-tab");
+    const createAccountTab = document.querySelector("#create-account-tab");
     const cloudTournamentPanel = document.querySelector("#cloud-tournament-panel");
     const cloudTournamentList = document.querySelector("#cloud-tournament-list");
     const createListingForm = document.querySelector("#create-listing-form");
@@ -860,6 +994,7 @@
     let cloudTournamentUnsubscribe = null;
     let cloudTournamentId = null;
     let cloudTournamentCompleted = false;
+    let accountMode = "sign-in";
 
     function canManageTournaments() {
       return !cloudConfigured || signedInRole === "admin" || signedInRole === "approved";
@@ -867,6 +1002,17 @@
 
     function canRegisterForTournaments() {
       return signedInRole === "user" || signedInRole === "approved" || signedInRole === "admin";
+    }
+
+    function stopTournamentListingsListener() {
+      if (tournamentListingsUnsubscribe) {
+        tournamentListingsUnsubscribe();
+        tournamentListingsUnsubscribe = null;
+      }
+      registrationListeners.forEach(unsubscribe => unsubscribe());
+      registrationListeners.clear();
+      cloudTournamentRecords.clear();
+      cloudTournamentList.replaceChildren();
     }
 
     function uniqueRegistrationNames(registrations) {
@@ -887,8 +1033,9 @@
     function updateAccessControls() {
       authControls.hidden = !cloudConfigured || Boolean(signedInUser);
       signedInControls.hidden = !cloudConfigured || !signedInUser;
-      createListingForm.hidden = !cloudConfigured || !canManageTournaments();
+      createListingForm.hidden = !cloudConfigured || !signedInUser || !canManageTournaments();
       adminUsersPanel.hidden = !cloudConfigured || signedInRole !== "admin";
+      cloudTournamentPanel.hidden = !cloudConfigured || !signedInUser;
       document.querySelector("#setup").hidden = cloudConfigured;
       newEventPanel.hidden = cloudConfigured;
       document.querySelector("#setup-screen > .view-tabs").hidden = cloudConfigured;
@@ -898,6 +1045,16 @@
       saveResultsButton.hidden = cloudConfigured;
       if (signedInUser) {
         accountIdentity.textContent = signedInUser.email + " · " + signedInRole;
+        accountRole.textContent = signedInRole;
+        accountHeading.textContent = "Your account";
+        accountDescription.textContent = "Your tournaments and access are ready. Sign out whenever you use a shared device.";
+      } else {
+        accountHeading.textContent = accountMode === "create-account"
+          ? "Create your player account"
+          : "Your tournament hub";
+        accountDescription.textContent = accountMode === "create-account"
+          ? "Create an account to register for tournaments. Ask an admin if you need viewer-only access."
+          : "Sign in to browse published tournaments and live standings. Player accounts can register; viewer accounts are read-only.";
       }
       if (cloudConfigured && signedInRole === "admin") {
         startAdminUsersListener();
@@ -906,15 +1063,13 @@
         adminUsersUnsubscribe = null;
         userApprovalList.replaceChildren();
       }
-      if (cloudConfigured && tournamentListingsUnsubscribe === null) {
+      if (cloudConfigured && signedInUser && tournamentListingsUnsubscribe === null) {
         startTournamentListingsListener();
       }
-      if (cloudTournamentRecords.size) {
+      if (signedInUser && cloudTournamentRecords.size) {
         renderCloudTournamentListings(Array.from(cloudTournamentRecords.values()));
       }
-      if (!cloudConfigured) {
-        cloudTournamentPanel.hidden = true;
-      }
+      if (!signedInUser) stopTournamentListingsListener();
     }
 
     function startAdminUsersListener() {
@@ -960,7 +1115,7 @@
     }
 
     function startTournamentListingsListener() {
-      if (!firestore || tournamentListingsUnsubscribe) return;
+      if (!firestore || !signedInUser || tournamentListingsUnsubscribe) return;
       cloudTournamentPanel.hidden = false;
       tournamentListingsUnsubscribe = firestore.collection("tournaments").orderBy("date", "asc")
         .onSnapshot(snapshot => {
@@ -1120,7 +1275,10 @@
     }
 
     async function watchCloudTournament(id) {
-      if (!firestore) return;
+      if (!firestore || !signedInUser) {
+        accountStatus.textContent = "Sign in to view tournament details.";
+        return;
+      }
       if (cloudTournamentUnsubscribe) cloudTournamentUnsubscribe();
       cloudTournamentId = id;
       cloudTournamentCompleted = false;
@@ -1156,7 +1314,7 @@
       }
       if (!window.firebase || !firebase.initializeApp) {
         cloudStatus.textContent = "Firebase SDK did not load. Check the network connection and reload.";
-        cloudTournamentPanel.hidden = false;
+        cloudTournamentPanel.hidden = true;
         authControls.hidden = true;
         return;
       }
@@ -1167,16 +1325,19 @@
         cloudStatus.textContent = "Online tournament service connected.";
         firebaseAuth.onAuthStateChanged(user => {
           signedInUser = user;
-          signedInRole = user ? "user" : "viewer";
+          signedInRole = "viewer";
           if (userProfileUnsubscribe) {
             userProfileUnsubscribe();
             userProfileUnsubscribe = null;
           }
           if (!user) {
-            accountStatus.textContent = "Sign in to register. Visitors can view live tournaments.";
+            if (cloudTournamentId) returnToTournaments();
+            accountStatus.textContent = "Sign in to see published tournaments.";
             updateAccessControls();
             return;
           }
+          accountStatus.textContent = "Checking your account access…";
+          updateAccessControls();
           const profileRef = firestore.collection("users").doc(user.uid);
           userProfileUnsubscribe = profileRef.onSnapshot(async profileSnapshot => {
             try {
@@ -1210,41 +1371,98 @@
       }
     }
 
-    document.querySelector("#sign-in-button").addEventListener("click", async () => {
+    function setAccountMode(mode) {
+      accountMode = mode;
+      const creatingAccount = mode === "create-account";
+      accountNameField.hidden = !creatingAccount;
+      accountNameInput.required = creatingAccount;
+      accountPasswordInput.minLength = creatingAccount ? 6 : 0;
+      accountPasswordInput.autocomplete = creatingAccount ? "new-password" : "current-password";
+      accountPasswordInput.placeholder = creatingAccount ? "At least 6 characters" : "Your password";
+      passwordHelp.hidden = !creatingAccount;
+      resetPasswordButton.hidden = creatingAccount;
+      authSubmitButton.textContent = creatingAccount ? "Create account" : "Sign in";
+      signInTab.setAttribute("aria-pressed", String(!creatingAccount));
+      createAccountTab.setAttribute("aria-pressed", String(creatingAccount));
+      accountStatus.textContent = "";
+      if (!signedInUser) {
+        accountHeading.textContent = creatingAccount ? "Create your player account" : "Your tournament hub";
+        accountDescription.textContent = creatingAccount
+          ? "Create an account to register for tournaments. Ask an admin if you need viewer-only access."
+          : "Sign in to browse published tournaments and live standings. Player accounts can register; viewer accounts are read-only.";
+      }
+    }
+
+    function authErrorMessage(error) {
+      const messages = {
+        "auth/email-already-in-use": "That email already has an account. Sign in instead.",
+        "auth/invalid-credential": "Email or password is incorrect.",
+        "auth/invalid-email": "Enter a valid email address.",
+        "auth/network-request-failed": "Network error. Check your connection and try again.",
+        "auth/too-many-requests": "Too many attempts. Wait a little and try again.",
+        "auth/weak-password": "Choose a password with at least 6 characters.",
+        "auth/user-disabled": "This account has been disabled. Contact an administrator.",
+        "auth/user-not-found": "No account was found for that email.",
+        "auth/wrong-password": "Email or password is incorrect."
+      };
+      return messages[error.code] || error.message;
+    }
+
+    signInTab.addEventListener("click", () => setAccountMode("sign-in"));
+    createAccountTab.addEventListener("click", () => setAccountMode("create-account"));
+
+    accountForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!firebaseAuth) {
+        accountStatus.textContent = "Firebase Authentication is unavailable. Check your connection and reload.";
+        return;
+      }
+      const email = accountEmailInput.value.trim();
+      authSubmitButton.disabled = true;
       try {
-        await firebaseAuth.signInWithEmailAndPassword(
-          document.querySelector("#account-email").value.trim(),
-          document.querySelector("#account-password").value
-        );
-        accountStatus.textContent = "Signed in.";
+        if (accountMode === "create-account") {
+          const displayName = accountNameInput.value.trim();
+          const credential = await firebaseAuth.createUserWithEmailAndPassword(email, accountPasswordInput.value);
+          await credential.user.updateProfile({ displayName });
+          await firestore.collection("users").doc(credential.user.uid).set({
+            email: credential.user.email,
+            displayName,
+            role: "user",
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          accountStatus.textContent = "Account created. You can now browse and register for tournaments.";
+        } else {
+          await firebaseAuth.signInWithEmailAndPassword(email, accountPasswordInput.value);
+          accountStatus.textContent = "Signed in. Loading your tournament access…";
+        }
       } catch (error) {
-        console.error("Sign in failed.", error);
-        accountStatus.textContent = "Sign in failed: " + error.message;
+        console.error(accountMode === "create-account" ? "Account creation failed." : "Sign in failed.", error);
+        accountStatus.textContent = authErrorMessage(error);
+      } finally {
+        authSubmitButton.disabled = false;
       }
     });
 
-    document.querySelector("#sign-up-button").addEventListener("click", async () => {
-      const displayName = document.querySelector("#account-name").value.trim();
-      if (!displayName) {
-        accountStatus.textContent = "Enter a display name to create an account.";
+    resetPasswordButton.addEventListener("click", async () => {
+      const email = accountEmailInput.value.trim();
+      if (!email) {
+        accountStatus.textContent = "Enter your email address first.";
+        accountEmailInput.focus();
         return;
       }
+      if (!firebaseAuth) {
+        accountStatus.textContent = "Firebase Authentication is unavailable. Check your connection and reload.";
+        return;
+      }
+      resetPasswordButton.disabled = true;
       try {
-        const credential = await firebaseAuth.createUserWithEmailAndPassword(
-          document.querySelector("#account-email").value.trim(),
-          document.querySelector("#account-password").value
-        );
-        await credential.user.updateProfile({ displayName });
-        await firestore.collection("users").doc(credential.user.uid).set({
-          email: credential.user.email,
-          displayName,
-          role: "user",
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-        accountStatus.textContent = "Account created. You can register for tournaments.";
+        await firebaseAuth.sendPasswordResetEmail(email);
+        accountStatus.textContent = "Password reset instructions were sent if an account exists for that email.";
       } catch (error) {
-        console.error("Account creation failed.", error);
-        accountStatus.textContent = "Account creation failed: " + error.message;
+        console.error("Could not send password reset email.", error);
+        accountStatus.textContent = authErrorMessage(error);
+      } finally {
+        resetPasswordButton.disabled = false;
       }
     });
 
@@ -2818,6 +3036,7 @@
 
     setDefaultTournamentDate();
     document.querySelector("#listing-date").value = tournamentDateInput.value;
+    setAccountMode("sign-in");
     initializeCloud();
     initializeResultsFolder();
   </script>

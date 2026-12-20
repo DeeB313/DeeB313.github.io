@@ -32,7 +32,7 @@ service cloud.firestore {
     }
 
     match /tournaments/{tournamentId} {
-      allow read: if true;
+      allow read: if signedIn();
       allow create: if canManageTournaments()
         && request.resource.data.createdBy == request.auth.uid
         && request.resource.data.status == "registration"
@@ -53,7 +53,7 @@ service cloud.firestore {
       allow delete: if isAdmin();
 
       match /registrations/{userId} {
-        allow read: if true;
+        allow read: if signedIn();
         allow create: if signedIn()
           && request.auth.uid == userId
           && userRole() in ["user", "approved", "admin"]
