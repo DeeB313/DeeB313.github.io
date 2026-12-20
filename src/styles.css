@@ -661,15 +661,15 @@ p { line-height: 1.5; }
   transform: translate(-50%, -50%);
   margin: 0;
   padding: 4px 9px;
-  border: 1px solid rgba(89, 109, 145, .22);
+  border: 1px solid #8199df;
   border-radius: 999px;
-  color: #53627a;
-  background: rgba(255, 255, 255, .76);
+  color: #2444a8;
+  background: #dce6ff;
   font-size: .68rem;
   font-weight: 750;
   letter-spacing: .08em;
   text-transform: uppercase;
-  opacity: .18;
+  opacity: 1;
   pointer-events: none;
 }
 
@@ -1173,9 +1173,9 @@ button:focus-visible { outline: 3px solid #89a3f4; outline-offset: 2px; }
 }
 
 .dark-theme .cloud-tournament-game {
-  border-color: rgba(172, 190, 223, .22);
-  color: #c3cee0;
-  background: rgba(20, 32, 51, .78);
+  border-color: #8199df;
+  color: #f1f5ff;
+  background: #3156c6;
 }
 
 .dark-theme .cloud-tournament-card p { color: #a0aec3; }
