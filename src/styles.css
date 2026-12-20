@@ -418,9 +418,15 @@ p { line-height: 1.5; }
 
 .dashboard-empty { margin: 0; padding: 24px 12px; color: #65728a; text-align: center; }
 
-.cloud-tournament-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.cloud-tournament-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
 
-.cloud-tournament-heading h3 { margin: 0; overflow-wrap: anywhere; font-size: 1rem; }
+.cloud-tournament-heading h3 { flex: 1 1 auto; min-width: 0; margin: 0; overflow-wrap: anywhere; }
 
 .cloud-tournament-status {
   flex: 0 0 auto;
@@ -456,7 +462,7 @@ p { line-height: 1.5; }
   grid-row: 1;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: clamp(180px, 30vw, 340px);
+  max-height: clamp(180px, 24vw, 240px);
   overflow: hidden;
   background:
     radial-gradient(ellipse at 75% 30%, rgba(255, 255, 255, .36), transparent 34%),
@@ -642,7 +648,8 @@ p { line-height: 1.5; }
 
 .cloud-tournament-game {
   display: inline-block;
-  margin-bottom: 6px;
+  flex: 0 0 auto;
+  margin: 0;
   padding: 4px 9px;
   border: 1px solid rgba(89, 109, 145, .22);
   border-radius: 999px;
@@ -717,7 +724,6 @@ p { line-height: 1.5; }
   padding-bottom: 12px;
 }
 
-#tournament.clean-standings-view .tournament-banner > div:first-child,
 #tournament.clean-standings-view #swiss-card > .section-heading,
 #tournament.clean-standings-view #choose-results-folder-tournament,
 #tournament.clean-standings-view #save-results-button,
@@ -1414,6 +1420,7 @@ button:focus-visible { outline: 3px solid #89a3f4; outline-offset: 2px; }
   .cloud-tournament-art {
     grid-column: 1;
     grid-row: 2;
+    max-height: clamp(180px, 45vw, 240px);
   }
   .artwork-editor { padding: 14px; }
   .cloud-tournament-card h3 { font-size: 1rem; }
@@ -1446,12 +1453,22 @@ button:focus-visible { outline: 3px solid #89a3f4; outline-offset: 2px; }
 
 @media (max-width: 420px) {
   .site-header {
-    grid-template-columns: 42px minmax(0, 1fr);
-    grid-template-rows: auto auto;
+    grid-template-columns: 42px minmax(0, 1fr) 38px;
+    grid-template-rows: auto auto auto;
   }
   .site-brand { grid-column: 2; grid-row: 1; }
   .mobile-menu-toggle { grid-column: 1; grid-row: 1; }
-  .site-header-actions { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
+  .site-header-actions { display: contents; }
+  .site-header-actions > .profile-menu-button {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .site-header-actions > .header-timer-group {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    justify-self: end;
+  }
   .site-navigation { grid-row: 3; }
   .site-brand-button { font-size: 1.15rem; }
 }

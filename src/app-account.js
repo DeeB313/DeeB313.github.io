@@ -542,7 +542,10 @@ function createTournamentCard(listing, positionOverride) {
   gameLabel.textContent = card.dataset.game;
   const title = document.createElement("h3");
   title.textContent = listing.name || "Untitled tournament";
-  content.append(gameLabel, title);
+  const heading = document.createElement("div");
+  heading.className = "cloud-tournament-heading";
+  heading.append(gameLabel, title);
+  content.append(heading);
   card.append(artwork, content);
   return { card, content, artwork, artworkImage };
 }
