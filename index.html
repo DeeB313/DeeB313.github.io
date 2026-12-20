@@ -15,6 +15,8 @@
 
     [hidden] { display: none !important; }
 
+    [hidden] { display: none !important; }
+
     body { min-height: 100vh; margin: 0; padding: 24px 16px; background: #f1f4fa; }
 
     main { max-width: 1100px; margin: 0 auto; }
@@ -36,6 +38,58 @@
     .page-title { min-width: 0; }
 
     .page-heading p { margin: 6px 0 0; color: #65728a; }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-height: 56px;
+      margin-bottom: 12px;
+    }
+
+    .site-brand { flex: 0 0 auto; }
+
+    .site-navigation { display: flex; align-items: center; flex: 1 1 auto; min-width: 0; }
+
+    .site-navigation .dashboard-tabs { justify-content: center; width: 100%; margin: 0; }
+
+    .site-header-actions { display: flex; align-items: center; flex: 0 0 auto; }
+
+    .profile-menu-button {
+      display: block;
+      width: 46px;
+      height: 46px;
+      margin: 0;
+      padding: 2px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: #edf2ff;
+      box-shadow: 0 2px 8px rgba(37, 51, 82, .2);
+    }
+
+    .profile-menu-button:hover:not(:disabled) { transform: none; }
+
+    .profile-menu-button img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+    .mobile-menu-toggle, .mobile-profile-link { display: none; }
+
+    .account-status:empty { display: none; }
+
+    .profile-page { max-width: 760px; margin: 12px auto; }
+
+    .profile-page-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+
+    .profile-page-heading button { margin: 0; }
+
+    .profile-details-form { display: flex; align-items: end; gap: 10px; margin: 16px 0 0; }
+
+    .profile-details-form label { flex: 1 1 auto; margin: 0; font-size: .82rem; }
+
+    .profile-details-form input { display: block; width: 100%; min-height: 40px; margin-top: 5px; }
+
+    .profile-details-form button { flex: 0 0 auto; margin: 0; }
+
+    .profile-details-status { min-height: 1.2em; margin: 6px 0 0; font-size: .8rem; }
 
     .card {
       margin: 12px 0;
@@ -408,6 +462,30 @@
 
     .tournament-banner-actions button { margin: 0; }
 
+    #open-bracket-from-standings { display: none; }
+
+    #tournament.clean-standings-view .tournament-banner {
+      justify-content: flex-start;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    #tournament.clean-standings-view .tournament-banner > div:first-child,
+    #tournament.clean-standings-view #swiss-card > .section-heading,
+    #tournament.clean-standings-view #swiss-card > .view-tabs,
+    #tournament.clean-standings-view #choose-results-folder-tournament,
+    #tournament.clean-standings-view #save-results-button,
+    #tournament.clean-standings-view #cut-setup,
+    #tournament.clean-standings-view #cut-card { display: none !important; }
+
+    #tournament.clean-standings-view .tournament-banner-actions {
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #tournament.clean-standings-view #open-bracket-from-standings { display: inline-flex; }
+
     .bracket-tools { display: flex; align-items: center; gap: 8px; }
 
     .bracket-tools button { margin: 0; padding: 8px 11px; font-size: .78rem; }
@@ -557,8 +635,6 @@
 
     .player-slot.is-draw { color: #8a6413; background: #fff7e2; }
 
-    .player-slot.is-current-user { box-shadow: inset 0 0 0 2px #e2a72e; }
-
     .bye-badge {
       display: block;
       padding: 5px 12px;
@@ -594,7 +670,20 @@
 
     .champion { color: #146b4a; font-size: 1.1rem; font-weight: 750; }
 
-    .player-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .player-name {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .player-slot.is-current-user .player-name {
+      padding: 2px 8px;
+      border: 2px solid #bd850d;
+      border-radius: 7px;
+      box-shadow: 0 0 0 2px rgba(189, 133, 13, .16);
+    }
 
     .game-score {
       width: 40px;
@@ -703,6 +792,8 @@
       box-shadow: 0 5px 20px rgba(37, 51, 82, .12);
     }
 
+    .timer-sync-status { flex: 1 0 100%; margin: 0; color: #a12626; font-size: .76rem; }
+
     .timer-display {
       width: 70px;
       min-width: 70px;
@@ -748,6 +839,8 @@
     .dark-theme .timer-display { border-color: transparent; background: transparent; }
 
     .dark-theme .timer-display:focus { border-color: #43516a; }
+
+    .dark-theme .timer-sync-status { color: #ffb3b3; }
 
     .dark-theme .round-indicator, .dark-theme .round-badge { color: #b5c7ff; background: #25375c; }
 
@@ -795,6 +888,10 @@
     .dark-theme .account-profile-card { border-color: #334159; background: #101a2b; }
 
     .dark-theme .account-photo { border-color: #25344d; background: #25375c; }
+
+    .dark-theme .site-header { background: #0e1522; }
+
+    .dark-theme .profile-menu-button { border-color: #25344d; background: #25375c; }
 
     .dark-theme .account-profile-info p, .dark-theme .profile-picture-help,
     .dark-theme .profile-picture-status { color: #a0aec3; }
@@ -853,6 +950,11 @@
 
     .dark-theme .player-slot.is-draw { color: #f0cb78; background: #382f1a; }
 
+    .dark-theme .player-slot.is-current-user .player-name {
+      border-color: #f2c65d;
+      box-shadow: 0 0 0 2px rgba(242, 198, 93, .2);
+    }
+
     .dark-theme .bye-badge { color: #9caac0; background: #152034; }
 
     .dark-theme .game-score { border-color: #43516a; color: #e4eaf5; background: #101a2b; }
@@ -888,6 +990,78 @@
     @media (max-width: 700px) {
       body { padding: 24px 12px; }
       .page-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .site-header {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        gap: 8px;
+        min-height: 48px;
+      }
+      .site-brand { grid-column: 2; grid-row: 1; justify-self: center; }
+      .site-brand h1 { font-size: clamp(1.35rem, 5vw, 1.8rem); }
+      .mobile-menu-toggle {
+        display: inline-flex;
+        grid-column: 1;
+        grid-row: 1;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        margin: 0;
+        padding: 9px;
+        border: 1px solid #d5ddec;
+        border-radius: 10px;
+        color: #24334d;
+        background: #fff;
+      }
+      .menu-lines { display: grid; width: 20px; gap: 4px; }
+      .menu-lines span { display: block; height: 2px; border-radius: 2px; background: currentColor; }
+      .site-header-actions { grid-column: 3; grid-row: 1; justify-self: end; }
+      .profile-menu-button { width: 42px; height: 42px; }
+      .site-navigation {
+        display: none;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #e0e5ef;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 10px 24px rgba(37, 51, 82, .1);
+      }
+      .site-header.menu-open .site-navigation { display: flex; }
+      .site-navigation .dashboard-tabs { align-items: stretch; flex-direction: column; gap: 4px; border: 0; }
+      .site-navigation .dashboard-tab {
+        width: 100%;
+        margin: 0;
+        padding: 11px 12px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        text-align: left;
+      }
+      .site-navigation .dashboard-tab[aria-selected="true"] { border-color: #dce5fb; color: #2444a8; background: #edf2ff; }
+      .mobile-profile-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        margin: 0;
+        padding: 8px 12px;
+        border-top: 1px solid #e7ebf3;
+        border-radius: 0;
+        color: #3156c6;
+        background: transparent;
+        text-align: left;
+      }
+      .mobile-profile-link:hover:not(:disabled) { background: #edf2ff; transform: none; }
+      .mobile-profile-photo { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+      .dark-theme .mobile-menu-toggle { border-color: #334159; color: #e4eaf5; background: #172235; }
+      .dark-theme .site-navigation { border-color: #334159; background: #172235; }
+      .dark-theme .site-navigation .dashboard-tab[aria-selected="true"] { border-color: #43516a; color: #b5c7ff; background: #25375c; }
+      .dark-theme .mobile-profile-link { border-color: #334159; color: #b5c7ff; }
+      .dark-theme .mobile-profile-link:hover:not(:disabled) { background: #25375c; }
       .bracket { gap: 28px; }
       .round-actions { align-items: flex-start; flex-direction: column; }
       .tournament-banner { align-items: flex-start; flex-direction: column; }
@@ -896,6 +1070,8 @@
       .account-form { align-items: stretch; }
       .account-form input { width: 100%; }
       .account-profile-card { padding: 14px; }
+      .profile-details-form { align-items: stretch; flex-direction: column; }
+      .profile-details-form button { width: 100%; }
       .user-approval-row { grid-template-columns: 1fr; gap: 10px; }
       .admin-panel { padding: 14px; }
       .results-folder-tools { align-items: flex-start; flex-direction: column; }
@@ -915,9 +1091,27 @@
 </head>
 <body class="dark-theme">
   <main>
-    <header class="page-heading">
-      <div class="page-title">
-        <h1>Swiss Bracket</h1>
+    <header class="site-header" id="site-header">
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-navigation" hidden>
+        <span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <div class="site-brand"><h1>Swiss Bracket</h1></div>
+      <div class="site-navigation" id="site-navigation" hidden>
+        <nav class="dashboard-tabs" id="dashboard-navigation" role="tablist" aria-label="Tournament menu">
+          <button class="dashboard-tab" id="current-tournaments-tab" type="button" role="tab" aria-selected="true" aria-controls="current-tournaments-panel">Current</button>
+          <button class="dashboard-tab" id="create-tournament-tab" type="button" role="tab" aria-selected="false" aria-controls="create-tournament-panel" hidden>Create</button>
+          <button class="dashboard-tab" id="past-tournaments-tab" type="button" role="tab" aria-selected="false" aria-controls="past-tournaments-panel" tabindex="-1">Past results</button>
+          <button class="dashboard-tab" id="manage-users-tab" type="button" role="tab" aria-selected="false" aria-controls="manage-users-panel" tabindex="-1" hidden>Users</button>
+        </nav>
+        <button class="mobile-profile-link" id="mobile-profile-link" type="button" hidden>
+          <img class="mobile-profile-photo" id="mobile-profile-photo" alt="">
+          <span>My profile</span>
+        </button>
+      </div>
+      <div class="site-header-actions">
+        <button class="profile-menu-button" id="profile-menu-button" type="button" aria-label="Open profile" hidden>
+          <img id="menu-profile-photo" alt="">
+        </button>
       </div>
     </header>
 
@@ -952,47 +1146,55 @@
             <button class="auth-reset-button" id="reset-password-button" type="button">Forgot password?</button>
           </div>
         </div>
-        <div id="signed-in-controls" hidden>
-          <div class="account-profile-card">
-            <div class="account-profile-header">
-              <img class="account-photo" id="account-photo" alt="Default profile picture">
-              <div class="account-profile-info">
-                <h3 id="account-display-name"></h3>
-                <p id="account-identity"></p>
-                <p class="account-role" id="account-role"></p>
-              </div>
+      </div>
+    </section>
+    <p class="account-status" id="account-status" role="status" aria-live="polite"></p>
+
+    <section class="card profile-page" id="profile-page" hidden>
+      <div class="profile-page-heading">
+        <h2>Profile</h2>
+        <button class="secondary" id="close-profile-page" type="button">Back</button>
+      </div>
+      <div id="signed-in-controls" hidden>
+        <div class="account-profile-card">
+          <div class="account-profile-header">
+            <img class="account-photo" id="account-photo" alt="Default profile picture">
+            <div class="account-profile-info">
+              <h3 id="account-display-name"></h3>
+              <p id="account-identity"></p>
+              <p class="account-role" id="account-role"></p>
             </div>
-            <section class="profile-avatar-picker" aria-label="Profile picture presets">
-              <p>Choose an avatar</p>
-              <div class="avatar-presets" id="avatar-presets"></div>
-            </section>
-            <form class="profile-photo-url-form" id="profile-photo-url-form">
-              <label for="profile-photo-url">Or use a direct HTTPS image URL</label>
-              <div class="profile-photo-url-controls">
-                <input id="profile-photo-url" type="url" maxlength="1900" autocomplete="url" placeholder="https://example.com/photo.jpg">
-                <button type="submit">Save URL</button>
-              </div>
-            </form>
-            <p class="profile-picture-help">Use a direct image link. Its host may see requests when profiles are viewed.</p>
-            <div class="account-profile-actions">
-              <button class="secondary" id="remove-profile-photo-button" type="button" hidden>Use default</button>
-              <button class="secondary" id="sign-out-button" type="button">Sign out</button>
-            </div>
-            <p class="profile-picture-status" id="profile-picture-status" role="status" aria-live="polite"></p>
           </div>
+          <form class="profile-details-form" id="profile-details-form">
+            <label for="profile-display-name">Display name
+              <input id="profile-display-name" type="text" maxlength="60" autocomplete="name" required>
+            </label>
+            <button type="submit">Save name</button>
+          </form>
+          <p class="profile-details-status" id="profile-details-status" role="status" aria-live="polite"></p>
+          <section class="profile-avatar-picker" aria-label="Profile picture presets">
+            <p>Choose an avatar</p>
+            <div class="avatar-presets" id="avatar-presets"></div>
+          </section>
+          <form class="profile-photo-url-form" id="profile-photo-url-form">
+            <label for="profile-photo-url">Or use a direct HTTPS image URL</label>
+            <div class="profile-photo-url-controls">
+              <input id="profile-photo-url" type="url" maxlength="1900" autocomplete="url" placeholder="https://example.com/photo.jpg">
+              <button type="submit">Save URL</button>
+            </div>
+          </form>
+          <p class="profile-picture-help">Use a direct image link. Its host may see requests when profiles are viewed.</p>
+          <div class="account-profile-actions">
+            <button class="secondary" id="remove-profile-photo-button" type="button" hidden>Use default</button>
+            <button class="secondary" id="sign-out-button" type="button">Sign out</button>
+          </div>
+          <p class="profile-picture-status" id="profile-picture-status" role="status" aria-live="polite"></p>
         </div>
-        <p class="account-status" id="account-status" role="status" aria-live="polite"></p>
       </div>
     </section>
 
     <div id="setup-screen">
       <section class="card cloud-tournament-panel" id="cloud-tournament-panel" hidden>
-        <div class="dashboard-tabs" role="tablist" aria-label="Tournament dashboard">
-          <button class="dashboard-tab" id="current-tournaments-tab" type="button" role="tab" aria-selected="true" aria-controls="current-tournaments-panel">Current</button>
-          <button class="dashboard-tab" id="create-tournament-tab" type="button" role="tab" aria-selected="false" aria-controls="create-tournament-panel" hidden>Create</button>
-          <button class="dashboard-tab" id="past-tournaments-tab" type="button" role="tab" aria-selected="false" aria-controls="past-tournaments-panel" tabindex="-1">Past results</button>
-          <button class="dashboard-tab" id="manage-users-tab" type="button" role="tab" aria-selected="false" aria-controls="manage-users-panel" tabindex="-1" hidden>Users</button>
-        </div>
         <p class="account-status" id="listing-status" role="status" aria-live="polite"></p>
         <section class="dashboard-panel" id="current-tournaments-panel" role="tabpanel" aria-labelledby="current-tournaments-tab">
           <h2>Current tournaments</h2>
@@ -1097,6 +1299,7 @@
             <button class="tool-button" id="timer-reset" type="button" aria-label="Reset timer">↺</button>
             <button class="tool-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">☀</button>
           </div>
+          <p class="timer-sync-status" id="timer-sync-status" role="status" aria-live="polite" hidden></p>
           <button class="secondary" id="save-results-button" type="button" hidden>Save results</button>
           <button class="secondary" id="choose-results-folder-tournament" type="button">Choose app folder</button>
           <button class="secondary" id="back-to-tournaments-button" type="button" hidden>Back to events</button>
@@ -1133,6 +1336,7 @@
             <span id="standings-round"></span>
           </div>
           <div id="standings"></div>
+          <button class="secondary" id="open-bracket-from-standings" type="button">View bracket</button>
         </section>
       </section>
       <section class="card" id="cut-setup" hidden>
@@ -1218,6 +1422,7 @@
     const championElement = document.querySelector("#champion");
     const standingsElement = document.querySelector("#standings");
     const standingsRound = document.querySelector("#standings-round");
+    const openBracketFromStandingsButton = document.querySelector("#open-bracket-from-standings");
     const bracketTab = document.querySelector("#bracket-tab");
     const standingsTab = document.querySelector("#standings-tab");
     const bracketPanel = document.querySelector("#bracket-panel");
@@ -1229,10 +1434,25 @@
     const copyImageButton = document.querySelector("#copy-bracket-image-button");
     const timerDisplay = document.querySelector("#timer-display");
     const timerToggle = document.querySelector("#timer-toggle");
+    const timerResetButton = document.querySelector("#timer-reset");
+    const timerSyncStatus = document.querySelector("#timer-sync-status");
     const themeToggle = document.querySelector("#theme-toggle");
     const cloudStatus = document.querySelector("#cloud-status");
     const accountStatus = document.querySelector("#account-status");
+    const accountPanel = document.querySelector("#account-panel");
     const listingStatus = document.querySelector("#listing-status");
+    const siteHeader = document.querySelector("#site-header");
+    const siteNavigation = document.querySelector("#site-navigation");
+    const mobileMenuToggle = document.querySelector("#mobile-menu-toggle");
+    const profileMenuButton = document.querySelector("#profile-menu-button");
+    const menuProfilePhoto = document.querySelector("#menu-profile-photo");
+    const mobileProfileLink = document.querySelector("#mobile-profile-link");
+    const mobileProfilePhoto = document.querySelector("#mobile-profile-photo");
+    const profilePage = document.querySelector("#profile-page");
+    const closeProfilePageButton = document.querySelector("#close-profile-page");
+    const profileDetailsForm = document.querySelector("#profile-details-form");
+    const profileDisplayNameInput = document.querySelector("#profile-display-name");
+    const profileDetailsStatus = document.querySelector("#profile-details-status");
     const accountHeading = document.querySelector("#account-heading");
     const accountDescription = document.querySelector("#account-description");
     const authControls = document.querySelector("#auth-controls");
@@ -1258,7 +1478,6 @@
     const signInTab = document.querySelector("#sign-in-tab");
     const createAccountTab = document.querySelector("#create-account-tab");
     const cloudTournamentPanel = document.querySelector("#cloud-tournament-panel");
-    const cloudDashboardTabs = cloudTournamentPanel.querySelector(".dashboard-tabs");
     const cloudTournamentList = document.querySelector("#cloud-tournament-list");
     const pastCloudTournamentList = document.querySelector("#past-cloud-tournament-list");
     const cloudListingDetails = document.querySelector("#cloud-listing-details");
@@ -1321,6 +1540,7 @@
     let timerStartedAt = null;
     let timerEditing = false;
     let timerEditInitialValue = "";
+    let timerSharedTournamentId = null;
     let previewImageUrl = null;
     let bracketImageBlob = null;
     let firebaseAuth = null;
@@ -1339,6 +1559,8 @@
     let accountMode = "sign-in";
     let activeDashboardTab = "current";
     let openListingDetailsId = null;
+    let profilePageOpen = false;
+    let profileReturnToTournament = false;
 
     function canManageTournaments() {
       return !cloudConfigured || signedInRole === "admin" || signedInRole === "approved";
@@ -1437,9 +1659,48 @@
       image.src = getProfilePictureSource(photoURL);
     }
 
+    function closeMobileMenu() {
+      siteHeader.classList.remove("menu-open");
+      mobileMenuToggle.setAttribute("aria-expanded", "false");
+      mobileMenuToggle.setAttribute("aria-label", "Open menu");
+    }
+
+    function openProfilePage() {
+      if (!signedInUser || profilePageOpen) return;
+      profileReturnToTournament = !tournament.hidden;
+      profilePageOpen = true;
+      profilePage.hidden = false;
+      setupScreen.hidden = true;
+      tournament.hidden = true;
+      closeMobileMenu();
+    }
+
+    function closeProfilePage() {
+      if (!profilePageOpen) return;
+      profilePageOpen = false;
+      profilePage.hidden = true;
+      tournament.hidden = !profileReturnToTournament;
+      setupScreen.hidden = profileReturnToTournament;
+      profileReturnToTournament = false;
+    }
+
     function updateAccessControls() {
       authControls.hidden = !cloudConfigured || Boolean(signedInUser);
+      accountPanel.hidden = cloudConfigured && Boolean(signedInUser);
       signedInControls.hidden = !cloudConfigured || !signedInUser;
+      if (!signedInUser) {
+        profilePageOpen = false;
+        profileReturnToTournament = false;
+        closeMobileMenu();
+      }
+      profilePage.hidden = !cloudConfigured || !signedInUser || !profilePageOpen;
+      siteNavigation.hidden = !cloudConfigured || !signedInUser;
+      mobileMenuToggle.hidden = !cloudConfigured || !signedInUser;
+      profileMenuButton.hidden = !cloudConfigured || !signedInUser;
+      mobileProfileLink.hidden = !cloudConfigured || !signedInUser;
+      accountStatus.hidden = Boolean(
+        signedInUser && accountStatus.textContent.indexOf("Signed in.") === 0
+      );
       createListingForm.hidden = !cloudConfigured || !signedInUser || !canManageTournaments();
       createTournamentTab.hidden = !cloudConfigured || !signedInUser || !canManageTournaments();
       adminUsersPanel.hidden = !cloudConfigured || signedInRole !== "admin";
@@ -1460,11 +1721,20 @@
         accountDisplayName.textContent = displayName;
         accountIdentity.textContent = signedInUser.email || "";
         accountRole.textContent = signedInRole;
+        if (document.activeElement !== profileDisplayNameInput) {
+          profileDisplayNameInput.value = displayName;
+        }
         setProfileImage(
           accountPhoto,
           photoURL,
           photoURL ? displayName + "'s profile picture" : "Default profile picture"
         );
+        setProfileImage(
+          menuProfilePhoto,
+          photoURL,
+          photoURL ? "Open " + displayName + "'s profile" : "Open profile"
+        );
+        setProfileImage(mobileProfilePhoto, photoURL, "");
         profilePhotoUrlInput.value = typeof photoURL === "string" && /^https:\/\//i.test(photoURL)
           ? photoURL
           : "";
@@ -1496,16 +1766,27 @@
         renderCloudTournamentListings(Array.from(cloudTournamentRecords.values()));
       }
       if (!signedInUser) stopTournamentListingsListener();
+      updateTimer();
     }
 
     function selectDashboardTab(tabName, preserveDetails) {
       if (tabName === "create" && (!signedInUser || !canManageTournaments())) tabName = "current";
       if (tabName === "users" && (!signedInUser || signedInRole !== "admin")) tabName = "current";
       if (!preserveDetails) {
+        if (cloudTournamentUnsubscribe) {
+          cloudTournamentUnsubscribe();
+          cloudTournamentUnsubscribe = null;
+        }
+        cloudTournamentId = null;
+        profilePageOpen = false;
+        profileReturnToTournament = false;
+        profilePage.hidden = true;
+        setupScreen.hidden = false;
+        tournament.hidden = true;
         openListingDetailsId = null;
         cloudListingDetails.hidden = true;
-        cloudDashboardTabs.hidden = false;
         listingStatus.hidden = false;
+        closeMobileMenu();
       }
       activeDashboardTab = tabName;
       const tabs = [
@@ -1551,6 +1832,44 @@
           }
         });
       });
+
+    mobileMenuToggle.addEventListener("click", () => {
+      const expanded = siteHeader.classList.toggle("menu-open");
+      mobileMenuToggle.setAttribute("aria-expanded", String(expanded));
+      mobileMenuToggle.setAttribute("aria-label", expanded ? "Close menu" : "Open menu");
+    });
+
+    profileMenuButton.addEventListener("click", openProfilePage);
+    mobileProfileLink.addEventListener("click", openProfilePage);
+    closeProfilePageButton.addEventListener("click", closeProfilePage);
+
+    profileDetailsForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!signedInUser || !firestore) {
+        profileDetailsStatus.textContent = "Sign in to update your profile.";
+        return;
+      }
+      const displayName = profileDisplayNameInput.value.trim();
+      if (!displayName || displayName.length > 60) {
+        profileDetailsStatus.textContent = "Enter a display name between 1 and 60 characters.";
+        return;
+      }
+
+      const saveButton = profileDetailsForm.querySelector('button[type="submit"]');
+      saveButton.disabled = true;
+      profileDetailsStatus.textContent = "Saving profile…";
+      try {
+        await firestore.collection("users").doc(signedInUser.uid).update({ displayName });
+        signedInProfile = { ...(signedInProfile || {}), displayName };
+        accountDisplayName.textContent = displayName;
+        profileDetailsStatus.textContent = "Display name updated.";
+      } catch (error) {
+        console.error("Could not update the display name.", error);
+        profileDetailsStatus.textContent = "Could not update display name: " + error.message;
+      } finally {
+        saveButton.disabled = false;
+      }
+    });
 
     function startAdminUsersListener() {
       if (!firestore || adminUsersUnsubscribe) return;
@@ -1764,7 +2083,6 @@
         return;
       }
       openListingDetailsId = listing.id;
-      cloudDashboardTabs.hidden = true;
       currentTournamentsPanel.hidden = true;
       createTournamentPanel.hidden = true;
       pastTournamentsPanel.hidden = true;
@@ -1913,11 +2231,11 @@
       }
       openListingDetailsId = null;
       cloudListingDetails.hidden = true;
-      cloudDashboardTabs.hidden = false;
       listingStatus.hidden = false;
       if (cloudTournamentUnsubscribe) cloudTournamentUnsubscribe();
       cloudTournamentId = id;
       cloudTournamentCompleted = false;
+      let lastAppliedTournamentSignature = null;
       const documentRef = firestore.collection("tournaments").doc(id);
       cloudTournamentUnsubscribe = documentRef.onSnapshot(snapshot => {
         if (!snapshot.exists) {
@@ -1929,11 +2247,25 @@
           listingStatus.textContent = "The tournament has not started yet.";
           return;
         }
+        const tournamentSignature = JSON.stringify({
+          name: data.name,
+          date: data.date,
+          location: data.location,
+          game: data.game,
+          status: data.status,
+          state: data.state
+        });
+        if (tournamentSignature === lastAppliedTournamentSignature) {
+          applySharedTimerState(data.timer);
+          return;
+        }
         try {
           const canEditThisTournament = Boolean(
             allowEditing && data.status === "active" && canManageTournaments()
           );
           applyCloudTournamentState(data, canEditThisTournament);
+          lastAppliedTournamentSignature = tournamentSignature;
+          applySharedTimerState(data.timer);
           listingStatus.textContent = "";
         } catch (error) {
           console.error("Could not display the online tournament.", error);
@@ -1973,9 +2305,13 @@
           if (!user) {
             openListingDetailsId = null;
             cloudListingDetails.hidden = true;
-            cloudDashboardTabs.hidden = false;
             listingStatus.hidden = false;
             if (cloudTournamentId) returnToTournaments();
+            else {
+              profilePage.hidden = true;
+              setupScreen.hidden = false;
+              tournament.hidden = true;
+            }
             accountStatus.textContent = "Sign in to see published tournaments.";
             updateAccessControls();
             return;
@@ -2165,7 +2501,14 @@
       try {
         await firestore.collection("users").doc(signedInUser.uid).update({ photoURL });
         signedInProfile = { ...(signedInProfile || {}), photoURL };
+        const displayName = signedInProfile.displayName || signedInUser.displayName || "Tournament player";
         setProfileImage(accountPhoto, photoURL, "Your profile picture");
+        setProfileImage(
+          menuProfilePhoto,
+          photoURL,
+          photoURL ? "Open " + displayName + "'s profile" : "Open profile"
+        );
+        setProfileImage(mobileProfilePhoto, photoURL, "");
         removeProfilePhotoButton.hidden = !photoURL;
         profilePhotoUrlInput.value = isSecureUrl ? photoURL : "";
         profileAvatarPresets.querySelectorAll(".avatar-preset").forEach(button => {
@@ -2223,6 +2566,12 @@
     }
 
     function selectSwissTab(showStandings) {
+      tournament.classList.toggle(
+        "clean-standings-view",
+        Boolean(cloudConfigured && cloudTournamentId && showStandings)
+      );
+      openBracketFromStandingsButton.textContent =
+        canManageTournaments() && !viewingSavedTournament ? "Manage bracket" : "View bracket";
       bracketTab.setAttribute("aria-selected", String(!showStandings));
       standingsTab.setAttribute("aria-selected", String(showStandings));
       bracketTab.tabIndex = showStandings ? -1 : 0;
@@ -2233,6 +2582,7 @@
 
     bracketTab.addEventListener("click", () => selectSwissTab(false));
     standingsTab.addEventListener("click", () => selectSwissTab(true));
+    openBracketFromStandingsButton.addEventListener("click", () => selectSwissTab(false));
     bracketTab.addEventListener("keydown", event => {
       if (event.key === "ArrowRight") {
         event.preventDefault();
@@ -2248,18 +2598,94 @@
       }
     });
 
+    function canControlTournamentTimer() {
+      return !cloudConfigured || Boolean(
+        signedInUser && cloudTournamentId && canManageTournaments() && !viewingSavedTournament
+      );
+    }
+
+    function getTimerRemainingMilliseconds() {
+      return Math.max(0, timerRemaining -
+        (timerStartedAt === null ? 0 : Date.now() - timerStartedAt));
+    }
+
+    function serializeSharedTimer() {
+      return {
+        durationMs: Math.round(timerDuration),
+        remainingMs: Math.round(Math.min(timerDuration, getTimerRemainingMilliseconds())),
+        startedAt: timerStartedAt
+      };
+    }
+
+    function applySharedTimerState(sharedTimer) {
+      if (timerEditing) return;
+      if (!sharedTimer) {
+        if (timerSharedTournamentId !== cloudTournamentId) {
+          timerDuration = 20 * 60 * 1000;
+          timerRemaining = timerDuration;
+          timerStartedAt = null;
+        }
+        timerSharedTournamentId = cloudTournamentId;
+        updateTimer();
+        return;
+      }
+
+      const validTimer = Number.isInteger(sharedTimer.durationMs) &&
+        sharedTimer.durationMs >= 60 * 1000 && sharedTimer.durationMs <= maxTimerSeconds * 1000 &&
+        Number.isInteger(sharedTimer.remainingMs) &&
+        sharedTimer.remainingMs >= 0 && sharedTimer.remainingMs <= sharedTimer.durationMs &&
+        (sharedTimer.startedAt === null ||
+          (Number.isInteger(sharedTimer.startedAt) && sharedTimer.startedAt >= 0));
+      if (!validTimer) {
+        console.error("Could not apply shared timer state.", sharedTimer);
+        timerSyncStatus.textContent = "The shared timer data is invalid.";
+        timerSyncStatus.hidden = false;
+        return;
+      }
+
+      timerSharedTournamentId = cloudTournamentId;
+      timerDuration = sharedTimer.durationMs;
+      timerRemaining = sharedTimer.remainingMs;
+      timerStartedAt = sharedTimer.startedAt;
+      timerSyncStatus.textContent = "";
+      timerSyncStatus.hidden = true;
+      updateTimer();
+    }
+
+    async function persistSharedTimer() {
+      if (!cloudConfigured || !firestore || !cloudTournamentId || !canControlTournamentTimer()) return;
+      const tournamentIdToUpdate = cloudTournamentId;
+      timerSyncStatus.textContent = "";
+      timerSyncStatus.hidden = true;
+      try {
+        await firestore.collection("tournaments").doc(tournamentIdToUpdate).update({
+          timer: serializeSharedTimer(),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (error) {
+        console.error("Could not share the tournament timer.", error);
+        if (cloudTournamentId === tournamentIdToUpdate) {
+          timerSyncStatus.textContent = "Could not share timer: " + error.message;
+          timerSyncStatus.hidden = false;
+        }
+      }
+    }
+
     function updateTimer() {
-      const remaining = Math.max(0, timerRemaining -
-        (timerStartedAt === null ? 0 : performance.now() - timerStartedAt));
+      const wasRunning = timerStartedAt !== null;
+      const remaining = getTimerRemainingMilliseconds();
       const totalSeconds = Math.ceil(remaining / 1000);
       if (remaining === 0) {
         timerRemaining = 0;
         timerStartedAt = null;
+        if (wasRunning) persistSharedTimer();
       }
       if (!timerEditing) timerDisplay.value = formatTimerValue(totalSeconds);
       timerToggle.textContent = timerStartedAt === null ? "Start" : "Pause";
-      timerToggle.disabled = timerRemaining === 0;
-      timerDisplay.readOnly = timerStartedAt !== null;
+      const canControl = canControlTournamentTimer();
+      timerToggle.disabled = !canControl || timerRemaining === 0;
+      timerResetButton.disabled = !canControl;
+      timerDisplay.readOnly = !canControl || timerStartedAt !== null;
     }
 
     function formatTimerValue(totalSeconds) {
@@ -2322,11 +2748,12 @@
       if (seconds === null) return false;
       timerEditing = false;
       setTimerDuration(seconds);
+      persistSharedTimer();
       return true;
     }
 
     timerDisplay.addEventListener("focus", () => {
-      if (timerStartedAt !== null) return;
+      if (timerStartedAt !== null || !canControlTournamentTimer()) return;
       timerEditing = true;
       timerEditInitialValue = timerDisplay.value;
     });
@@ -2349,20 +2776,22 @@
     timerToggle.addEventListener("click", () => {
       if (timerStartedAt === null) {
         if (timerEditing && !commitTimerEdit()) return;
-        if (timerRemaining > 0) timerStartedAt = performance.now();
+        if (timerRemaining > 0) timerStartedAt = Date.now();
       } else {
-        timerRemaining = Math.max(0, timerRemaining - (performance.now() - timerStartedAt));
+        timerRemaining = getTimerRemainingMilliseconds();
         timerStartedAt = null;
       }
       updateTimer();
+      persistSharedTimer();
     });
 
-    document.querySelector("#timer-reset").addEventListener("click", () => {
+    timerResetButton.addEventListener("click", () => {
       timerEditing = false;
       timerDisplay.setCustomValidity("");
       timerRemaining = timerDuration;
       timerStartedAt = null;
       updateTimer();
+      persistSharedTimer();
     });
 
     themeToggle.addEventListener("click", () => {
@@ -3469,6 +3898,7 @@
         await firestore.collection("tournaments").doc(cloudTournamentId).set({
           status,
           state,
+          timer: serializeSharedTimer(),
           updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         }, { merge: true });
         tournamentSaveStatus.textContent = "Live tournament updated.";
@@ -3508,7 +3938,7 @@
       cutSetup.hidden = !canEdit || !finalized || cutRounds.length > 0;
       cutCard.hidden = !cutRounds.length;
       cutError.textContent = "";
-      selectSwissTab(listing.status === "completed");
+      selectSwissTab(true);
       refreshStandings();
       renderSwissBracket();
       if (cutRounds.length) renderCut();
@@ -3671,6 +4101,12 @@
       setupError.textContent = "";
       tournamentId = settings.cloudId || makeTournamentId();
       cloudTournamentId = settings.cloudId || null;
+      if (cloudTournamentId && timerSharedTournamentId !== cloudTournamentId) {
+        timerDuration = 20 * 60 * 1000;
+        timerRemaining = timerDuration;
+        timerStartedAt = null;
+        timerSharedTournamentId = cloudTournamentId;
+      }
       cloudTournamentCompleted = false;
       tournamentName = eventName;
       tournamentDate = eventDate;
@@ -3715,6 +4151,7 @@
       selectSwissTab(false);
       setupScreen.hidden = true;
       tournament.hidden = false;
+      updateTimer();
       refreshStandings();
       swissRounds.push(makeRound(standings(), previousSwissPairs(), 1, false));
       renderSwissBracket();
