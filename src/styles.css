@@ -419,14 +419,21 @@ p { line-height: 1.5; }
 .dashboard-empty { margin: 0; padding: 24px 12px; color: #65728a; text-align: center; }
 
 .cloud-tournament-heading {
+  position: relative;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: flex-start;
-  gap: 8px;
   min-width: 0;
 }
 
-.cloud-tournament-heading h3 { flex: 1 1 auto; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.cloud-tournament-heading h3 {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
 
 .cloud-tournament-status {
   flex: 0 0 auto;
@@ -647,8 +654,11 @@ p { line-height: 1.5; }
 .artwork-settings-status { min-height: 1.2em; margin: 8px 0 0; font-size: .82rem; }
 
 .cloud-tournament-game {
-  display: inline-block;
-  flex: 0 0 auto;
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   margin: 0;
   padding: 4px 9px;
   border: 1px solid rgba(89, 109, 145, .22);
@@ -659,6 +669,8 @@ p { line-height: 1.5; }
   font-weight: 750;
   letter-spacing: .08em;
   text-transform: uppercase;
+  opacity: .18;
+  pointer-events: none;
 }
 
 .cloud-tournament-card h3 {
