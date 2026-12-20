@@ -143,6 +143,30 @@
 
     .auth-help { margin: -5px 0 0; color: #65728a; font-size: .76rem; }
 
+    .auth-feedback {
+      margin: 12px 0 0;
+      padding: 11px 12px;
+      border: 1px solid;
+      border-radius: 10px;
+      font-size: .84rem;
+      font-weight: 650;
+      line-height: 1.45;
+    }
+
+    .auth-feedback.is-error { border-color: #e2a4a4; color: #8d2424; background: #fff0f0; }
+
+    .auth-feedback.is-success { border-color: #9ac9ac; color: #17613e; background: #edfbf2; }
+
+    .auth-feedback.is-error::before {
+      display: block;
+      margin-bottom: 3px;
+      content: attr(data-label);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
     .auth-reset-button {
       display: block;
       margin: 11px auto 0;
@@ -158,7 +182,67 @@
 
     .account-user-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
-    .account-user-row p { margin: 0; }
+    .account-profile-card {
+      padding: 18px;
+      border: 1px solid #e0e5ef;
+      border-radius: 14px;
+      background: #f8faff;
+    }
+
+    .account-profile-header { display: flex; align-items: center; gap: 16px; }
+
+    .account-photo {
+      flex: 0 0 76px;
+      width: 76px;
+      height: 76px;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      background: #edf2ff;
+      box-shadow: 0 2px 8px rgba(37, 51, 82, .18);
+      object-fit: cover;
+    }
+
+    .account-profile-info { min-width: 0; }
+
+    .account-profile-info h3 { overflow-wrap: anywhere; margin: 0; font-size: 1.05rem; }
+
+    .account-profile-info p { overflow-wrap: anywhere; margin: 4px 0 0; color: #65728a; font-size: .82rem; }
+
+    .account-profile-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+
+    .account-profile-actions button { margin: 0; }
+
+    .profile-avatar-picker { margin-top: 16px; }
+
+    .profile-avatar-picker > p { margin: 0 0 8px; font-size: .82rem; font-weight: 700; }
+
+    .avatar-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .avatar-preset {
+      width: 46px;
+      height: 46px;
+      margin: 0;
+      padding: 3px;
+      border: 2px solid transparent;
+      border-radius: 50%;
+      background: #edf2ff;
+    }
+
+    .avatar-preset img { display: block; width: 100%; height: 100%; border-radius: 50%; }
+
+    .avatar-preset[aria-pressed="true"] { border-color: #3156c6; box-shadow: 0 0 0 2px #cbd7ff; }
+
+    .profile-photo-url-form { margin-top: 14px; }
+
+    .profile-photo-url-form label { margin: 0 0 5px; font-size: .8rem; }
+
+    .profile-photo-url-controls { display: flex; align-items: center; gap: 8px; }
+
+    .profile-photo-url-controls input { flex: 1 1 auto; min-width: 0; width: 100%; }
+
+    .profile-photo-url-controls button { flex: 0 0 auto; margin: 0; }
+
+    .profile-picture-help, .profile-picture-status { margin: 9px 0 0; color: #65728a; font-size: .76rem; }
 
     .account-role {
       display: inline-flex;
@@ -215,17 +299,12 @@
     .user-approval-person { display: flex; align-items: center; gap: 11px; min-width: 0; }
 
     .user-approval-avatar {
-      display: grid;
       flex: 0 0 36px;
       width: 36px;
       height: 36px;
-      place-items: center;
       border-radius: 50%;
-      color: #3156c6;
       background: #edf2ff;
-      font-size: .86rem;
-      font-weight: 750;
-      text-transform: uppercase;
+      object-fit: cover;
     }
 
     .user-approval-identity { min-width: 0; }
@@ -285,6 +364,26 @@
     .cloud-tournament-card p { margin: 4px 0; font-size: .84rem; }
 
     .cloud-tournament-card button { margin: 8px 6px 0 0; }
+
+    .cloud-detail-page { margin-top: 12px; }
+
+    .cloud-detail-card { padding: 18px; border: 1px solid #e0e5ef; border-radius: 14px; background: #f8faff; }
+
+    .cloud-detail-card h2 { margin: 0 0 6px; overflow-wrap: anywhere; }
+
+    .cloud-detail-card > p { margin: 6px 0; color: #596579; }
+
+    .cloud-detail-status { font-weight: 700; }
+
+    .cloud-detail-roster { margin: 20px 0 12px; }
+
+    .cloud-detail-roster h3 { margin: 0 0 8px; font-size: .95rem; }
+
+    .cloud-detail-player { margin: 0; padding: 8px 10px; border-top: 1px solid #e0e5ef; }
+
+    .cloud-detail-registered { align-self: center; color: #3156c6; font-weight: 700; }
+
+    .cloud-detail-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .past-event-card h3 { margin: 0 0 8px; overflow-wrap: anywhere; font-size: 1rem; }
 
@@ -458,6 +557,8 @@
 
     .player-slot.is-draw { color: #8a6413; background: #fff7e2; }
 
+    .player-slot.is-current-user { box-shadow: inset 0 0 0 2px #e2a72e; }
+
     .bye-badge {
       display: block;
       padding: 5px 12px;
@@ -552,8 +653,6 @@
     #standings th, #standings td { padding: 5px 7px; border-bottom: 1px solid #e8ebf1; text-align: left; }
 
     #standings th { color: #65728a; font-weight: 650; }
-
-    .corner-tools { flex: 0 0 auto; }
 
     .preview-modal[hidden] { display: none; }
 
@@ -687,14 +786,29 @@
 
     .dark-theme .auth-mode-tab[aria-pressed="true"] { color: #e4eaf5; background: #25375c; }
 
+    .dark-theme .auth-feedback.is-error { border-color: #8f454a; color: #ffc1c1; background: #3a2028; }
+
+    .dark-theme .auth-feedback.is-success { border-color: #356c4c; color: #a8e8c5; background: #153a30; }
+
     .dark-theme .account-role { color: #b5c7ff; background: #25375c; }
+
+    .dark-theme .account-profile-card { border-color: #334159; background: #101a2b; }
+
+    .dark-theme .account-photo { border-color: #25344d; background: #25375c; }
+
+    .dark-theme .account-profile-info p, .dark-theme .profile-picture-help,
+    .dark-theme .profile-picture-status { color: #a0aec3; }
+
+    .dark-theme .avatar-preset { background: #25375c; }
+
+    .dark-theme .avatar-preset[aria-pressed="true"] { border-color: #9db3f3; box-shadow: 0 0 0 2px #43516a; }
 
     .dark-theme .admin-panel { border-color: #334159; background: #101a2b; }
 
     .dark-theme .user-approval-email,
     .dark-theme .user-approval-control label, .dark-theme .admin-empty-state { color: #a0aec3; }
 
-    .dark-theme .admin-user-count, .dark-theme .user-approval-avatar { color: #b5c7ff; background: #25375c; }
+    .dark-theme .admin-user-count { color: #b5c7ff; background: #25375c; }
 
     .dark-theme .user-approval-row { border-color: #334159; background: #172235; }
 
@@ -707,6 +821,14 @@
     .dark-theme .dashboard-tab[aria-selected="true"] { border-color: #29364b; border-bottom-color: #172235; color: #b5c7ff; background: #172235; }
 
     .dark-theme .dashboard-empty { color: #a0aec3; }
+
+    .dark-theme .cloud-detail-card { border-color: #334159; background: #172235; }
+
+    .dark-theme .cloud-detail-card > p { color: #a0aec3; }
+
+    .dark-theme .cloud-detail-player { border-color: #334159; }
+
+    .dark-theme .cloud-detail-registered { color: #b5c7ff; }
 
     .dark-theme .cloud-tournament-status { color: #b5c7ff; background: #25375c; }
 
@@ -773,6 +895,7 @@
       .account-access { max-width: none; justify-self: stretch; }
       .account-form { align-items: stretch; }
       .account-form input { width: 100%; }
+      .account-profile-card { padding: 14px; }
       .user-approval-row { grid-template-columns: 1fr; gap: 10px; }
       .admin-panel { padding: 14px; }
       .results-folder-tools { align-items: flex-start; flex-direction: column; }
@@ -796,14 +919,6 @@
       <div class="page-title">
         <h1>Swiss Bracket</h1>
       </div>
-      <aside class="corner-tools" aria-label="Tournament tools">
-        <div class="timer-widget" aria-label="Tournament timer">
-          <input class="timer-display" id="timer-display" type="text" value="20:00" aria-label="Tournament countdown" autocomplete="off" spellcheck="false">
-          <button class="tool-button" id="timer-toggle" type="button">Start</button>
-          <button class="tool-button" id="timer-reset" type="button" aria-label="Reset timer">↺</button>
-          <button class="tool-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">☀</button>
-        </div>
-      </aside>
     </header>
 
     <section class="card account-panel" id="account-panel">
@@ -833,16 +948,37 @@
               <p class="auth-help" id="password-help" hidden>At least 6 characters.</p>
               <button id="auth-submit-button" type="submit">Sign in</button>
             </form>
+            <p class="auth-feedback" id="auth-feedback" role="alert" aria-live="assertive" hidden></p>
             <button class="auth-reset-button" id="reset-password-button" type="button">Forgot password?</button>
           </div>
         </div>
         <div id="signed-in-controls" hidden>
-          <div class="account-user-row">
-            <div>
-              <p id="account-identity"></p>
-              <p class="account-role" id="account-role"></p>
+          <div class="account-profile-card">
+            <div class="account-profile-header">
+              <img class="account-photo" id="account-photo" alt="Default profile picture">
+              <div class="account-profile-info">
+                <h3 id="account-display-name"></h3>
+                <p id="account-identity"></p>
+                <p class="account-role" id="account-role"></p>
+              </div>
             </div>
-            <button class="secondary" id="sign-out-button" type="button">Sign out</button>
+            <section class="profile-avatar-picker" aria-label="Profile picture presets">
+              <p>Choose an avatar</p>
+              <div class="avatar-presets" id="avatar-presets"></div>
+            </section>
+            <form class="profile-photo-url-form" id="profile-photo-url-form">
+              <label for="profile-photo-url">Or use a direct HTTPS image URL</label>
+              <div class="profile-photo-url-controls">
+                <input id="profile-photo-url" type="url" maxlength="1900" autocomplete="url" placeholder="https://example.com/photo.jpg">
+                <button type="submit">Save URL</button>
+              </div>
+            </form>
+            <p class="profile-picture-help">Use a direct image link. Its host may see requests when profiles are viewed.</p>
+            <div class="account-profile-actions">
+              <button class="secondary" id="remove-profile-photo-button" type="button" hidden>Use default</button>
+              <button class="secondary" id="sign-out-button" type="button">Sign out</button>
+            </div>
+            <p class="profile-picture-status" id="profile-picture-status" role="status" aria-live="polite"></p>
           </div>
         </div>
         <p class="account-status" id="account-status" role="status" aria-live="polite"></p>
@@ -872,6 +1008,9 @@
             <label for="listing-date">Tournament date
               <input id="listing-date" type="date">
             </label>
+            <label for="listing-location">Location
+              <input id="listing-location" type="text" maxlength="120" required>
+            </label>
             <label for="listing-game">Game
               <select id="listing-game">
                 <option value="YGO">YGO</option>
@@ -885,6 +1024,20 @@
         <section class="dashboard-panel" id="past-tournaments-panel" role="tabpanel" aria-labelledby="past-tournaments-tab" hidden>
           <h2>Past results</h2>
           <div class="cloud-tournament-list" id="past-cloud-tournament-list"></div>
+        </section>
+        <section class="cloud-detail-page" id="cloud-listing-details" hidden>
+          <button class="secondary" id="back-to-current-button" type="button">Back to current</button>
+          <div class="cloud-detail-card">
+            <h2 id="listing-detail-name"></h2>
+            <p id="listing-detail-meta"></p>
+            <p class="cloud-detail-status" id="listing-detail-status"></p>
+            <section class="cloud-detail-roster">
+              <h3>Registered players</h3>
+              <div id="listing-detail-players"></div>
+            </section>
+            <div class="cloud-detail-actions" id="listing-detail-actions"></div>
+            <p class="account-status" id="listing-detail-feedback" role="status" aria-live="polite"></p>
+          </div>
         </section>
         <section class="dashboard-panel" id="manage-users-panel" role="tabpanel" aria-labelledby="manage-users-tab" hidden>
           <div class="admin-panel">
@@ -938,6 +1091,12 @@
           <p class="tournament-save-status" id="tournament-save-status" role="status" aria-live="polite"></p>
         </div>
         <div class="tournament-banner-actions">
+          <div class="timer-widget" aria-label="Tournament timer">
+            <input class="timer-display" id="timer-display" type="text" value="20:00" aria-label="Tournament countdown" autocomplete="off" spellcheck="false">
+            <button class="tool-button" id="timer-toggle" type="button">Start</button>
+            <button class="tool-button" id="timer-reset" type="button" aria-label="Reset timer">↺</button>
+            <button class="tool-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">☀</button>
+          </div>
           <button class="secondary" id="save-results-button" type="button" hidden>Save results</button>
           <button class="secondary" id="choose-results-folder-tournament" type="button">Choose app folder</button>
           <button class="secondary" id="back-to-tournaments-button" type="button" hidden>Back to events</button>
@@ -1078,23 +1237,40 @@
     const accountDescription = document.querySelector("#account-description");
     const authControls = document.querySelector("#auth-controls");
     const signedInControls = document.querySelector("#signed-in-controls");
+    const accountPhoto = document.querySelector("#account-photo");
+    const accountDisplayName = document.querySelector("#account-display-name");
     const accountIdentity = document.querySelector("#account-identity");
     const accountRole = document.querySelector("#account-role");
+    const removeProfilePhotoButton = document.querySelector("#remove-profile-photo-button");
+    const profilePictureStatus = document.querySelector("#profile-picture-status");
+    const profileAvatarPresets = document.querySelector("#avatar-presets");
+    const profilePhotoUrlForm = document.querySelector("#profile-photo-url-form");
+    const profilePhotoUrlInput = document.querySelector("#profile-photo-url");
     const accountForm = document.querySelector("#account-form");
     const accountNameField = document.querySelector("#account-name-field");
     const accountNameInput = document.querySelector("#account-name");
     const accountEmailInput = document.querySelector("#account-email");
     const accountPasswordInput = document.querySelector("#account-password");
     const authSubmitButton = document.querySelector("#auth-submit-button");
+    const authFeedback = document.querySelector("#auth-feedback");
     const passwordHelp = document.querySelector("#password-help");
     const resetPasswordButton = document.querySelector("#reset-password-button");
     const signInTab = document.querySelector("#sign-in-tab");
     const createAccountTab = document.querySelector("#create-account-tab");
     const cloudTournamentPanel = document.querySelector("#cloud-tournament-panel");
+    const cloudDashboardTabs = cloudTournamentPanel.querySelector(".dashboard-tabs");
     const cloudTournamentList = document.querySelector("#cloud-tournament-list");
     const pastCloudTournamentList = document.querySelector("#past-cloud-tournament-list");
+    const cloudListingDetails = document.querySelector("#cloud-listing-details");
+    const listingDetailName = document.querySelector("#listing-detail-name");
+    const listingDetailMeta = document.querySelector("#listing-detail-meta");
+    const listingDetailStatus = document.querySelector("#listing-detail-status");
+    const listingDetailPlayers = document.querySelector("#listing-detail-players");
+    const listingDetailActions = document.querySelector("#listing-detail-actions");
+    const listingDetailFeedback = document.querySelector("#listing-detail-feedback");
     const createListingForm = document.querySelector("#create-listing-form");
     const listingGameInput = document.querySelector("#listing-game");
+    const listingLocationInput = document.querySelector("#listing-location");
     const adminUsersPanel = document.querySelector("#manage-users-panel");
     const userApprovalList = document.querySelector("#user-approval-list");
     const adminUserCount = document.querySelector("#admin-user-count");
@@ -1109,6 +1285,21 @@
     const cloudConfigured = Boolean(firebaseConfig && firebaseConfig.apiKey &&
       firebaseConfig.authDomain && firebaseConfig.projectId && firebaseConfig.appId &&
       !String(firebaseConfig.apiKey).includes("REPLACE"));
+    const defaultProfilePicture = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">' +
+      '<rect width="128" height="128" rx="64" fill="#dce6fa"/>' +
+      '<circle cx="64" cy="47" r="24" fill="#7185a8"/>' +
+      '<path d="M20 120c3-27 21-42 44-42s41 15 44 42" fill="#7185a8"/>' +
+      '</svg>'
+    );
+    const avatarPresets = [
+      { id: "ocean", label: "Ocean", background: "#dbeafe", foreground: "#2563eb", accent: "#93c5fd" },
+      { id: "violet", label: "Violet", background: "#ede9fe", foreground: "#6d28d9", accent: "#c4b5fd" },
+      { id: "mint", label: "Mint", background: "#d1fae5", foreground: "#047857", accent: "#6ee7b7" },
+      { id: "sunset", label: "Sunset", background: "#ffedd5", foreground: "#c2410c", accent: "#fdba74" },
+      { id: "rose", label: "Rose", background: "#ffe4e6", foreground: "#be123c", accent: "#fda4af" },
+      { id: "slate", label: "Slate", background: "#e2e8f0", foreground: "#475569", accent: "#94a3b8" }
+    ];
 
     let players = [];
     let swissRounds = [];
@@ -1117,6 +1308,7 @@
     let tournamentId = null;
     let tournamentName = "";
     let tournamentDate = "";
+    let tournamentLocation = "";
     let tournamentGame = "Other";
     let currentTournamentRecord = null;
     let tournamentSaved = false;
@@ -1134,6 +1326,7 @@
     let firebaseAuth = null;
     let firestore = null;
     let signedInUser = null;
+    let signedInProfile = null;
     let signedInRole = "viewer";
     let tournamentListingsUnsubscribe = null;
     let registrationListeners = new Map();
@@ -1145,6 +1338,7 @@
     let cloudTournamentCompleted = false;
     let accountMode = "sign-in";
     let activeDashboardTab = "current";
+    let openListingDetailsId = null;
 
     function canManageTournaments() {
       return !cloudConfigured || signedInRole === "admin" || signedInRole === "approved";
@@ -1180,6 +1374,69 @@
       });
     }
 
+    function attachRegistrationUids(listing) {
+      if (!listing || !Array.isArray(listing.registrations)) return;
+      const names = uniqueRegistrationNames(listing.registrations);
+      const uidByName = new Map(listing.registrations.map((registration, index) => [
+        names[index],
+        registration.uid
+      ]));
+      players.forEach(player => {
+        if (!player.uid && uidByName.has(player.name)) player.uid = uidByName.get(player.name);
+      });
+    }
+
+    function makeAvatarPicture(preset) {
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">' +
+        '<rect width="128" height="128" rx="64" fill="' + preset.background + '"/>' +
+        '<circle cx="97" cy="31" r="13" fill="' + preset.accent + '"/>' +
+        '<circle cx="64" cy="48" r="23" fill="' + preset.foreground + '"/>' +
+        '<path d="M18 122c3-27 21-43 46-43s43 16 46 43" fill="' + preset.foreground + '"/>' +
+        '</svg>';
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function getProfilePictureSource(photoURL) {
+      const preset = avatarPresets.find(item => item.value === photoURL);
+      if (preset) return preset.image;
+      return typeof photoURL === "string" && /^https:\/\//i.test(photoURL)
+        ? photoURL
+        : defaultProfilePicture;
+    }
+
+    function renderAvatarPresets() {
+      profileAvatarPresets.replaceChildren();
+      avatarPresets.forEach(preset => {
+        preset.value = "preset:" + preset.id;
+        preset.image = makeAvatarPicture(preset);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "avatar-preset";
+        button.dataset.photoValue = preset.value;
+        button.title = preset.label;
+        button.setAttribute("aria-label", preset.label + " avatar");
+        button.setAttribute("aria-pressed", "false");
+        const image = document.createElement("img");
+        image.src = preset.image;
+        image.alt = "";
+        button.append(image);
+        button.addEventListener("click", () =>
+          saveProfilePicture(preset.value, preset.label + " avatar selected.")
+        );
+        profileAvatarPresets.append(button);
+      });
+    }
+
+    function setProfileImage(image, photoURL, altText) {
+      image.alt = altText;
+      image.onerror = () => {
+        image.onerror = null;
+        image.src = defaultProfilePicture;
+        image.alt = "Default profile picture";
+      };
+      image.src = getProfilePictureSource(photoURL);
+    }
+
     function updateAccessControls() {
       authControls.hidden = !cloudConfigured || Boolean(signedInUser);
       signedInControls.hidden = !cloudConfigured || !signedInUser;
@@ -1195,10 +1452,26 @@
       chooseResultsFolderButton.hidden = cloudConfigured && !canManageTournaments();
       chooseResultsFolderTournamentButton.hidden = cloudConfigured && !canManageTournaments();
       saveResultsButton.hidden = cloudConfigured;
-      selectDashboardTab(activeDashboardTab);
+      selectDashboardTab(activeDashboardTab, true);
       if (signedInUser) {
-        accountIdentity.textContent = signedInUser.email + " · " + signedInRole;
+        const displayName = signedInProfile && signedInProfile.displayName ||
+          signedInUser.displayName || "Tournament player";
+        const photoURL = signedInProfile && signedInProfile.photoURL;
+        accountDisplayName.textContent = displayName;
+        accountIdentity.textContent = signedInUser.email || "";
         accountRole.textContent = signedInRole;
+        setProfileImage(
+          accountPhoto,
+          photoURL,
+          photoURL ? displayName + "'s profile picture" : "Default profile picture"
+        );
+        profilePhotoUrlInput.value = typeof photoURL === "string" && /^https:\/\//i.test(photoURL)
+          ? photoURL
+          : "";
+        profileAvatarPresets.querySelectorAll(".avatar-preset").forEach(button => {
+          button.setAttribute("aria-pressed", String(button.dataset.photoValue === photoURL));
+        });
+        removeProfilePhotoButton.hidden = !photoURL;
         accountHeading.textContent = "Your account";
         accountDescription.textContent = "Your tournaments and access are ready. Sign out whenever you use a shared device.";
       } else {
@@ -1225,9 +1498,15 @@
       if (!signedInUser) stopTournamentListingsListener();
     }
 
-    function selectDashboardTab(tabName) {
+    function selectDashboardTab(tabName, preserveDetails) {
       if (tabName === "create" && (!signedInUser || !canManageTournaments())) tabName = "current";
       if (tabName === "users" && (!signedInUser || signedInRole !== "admin")) tabName = "current";
+      if (!preserveDetails) {
+        openListingDetailsId = null;
+        cloudListingDetails.hidden = true;
+        cloudDashboardTabs.hidden = false;
+        listingStatus.hidden = false;
+      }
       activeDashboardTab = tabName;
       const tabs = [
         { name: "current", button: currentTournamentsTab, panel: currentTournamentsPanel },
@@ -1291,10 +1570,14 @@
           row.className = "user-approval-row";
           const person = document.createElement("div");
           person.className = "user-approval-person";
-          const avatar = document.createElement("span");
+          const avatar = document.createElement("img");
           avatar.className = "user-approval-avatar";
-          avatar.setAttribute("aria-hidden", "true");
-          avatar.textContent = (user.displayName || user.email || "?").trim().charAt(0) || "?";
+          const userName = user.displayName || user.email || "User";
+          setProfileImage(
+            avatar,
+            user.photoURL,
+            user.photoURL ? userName + "'s profile picture" : "Default profile picture"
+          );
           const identity = document.createElement("div");
           identity.className = "user-approval-identity";
           const displayName = document.createElement("div");
@@ -1366,6 +1649,11 @@
                   const listing = cloudTournamentRecords.get(id);
                   if (!listing) return;
                   listing.registrations = registrationsSnapshot.docs.map(registration => registration.data());
+                  if (cloudTournamentId === id && !tournament.hidden) {
+                    attachRegistrationUids(listing);
+                    renderSwissBracket();
+                    if (cutRounds.length) renderCut();
+                  }
                   renderCloudTournamentListings(Array.from(cloudTournamentRecords.values()));
                 },
                 error => {
@@ -1411,15 +1699,9 @@
     function createTournamentCard(listing) {
       const card = document.createElement("article");
       card.className = "cloud-tournament-card";
-      const heading = document.createElement("div");
-      heading.className = "cloud-tournament-heading";
       const title = document.createElement("h3");
       title.textContent = listing.name || "Untitled tournament";
-      const status = document.createElement("span");
-      status.className = "cloud-tournament-status";
-      status.textContent = listing.status === "registration" ? "Registration open" : listing.status;
-      heading.append(title, status);
-      card.append(heading);
+      card.append(title);
       return card;
     }
 
@@ -1432,56 +1714,23 @@
       listings.forEach(listing => {
         const card = createTournamentCard(listing);
         const details = document.createElement("p");
-        details.textContent = (listing.game || "Other") + " · " + (listing.date || "Date not set") + " · " +
-          listing.registrations.length + " registered";
+        details.textContent = [
+          listing.date || "Date not set",
+          listing.location || "Location not set",
+          listing.registrations.length + " registered"
+        ].join(" · ");
         card.append(details);
-        if (listing.registrations.length) {
-          const names = document.createElement("p");
-          names.textContent = "Players: " + listing.registrations
-            .map(registration => registration.displayName).filter(Boolean).join(", ");
-          card.append(names);
-        }
-        const currentRegistration = signedInUser && listing.registrations
-          .some(registration => registration.uid === signedInUser.uid);
-        if (listing.status === "registration" && !currentRegistration && canRegisterForTournaments()) {
-          const registerButton = document.createElement("button");
-          registerButton.type = "button";
-          registerButton.textContent = "Register";
-          registerButton.addEventListener("click", () => registerForTournament(listing));
-          card.append(registerButton);
-        } else if (currentRegistration) {
-          const registered = document.createElement("p");
-          registered.textContent = "You are registered.";
-          card.append(registered);
-        }
-        if (canManageTournaments() && listing.status === "registration") {
-          const startButton = document.createElement("button");
-          startButton.type = "button";
-          startButton.className = "secondary";
-          startButton.textContent = "Start tournament";
-          startButton.disabled = listing.registrations.length < 2;
-          startButton.addEventListener("click", () => {
-            startTournament({
-              name: listing.name,
-              date: listing.date,
-              game: listing.game || "Other",
-              playerNames: uniqueRegistrationNames(listing.registrations),
-              cloudId: listing.id
-            });
-          });
-          card.append(startButton);
-        }
-        if (listing.state && listing.status === "active") {
-          const viewButton = document.createElement("button");
-          viewButton.type = "button";
-          viewButton.textContent = canManageTournaments() ? "Manage tournament" : "View live scores";
-          viewButton.addEventListener("click", () =>
-            watchCloudTournament(listing.id, canManageTournaments())
-          );
-          card.append(viewButton);
-        }
+        const viewButton = document.createElement("button");
+        viewButton.type = "button";
+        viewButton.textContent = "View details";
+        viewButton.addEventListener("click", () => openCloudTournamentDetails(listing));
+        card.append(viewButton);
         cloudTournamentList.append(card);
       });
+      if (openListingDetailsId) {
+        const openedListing = listings.find(listing => listing.id === openListingDetailsId);
+        if (openedListing) renderCloudListingDetails(openedListing);
+      }
     }
 
     function renderPastTournamentListings(listings) {
@@ -1495,6 +1744,7 @@
         const details = document.createElement("p");
         const state = listing.state;
         details.textContent = (listing.game || state.game || "Other") + " · " + (listing.date || "Date not set") + " · " +
+          (listing.location || state.location || "Location not set") + " · " +
           ((state.players && state.players.length) || 0) + " players · " +
           ((state.swissRounds && state.swissRounds.length) || 0) + " Swiss rounds · " +
           ((state.cutRounds && state.cutRounds.length) || 0) + " top-cut rounds";
@@ -1508,9 +1758,96 @@
       });
     }
 
+    function openCloudTournamentDetails(listing) {
+      if (listing.status === "active" && listing.state) {
+        watchCloudTournament(listing.id, canManageTournaments());
+        return;
+      }
+      openListingDetailsId = listing.id;
+      cloudDashboardTabs.hidden = true;
+      currentTournamentsPanel.hidden = true;
+      createTournamentPanel.hidden = true;
+      pastTournamentsPanel.hidden = true;
+      adminUsersPanel.hidden = true;
+      listingStatus.hidden = true;
+      renderCloudListingDetails(listing);
+    }
+
+    function renderCloudListingDetails(listing) {
+      cloudListingDetails.hidden = false;
+      listingDetailName.textContent = listing.name || "Untitled tournament";
+      listingDetailMeta.textContent = [
+        listing.date || "Date not set",
+        listing.location || "Location not set",
+        listing.game || "Other",
+        listing.registrations.length + " registered"
+      ].join(" · ");
+      listingDetailStatus.textContent = listing.status === "registration"
+        ? "Registration open"
+        : listing.status === "active" ? "Tournament in progress" : listing.status;
+      listingDetailPlayers.replaceChildren();
+      if (listing.registrations.length) {
+        listing.registrations.forEach(registration => {
+          const player = document.createElement("p");
+          player.className = "cloud-detail-player";
+          player.textContent = registration.displayName || "Player";
+          listingDetailPlayers.append(player);
+        });
+      } else {
+        listingDetailPlayers.append(createDashboardEmptyState("No players registered yet."));
+      }
+      listingDetailActions.replaceChildren();
+      const currentRegistration = signedInUser && listing.registrations
+        .some(registration => registration.uid === signedInUser.uid);
+      if (listing.status === "registration" && canRegisterForTournaments() && !currentRegistration) {
+        const registerButton = document.createElement("button");
+        registerButton.type = "button";
+        registerButton.textContent = "Register";
+        registerButton.addEventListener("click", () => registerForTournament(listing));
+        listingDetailActions.append(registerButton);
+      } else if (currentRegistration) {
+        const registered = document.createElement("span");
+        registered.className = "cloud-detail-registered";
+        registered.textContent = "You are registered";
+        listingDetailActions.append(registered);
+      }
+      if (listing.status === "registration" && canManageTournaments()) {
+        const startButton = document.createElement("button");
+        startButton.type = "button";
+        startButton.className = "secondary";
+        startButton.textContent = "Start tournament";
+        startButton.disabled = listing.registrations.length < 2;
+        startButton.addEventListener("click", () => {
+          startTournament({
+            name: listing.name,
+            date: listing.date,
+            location: listing.location || "",
+            game: listing.game || "Other",
+            playerNames: uniqueRegistrationNames(listing.registrations),
+            playerUids: listing.registrations.map(registration => registration.uid || null),
+            cloudId: listing.id
+          });
+        });
+        listingDetailActions.append(startButton);
+      } else if (listing.status === "active" && listing.state) {
+        const bracketButton = document.createElement("button");
+        bracketButton.type = "button";
+        bracketButton.textContent = "View live bracket";
+        bracketButton.addEventListener("click", () =>
+          watchCloudTournament(listing.id, canManageTournaments())
+        );
+        listingDetailActions.append(bracketButton);
+      }
+      listingDetailFeedback.textContent = "";
+    }
+
+    document.querySelector("#back-to-current-button").addEventListener("click", () => {
+      selectDashboardTab("current");
+    });
+
     async function registerForTournament(listing) {
       if (!signedInUser || !canRegisterForTournaments()) {
-        listingStatus.textContent = "Sign in with a participant account to register.";
+        listingDetailFeedback.textContent = "Sign in with a participant account to register.";
         return;
       }
       try {
@@ -1524,19 +1861,24 @@
             displayName,
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
           });
-        listingStatus.textContent = "Registration saved for " + listing.name + ".";
+        listing.registrations = listing.registrations.filter(
+          registration => registration.uid !== signedInUser.uid
+        ).concat({ uid: signedInUser.uid, displayName });
+        renderCloudListingDetails(listing);
+        listingDetailFeedback.textContent = "Registration saved for " + listing.name + ".";
       } catch (error) {
         console.error("Could not register for tournament.", error);
-        listingStatus.textContent = "Could not register: " + error.message;
+        listingDetailFeedback.textContent = "Could not register: " + error.message;
       }
     }
 
     async function createTournamentListing() {
       const name = document.querySelector("#listing-name").value.trim();
       const date = document.querySelector("#listing-date").value;
+      const location = listingLocationInput.value.trim();
       const game = listingGameInput.value;
-      if (!name || !date) {
-        listingStatus.textContent = "Enter a tournament name and date.";
+      if (!name || !date || !location) {
+        listingStatus.textContent = "Enter a tournament name, date, and location.";
         return;
       }
       if (!canManageTournaments() || !signedInUser) {
@@ -1547,6 +1889,7 @@
         await firestore.collection("tournaments").add({
           name,
           date,
+          location,
           game,
           status: "registration",
           createdBy: signedInUser.uid,
@@ -1554,6 +1897,7 @@
           updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         });
         document.querySelector("#listing-name").value = "";
+        listingLocationInput.value = "";
         listingStatus.textContent = "Tournament listing created.";
         selectDashboardTab("current");
       } catch (error) {
@@ -1567,6 +1911,10 @@
         accountStatus.textContent = "Sign in to view tournament details.";
         return;
       }
+      openListingDetailsId = null;
+      cloudListingDetails.hidden = true;
+      cloudDashboardTabs.hidden = false;
+      listingStatus.hidden = false;
       if (cloudTournamentUnsubscribe) cloudTournamentUnsubscribe();
       cloudTournamentId = id;
       cloudTournamentCompleted = false;
@@ -1616,12 +1964,17 @@
         cloudStatus.textContent = "Online tournament service connected.";
         firebaseAuth.onAuthStateChanged(user => {
           signedInUser = user;
+          signedInProfile = null;
           signedInRole = "viewer";
           if (userProfileUnsubscribe) {
             userProfileUnsubscribe();
             userProfileUnsubscribe = null;
           }
           if (!user) {
+            openListingDetailsId = null;
+            cloudListingDetails.hidden = true;
+            cloudDashboardTabs.hidden = false;
+            listingStatus.hidden = false;
             if (cloudTournamentId) returnToTournaments();
             accountStatus.textContent = "Sign in to see published tournaments.";
             updateAccessControls();
@@ -1633,12 +1986,14 @@
           userProfileUnsubscribe = profileRef.onSnapshot(async profileSnapshot => {
             try {
               if (!profileSnapshot.exists) {
+                signedInProfile = null;
                 signedInRole = "viewer";
                 accountStatus.textContent = "This account has no access profile. Contact an administrator.";
                 updateAccessControls();
                 return;
               }
               const profile = profileSnapshot.data();
+              signedInProfile = profile;
               signedInRole = profile.role || "user";
               accountStatus.textContent = "Signed in. Access level: " + signedInRole + ".";
               updateAccessControls();
@@ -1665,6 +2020,7 @@
     function setAccountMode(mode) {
       accountMode = mode;
       const creatingAccount = mode === "create-account";
+      clearAuthFeedback();
       accountNameField.hidden = !creatingAccount;
       accountNameInput.required = creatingAccount;
       accountPasswordInput.minLength = creatingAccount ? 6 : 0;
@@ -1681,6 +2037,27 @@
           ? "Create an account to register for tournaments."
           : "Sign in to browse tournaments and standings. Player accounts can register; viewers are read-only.";
       }
+    }
+
+    function showAuthFeedback(message, type) {
+      authFeedback.textContent = message;
+      authFeedback.classList.toggle("is-error", type === "error");
+      authFeedback.classList.toggle("is-success", type === "success");
+      authFeedback.hidden = !message;
+      authFeedback.dataset.label = accountMode === "create-account"
+        ? "Account creation problem"
+        : "Sign-in problem";
+      authFeedback.setAttribute("role", type === "error" ? "alert" : "status");
+      authFeedback.setAttribute("aria-live", type === "error" ? "assertive" : "polite");
+    }
+
+    function clearAuthFeedback() {
+      authFeedback.textContent = "";
+      authFeedback.classList.remove("is-error", "is-success");
+      authFeedback.hidden = true;
+      delete authFeedback.dataset.label;
+      authFeedback.setAttribute("role", "alert");
+      authFeedback.setAttribute("aria-live", "assertive");
     }
 
     function authErrorMessage(error) {
@@ -1703,14 +2080,17 @@
 
     accountForm.addEventListener("submit", async event => {
       event.preventDefault();
+      clearAuthFeedback();
       if (!firebaseAuth) {
-        accountStatus.textContent = "Firebase Authentication is unavailable. Check your connection and reload.";
+        showAuthFeedback("Firebase Authentication is unavailable. Check your connection and reload.", "error");
         return;
       }
       const email = accountEmailInput.value.trim();
+      const creatingAccount = accountMode === "create-account";
       authSubmitButton.disabled = true;
+      authSubmitButton.textContent = creatingAccount ? "Creating account…" : "Signing in…";
       try {
-        if (accountMode === "create-account") {
+        if (creatingAccount) {
           const displayName = accountNameInput.value.trim();
           const credential = await firebaseAuth.createUserWithEmailAndPassword(email, accountPasswordInput.value);
           await credential.user.updateProfile({ displayName });
@@ -1726,35 +2106,103 @@
           accountStatus.textContent = "Signed in. Loading your tournament access…";
         }
       } catch (error) {
-        console.error(accountMode === "create-account" ? "Account creation failed." : "Sign in failed.", error);
-        accountStatus.textContent = authErrorMessage(error);
+        console.error(creatingAccount ? "Account creation failed." : "Sign in failed.", error);
+        accountStatus.textContent = "";
+        showAuthFeedback(authErrorMessage(error), "error");
       } finally {
         authSubmitButton.disabled = false;
+        authSubmitButton.textContent = creatingAccount ? "Create account" : "Sign in";
       }
+    });
+
+    [accountEmailInput, accountPasswordInput, accountNameInput].forEach(input => {
+      input.addEventListener("input", clearAuthFeedback);
     });
 
     resetPasswordButton.addEventListener("click", async () => {
       const email = accountEmailInput.value.trim();
       if (!email) {
-        accountStatus.textContent = "Enter your email address first.";
+        showAuthFeedback("Enter your email address first.", "error");
         accountEmailInput.focus();
         return;
       }
       if (!firebaseAuth) {
-        accountStatus.textContent = "Firebase Authentication is unavailable. Check your connection and reload.";
+        showAuthFeedback("Firebase Authentication is unavailable. Check your connection and reload.", "error");
         return;
       }
       resetPasswordButton.disabled = true;
+      clearAuthFeedback();
       try {
         await firebaseAuth.sendPasswordResetEmail(email);
-        accountStatus.textContent = "Password reset instructions were sent if an account exists for that email.";
+        showAuthFeedback("Password reset instructions were sent if an account exists for that email.", "success");
       } catch (error) {
         console.error("Could not send password reset email.", error);
-        accountStatus.textContent = authErrorMessage(error);
+        showAuthFeedback(authErrorMessage(error), "error");
       } finally {
         resetPasswordButton.disabled = false;
       }
     });
+
+    async function saveProfilePicture(photoURL, successMessage) {
+      if (!signedInUser || !firestore) {
+        profilePictureStatus.textContent = "Sign in to update your profile picture.";
+        return;
+      }
+      const isPreset = avatarPresets.some(preset => preset.value === photoURL);
+      const isSecureUrl = typeof photoURL === "string" &&
+        photoURL.length < 2048 && /^https:\/\//i.test(photoURL);
+      if (photoURL !== null && !isPreset && !isSecureUrl) {
+        profilePictureStatus.textContent = "Choose a preset or enter a valid HTTPS image URL.";
+        return;
+      }
+
+      const presetButtons = Array.from(profileAvatarPresets.querySelectorAll("button"));
+      presetButtons.forEach(button => { button.disabled = true; });
+      removeProfilePhotoButton.disabled = true;
+      profilePhotoUrlInput.disabled = true;
+      profilePhotoUrlForm.querySelector('button[type="submit"]').disabled = true;
+      profilePictureStatus.textContent = "Saving profile picture…";
+      try {
+        await firestore.collection("users").doc(signedInUser.uid).update({ photoURL });
+        signedInProfile = { ...(signedInProfile || {}), photoURL };
+        setProfileImage(accountPhoto, photoURL, "Your profile picture");
+        removeProfilePhotoButton.hidden = !photoURL;
+        profilePhotoUrlInput.value = isSecureUrl ? photoURL : "";
+        profileAvatarPresets.querySelectorAll(".avatar-preset").forEach(button => {
+          button.setAttribute("aria-pressed", String(button.dataset.photoValue === photoURL));
+        });
+        profilePictureStatus.textContent = successMessage;
+      } catch (error) {
+        console.error("Could not update profile picture.", error);
+        profilePictureStatus.textContent = "Could not update profile picture: " + error.message;
+      } finally {
+        presetButtons.forEach(button => { button.disabled = false; });
+        removeProfilePhotoButton.disabled = false;
+        profilePhotoUrlInput.disabled = false;
+        profilePhotoUrlForm.querySelector('button[type="submit"]').disabled = false;
+      }
+    }
+
+    profilePhotoUrlForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const value = profilePhotoUrlInput.value.trim();
+      let parsedUrl;
+      try {
+        parsedUrl = new URL(value);
+      } catch (error) {
+        profilePictureStatus.textContent = "Enter a valid HTTPS image URL.";
+        return;
+      }
+      if (parsedUrl.protocol !== "https:" || value.length >= 2048) {
+        profilePictureStatus.textContent = "Use an HTTPS image URL shorter than 2048 characters.";
+        return;
+      }
+      saveProfilePicture(value, "Image URL saved.");
+    });
+
+    removeProfilePhotoButton.addEventListener("click", () =>
+      saveProfilePicture(null, "Default avatar restored.")
+    );
 
     document.querySelector("#sign-out-button").addEventListener("click", async () => {
       try {
@@ -2111,6 +2559,7 @@
     function createPlayerSlot(player, match, position, isCut, editable) {
       const slot = document.createElement("div");
       slot.className = "player-slot";
+      if (signedInUser && player.uid === signedInUser.uid) slot.classList.add("is-current-user");
       slot.dataset.playerId = String(player.id);
       const outcome = playerOutcome(match, player, isCut);
       if (outcome) slot.classList.add("is-" + outcome);
@@ -2700,12 +3149,14 @@
         id: tournamentId,
         name: tournamentName,
         date: tournamentDate,
+        location: tournamentLocation,
         game: tournamentGame,
         finalized,
         completedAt: new Date().toISOString(),
         players: players.map(player => ({
           id: player.id,
           name: player.name,
+          uid: player.uid || null,
           order: player.order,
           wins: player.wins,
           losses: player.losses,
@@ -3031,18 +3482,21 @@
       const state = listing.state;
       const restored = restoreTournamentRecord(state, true);
       players = restored.players;
+      attachRegistrationUids(cloudTournamentRecords.get(cloudTournamentId));
       swissRounds = restored.swissRounds;
       cutRounds = restored.cutRounds;
       finalized = restored.finalized;
       tournamentId = state.id || cloudTournamentId;
       tournamentName = listing.name || state.name;
       tournamentDate = listing.date || state.date;
+      tournamentLocation = listing.location || state.location || "";
       tournamentGame = listing.game || state.game || "Other";
       currentTournamentRecord = state;
       tournamentSaved = true;
       viewingSavedTournament = !canEdit;
       activeTournamentName.textContent = tournamentName;
-      activeTournamentDate.textContent = "Tournament date: " + tournamentDate;
+      activeTournamentDate.textContent = "Tournament date: " + tournamentDate +
+        (tournamentLocation ? " · " + tournamentLocation : "");
       tournamentSaveStatus.textContent = (canEdit ? "Managing" : "Viewing") + " " +
         tournamentGame + " · " + (listing.status || "active");
       saveResultsButton.hidden = true;
@@ -3129,12 +3583,14 @@
         tournamentId = record.id;
         tournamentName = record.name;
         tournamentDate = record.date;
+        tournamentLocation = record.location || "";
         currentTournamentRecord = record;
         tournamentSaved = true;
         viewingSavedTournament = true;
         finalized = true;
         activeTournamentName.textContent = tournamentName;
-        activeTournamentDate.textContent = "Tournament date: " + tournamentDate;
+        activeTournamentDate.textContent = "Tournament date: " + tournamentDate +
+          (tournamentLocation ? " · " + tournamentLocation : "");
         tournamentSaveStatus.textContent = "Viewing saved results (read only).";
         saveResultsButton.hidden = false;
         saveResultsButton.disabled = false;
@@ -3186,7 +3642,9 @@
       }
       const eventName = settings.name || tournamentNameInput.value.trim();
       const eventDate = settings.date || tournamentDateInput.value;
+      const eventLocation = settings.location || "";
       const names = settings.playerNames || namesInput.value.split(/\r?\n/).map(name => name.trim()).filter(Boolean);
+      const playerUids = settings.playerUids || names.map(() => null);
       const uniqueNames = new Set(names.map(name => name.toLocaleLowerCase()));
       const showStartError = message => {
         setupError.textContent = message;
@@ -3216,13 +3674,15 @@
       cloudTournamentCompleted = false;
       tournamentName = eventName;
       tournamentDate = eventDate;
+      tournamentLocation = eventLocation;
       tournamentGame = settings.game || "Other";
       currentTournamentRecord = null;
       tournamentSaved = false;
       tournamentSaving = false;
       viewingSavedTournament = false;
       activeTournamentName.textContent = tournamentName;
-      activeTournamentDate.textContent = "Tournament date: " + tournamentDate;
+      activeTournamentDate.textContent = "Tournament date: " + tournamentDate +
+        (tournamentLocation ? " · " + tournamentLocation : "");
       tournamentSaveStatus.textContent = resultsDirectoryHandle
         ? "Results will be saved in tournament-results after the top-cut champion is decided."
         : "Choose an app folder to save results.";
@@ -3233,6 +3693,7 @@
       players = names.map((name, order) => ({
         id: order,
         name,
+        uid: playerUids[order] || null,
         order,
         wins: 0,
         losses: 0,
@@ -3331,6 +3792,7 @@
       }
     });
 
+    renderAvatarPresets();
     setDefaultTournamentDate();
     document.querySelector("#listing-date").value = tournamentDateInput.value;
     setAccountMode("sign-in");

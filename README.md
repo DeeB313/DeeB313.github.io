@@ -16,7 +16,7 @@ Open `index.html` in a modern browser. Enter a tournament name and date, then en
 - Standings update after every submitted score. They rank by match points (3 for a win, 1 for a draw, 0 for a loss), then the total points earned by opponents, then opponent strength.
 - Opponent strength is the average win rate of the people you played. A higher percentage means you faced opponents who won more matches.
 - Preview the complete bracket image in the browser and copy it to the clipboard. No image file is downloaded.
-- Edit the corner countdown directly while it is stopped (enter minutes, `MM:SS`, or `H:MM:SS`, from 1 minute to 24 hours), then start, pause, or reset it. It stops at zero. Use the sun/moon button to switch themes.
+- In the tournament bracket view, edit the countdown directly while it is stopped (enter minutes, `MM:SS`, or `H:MM:SS`, from 1 minute to 24 hours), then start, pause, or reset it. It stops at zero. Use the sun/moon button to switch themes.
 
 An odd-sized Swiss round gives a bye to the lowest-standing player who has not received one yet. If avoiding rematches is impossible, the pairing generator allows a rematch.
 
@@ -26,13 +26,13 @@ The app can use Firebase Authentication and Cloud Firestore for shared tournamen
 
 ### Configure Firebase
 
-1. Create a Firebase project. In **Authentication**, enable the Email/Password provider. Create a **Cloud Firestore** database.
+1. Create a Firebase project. In **Authentication**, enable the Email/Password provider and create a **Cloud Firestore** database.
 2. Register a Firebase web app. Its configuration is currently in `firebase-config.js`; replace it if you use a different Firebase project.
-3. In Firestore **Rules**, publish the rules from your local `firestore.rules` file. That file is intentionally excluded from GitHub; Firestore rules are deployed separately from the website. Do this before sharing the site.
+3. In Firestore **Rules**, publish the rules from your local `firestore.rules` file. This file is intentionally excluded from GitHub; deploy the rules separately from the website before sharing it.
 4. Create an account on the site. In Firebase Console → Authentication, copy that account's UID. In Firestore, create `users/{UID}` with fields `email`, `displayName`, and `role: "admin"` (plus `createdAt` if desired). This bootstraps the first administrator.
 5. Deploy from GitHub using **Repository Settings → Pages → Build and deployment → Deploy from a branch**, select the default branch and `/ (root)`. Add the published `*.github.io` domain to Firebase Authentication's authorized domains if Firebase requests it.
 
-The Firebase web config is public client configuration, not a secret. Do not put service-account keys in this repository. Signed-in accounts use separate **Current**, **Create**, **Past results**, and admin-only **Users** tabs. Tournament listings can be tagged as YGO, OPTCG, or Other. New accounts default to `user` and may register; admins can set an account to `approved` (tournament management) or `viewer` (spectator only). Tournament scores and round changes are written to Firestore when an authorized manager proceeds the event.
+The Firebase web config is public client configuration, not a secret. Do not put service-account keys in this repository. Signed-in accounts use separate **Current**, **Create**, **Past results**, and admin-only **Users** tabs. Current listings show the tournament name, date, location, and registration count; **View details** opens registration information or the live bracket. Managers create listings with a location and can start the event from its details. Registered players are outlined in their bracket slots. Users can choose a bundled avatar or save an HTTPS image URL in their profile; external image hosts may see requests when profiles are viewed. No Firebase Storage bucket is needed. Tournament listings can be tagged as YGO, OPTCG, or Other. New accounts default to `user` and may register; admins can set an account to `approved` (tournament management) or `viewer` (spectator only). Tournament scores and round changes are written to Firestore when an authorized manager proceeds the event.
 
 ## Suggested next additions
 
