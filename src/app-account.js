@@ -6,15 +6,20 @@ const tournamentArtworkPaths = {
   Other: "./images/other_naruto.png"
 };
 const defaultTournamentArtworkPositions = {
-  YGO: { x: 50, y: 50 },
-  OPTCG: { x: 50, y: 50 },
-  Other: { x: 50, y: 50 }
+  YGO: { x: 50, y: 50, zoom: 100 },
+  OPTCG: { x: 50, y: 50, zoom: 100 },
+  Other: { x: 50, y: 50, zoom: 100 }
 };
 let tournamentArtworkPositions = {
-  YGO: { x: 50, y: 50 },
-  OPTCG: { x: 50, y: 50 },
-  Other: { x: 50, y: 50 }
+  YGO: { x: 50, y: 50, zoom: 100 },
+  OPTCG: { x: 50, y: 50, zoom: 100 },
+  Other: { x: 50, y: 50, zoom: 100 }
 };
+const minArtworkZoom = 100;
+const maxArtworkZoom = 300;
+const artworkZoomStep = 25;
+let artworkEditorPosition = { x: 50, y: 50, zoom: 100 };
+let editingTournamentPosition = { x: 50, y: 50, zoom: 100 };
 let editingTournamentListing = null;
 
 function canManageTournaments() {
@@ -271,6 +276,7 @@ function selectDashboardTab(tabName, preserveDetails) {
     tab.button.tabIndex = selected ? 0 : -1;
     tab.panel.hidden = !selected || tab.button.hidden;
   });
+  requestAnimationFrame(refreshVisibleArtworkPositions);
 }
 
 function moveDashboardTab(direction) {
@@ -514,12 +520,21 @@ function createTournamentCard(listing, positionOverride) {
   artwork.className = "cloud-tournament-art";
   artwork.setAttribute("aria-hidden", "true");
   const artworkPath = tournamentArtworkPaths[card.dataset.game];
-  if (artworkPath) artwork.style.backgroundImage = 'url("' + artworkPath + '")';
   const artworkPosition = positionOverride || normalizedArtworkPosition(
     listing.bannerPosition,
     tournamentArtworkPositions[card.dataset.game]
   );
-  artwork.style.backgroundPosition = artworkPosition.x + "% " + artworkPosition.y + "%";
+  const artworkImage = document.createElement("img");
+  artworkImage.className = "cloud-tournament-art-image";
+  artworkImage.alt = "";
+  artworkImage.draggable = false;
+  artworkImage.artworkPosition = artworkPosition;
+  if (artworkPath) artworkImage.src = artworkPath;
+  artwork.append(artworkImage);
+  const updateArtworkImage = () =>
+    applyArtworkImagePosition(artwork, artworkImage, artworkPosition);
+  artworkImage.addEventListener("load", updateArtworkImage);
+  requestAnimationFrame(updateArtworkImage);
   const content = document.createElement("div");
   content.className = "cloud-tournament-content";
   const gameLabel = document.createElement("span");
@@ -529,7 +544,16 @@ function createTournamentCard(listing, positionOverride) {
   title.textContent = listing.name || "Untitled tournament";
   content.append(gameLabel, title);
   card.append(artwork, content);
-  return { card, content };
+  return { card, content, artwork, artworkImage };
+}
+
+function refreshVisibleArtworkPositions() {
+  document.querySelectorAll(".cloud-tournament-art-image").forEach(image => {
+    const artwork = image.parentElement;
+    if (artwork && artwork.getBoundingClientRect().width) {
+      applyArtworkImagePosition(artwork, image, image.artworkPosition);
+    }
+  });
 }
 
 function appendTournamentEditButton(card, listing) {
@@ -543,7 +567,7 @@ function appendTournamentEditButton(card, listing) {
     "Edit banner and information for " + (listing.name || "Untitled tournament")
   );
   button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">' +
-    '<path d="M12 2v20M2 12h20M12 2 9 5m3-3 3 3M12 22l-3-3m3 3 3-3M2 12l3-3m-3 3 3 3m16-3-3-3m3 3-3 3"/>' +
+    '<path d="m3 21 3.75-.75L19.5 7.5l-3-3L3.75 17.25 3 21Zm11.25-15 3 3M13 21h8"/>' +
     '</svg>';
   button.addEventListener("click", () => openTournamentListingEditor(listing));
   card.append(button);
@@ -556,10 +580,100 @@ function normalizedArtworkPosition(position, fallback) {
   const y = position && position.y !== null && position.y !== undefined
     ? Number(position.y)
     : Number.NaN;
+  const zoom = position && position.zoom !== null && position.zoom !== undefined
+    ? Number(position.zoom)
+    : Number.NaN;
   return {
     x: Number.isFinite(x) ? Math.min(100, Math.max(0, Math.round(x))) : fallback.x,
-    y: Number.isFinite(y) ? Math.min(100, Math.max(0, Math.round(y))) : fallback.y
+    y: Number.isFinite(y) ? Math.min(100, Math.max(0, Math.round(y))) : fallback.y,
+    zoom: Number.isFinite(zoom)
+      ? Math.min(maxArtworkZoom, Math.max(minArtworkZoom, Math.round(zoom / artworkZoomStep) * artworkZoomStep))
+      : fallback.zoom
   };
+}
+
+function artworkImageBounds(artwork, image, zoom) {
+  const bounds = artwork.getBoundingClientRect();
+  if (!image.naturalWidth || !image.naturalHeight || !bounds.width || !bounds.height) {
+    return { x: 0, y: 0 };
+  }
+  const coverScale = Math.max(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight);
+  return {
+    x: Math.max(0, image.naturalWidth * coverScale * zoom / 100 - bounds.width),
+    y: Math.max(0, image.naturalHeight * coverScale * zoom / 100 - bounds.height)
+  };
+}
+
+function applyArtworkImagePosition(artwork, image, position) {
+  const overflow = artworkImageBounds(artwork, image, position.zoom);
+  const offsetX = (50 - position.x) / 50 * overflow.x / 2;
+  const offsetY = (50 - position.y) / 50 * overflow.y / 2;
+  image.style.transform = "translate3d(" + offsetX + "px, " + offsetY + "px, 0) scale(" +
+    position.zoom / 100 + ")";
+}
+
+function updateArtworkPositionOutputs(position, positionOutput, zoomOutput) {
+  positionOutput.value = "Pan " + position.x + "%, " + position.y + "%";
+  positionOutput.textContent = positionOutput.value;
+  zoomOutput.value = position.zoom + "%";
+  zoomOutput.textContent = zoomOutput.value;
+}
+
+function attachArtworkPanControls(card, artwork, image, position, onChange) {
+  card.classList.add("artwork-pan-preview");
+  let drag = null;
+  image.addEventListener("load", () => applyArtworkImagePosition(artwork, image, position));
+  card.addEventListener("pointerdown", event => {
+    if (event.button !== 0 || !image.naturalWidth) return;
+    const overflow = artworkImageBounds(artwork, image, position.zoom);
+    drag = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      startX: position.x,
+      startY: position.y,
+      overflowX: overflow.x,
+      overflowY: overflow.y
+    };
+    card.setPointerCapture(event.pointerId);
+    card.classList.add("is-dragging");
+    event.preventDefault();
+  });
+  card.addEventListener("pointermove", event => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    const deltaX = event.clientX - drag.x;
+    const deltaY = event.clientY - drag.y;
+    if (drag.overflowX > 0) {
+      position.x = Math.min(100, Math.max(0, Math.round(
+        drag.startX - deltaX / drag.overflowX * 100
+      )));
+    }
+    if (drag.overflowY > 0) {
+      position.y = Math.min(100, Math.max(0, Math.round(
+        drag.startY - deltaY / drag.overflowY * 100
+      )));
+    }
+    applyArtworkImagePosition(artwork, image, position);
+    onChange(position);
+  });
+  const stopDragging = event => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    drag = null;
+    card.classList.remove("is-dragging");
+  };
+  card.addEventListener("pointerup", stopDragging);
+  card.addEventListener("pointercancel", stopDragging);
+  card.addEventListener("lostpointercapture", () => {
+    drag = null;
+    card.classList.remove("is-dragging");
+  });
+}
+
+function adjustArtworkZoom(position, change, preview, positionOutput, zoomOutput) {
+  position.zoom = Math.min(maxArtworkZoom, Math.max(minArtworkZoom, position.zoom + change));
+  const image = preview.querySelector(".cloud-tournament-art-image");
+  if (image) applyArtworkImagePosition(image.parentElement, image, position);
+  updateArtworkPositionOutputs(position, positionOutput, zoomOutput);
 }
 
 function normalizeTournamentArtworkPositions(positions) {
@@ -572,19 +686,15 @@ function normalizeTournamentArtworkPositions(positions) {
 
 function renderTournamentArtworkPreview() {
   const game = artworkGameInput.value;
-  const position = {
-    x: Number(artworkXInput.value),
-    y: Number(artworkYInput.value)
-  };
-  artworkXValue.value = position.x + "%";
-  artworkYValue.value = position.y + "%";
-  artworkXValue.textContent = position.x + "%";
-  artworkYValue.textContent = position.y + "%";
-
-  const { card, content } = createTournamentCard({
+  const position = artworkEditorPosition;
+  updateArtworkPositionOutputs(position, artworkPositionValue, artworkZoomValue);
+  const { card, content, artwork, artworkImage } = createTournamentCard({
     name: "Example " + game + " tournament",
     game
   }, position);
+  attachArtworkPanControls(card, artwork, artworkImage, position, currentPosition => {
+    updateArtworkPositionOutputs(currentPosition, artworkPositionValue, artworkZoomValue);
+  });
   const details = document.createElement("p");
   details.textContent = "Example date · Example venue · 24 registered";
   const button = document.createElement("button");
@@ -595,9 +705,9 @@ function renderTournamentArtworkPreview() {
 }
 
 function loadTournamentArtworkEditorPosition() {
-  const position = tournamentArtworkPositions[artworkGameInput.value];
-  artworkXInput.value = String(position.x);
-  artworkYInput.value = String(position.y);
+  artworkEditorPosition = {
+    ...tournamentArtworkPositions[artworkGameInput.value]
+  };
   renderTournamentArtworkPreview();
 }
 
@@ -676,12 +786,15 @@ function openTournamentListingEditor(listing) {
     (listing.state && listing.state.game) || "Other";
   listingEditDescriptionInput.value = listing.description || "";
   const game = listingEditGameInput.value;
-  const position = normalizedArtworkPosition(
+  editingTournamentPosition = normalizedArtworkPosition(
     listing.bannerPosition,
     tournamentArtworkPositions[game] || defaultTournamentArtworkPositions.Other
   );
-  listingEditXInput.value = String(position.x);
-  listingEditYInput.value = String(position.y);
+  updateArtworkPositionOutputs(
+    editingTournamentPosition,
+    listingEditPositionValue,
+    listingEditZoomValue
+  );
   listingEditStatus.textContent = "";
   renderTournamentListingEditorPreview();
   tournamentListingEditor.showModal();
@@ -689,14 +802,8 @@ function openTournamentListingEditor(listing) {
 
 function renderTournamentListingEditorPreview() {
   if (!editingTournamentListing) return;
-  const position = {
-    x: Number(listingEditXInput.value),
-    y: Number(listingEditYInput.value)
-  };
-  listingEditXValue.value = position.x + "%";
-  listingEditYValue.value = position.y + "%";
-  listingEditXValue.textContent = position.x + "%";
-  listingEditYValue.textContent = position.y + "%";
+  const position = editingTournamentPosition;
+  updateArtworkPositionOutputs(position, listingEditPositionValue, listingEditZoomValue);
   const listing = {
     ...editingTournamentListing,
     name: listingEditNameInput.value.trim() || "Tournament name",
@@ -706,7 +813,10 @@ function renderTournamentListingEditorPreview() {
     description: listingEditDescriptionInput.value.trim(),
     bannerPosition: position
   };
-  const { card, content } = createTournamentCard(listing, position);
+  const { card, content, artwork, artworkImage } = createTournamentCard(listing, position);
+  attachArtworkPanControls(card, artwork, artworkImage, position, currentPosition => {
+    updateArtworkPositionOutputs(currentPosition, listingEditPositionValue, listingEditZoomValue);
+  });
   const details = document.createElement("p");
   details.textContent = [
     listing.date,
@@ -736,17 +846,16 @@ async function saveTournamentListingEdits(event) {
   const location = listingEditLocationInput.value.trim();
   const game = listingEditGameInput.value;
   const description = listingEditDescriptionInput.value.trim();
-  const bannerPosition = {
-    x: Number(listingEditXInput.value),
-    y: Number(listingEditYInput.value)
-  };
+  const bannerPosition = { ...editingTournamentPosition };
   if (!name || name.length > 80 || !date || !location || location.length > 120 ||
     description.length > 500 || !Object.prototype.hasOwnProperty.call(tournamentArtworkPaths, game)) {
     listingEditStatus.textContent = "Enter a valid name, date, location, game, and description.";
     return;
   }
   if (!Number.isInteger(bannerPosition.x) || bannerPosition.x < 0 || bannerPosition.x > 100 ||
-    !Number.isInteger(bannerPosition.y) || bannerPosition.y < 0 || bannerPosition.y > 100) {
+    !Number.isInteger(bannerPosition.y) || bannerPosition.y < 0 || bannerPosition.y > 100 ||
+    !Number.isInteger(bannerPosition.zoom) || bannerPosition.zoom < minArtworkZoom ||
+    bannerPosition.zoom > maxArtworkZoom) {
     listingEditStatus.textContent = "Choose a valid banner position.";
     return;
   }
@@ -960,10 +1069,7 @@ async function saveTournamentArtworkPosition() {
   }
   const game = artworkGameInput.value;
   const positions = normalizeTournamentArtworkPositions(tournamentArtworkPositions);
-  positions[game] = {
-    x: Number(artworkXInput.value),
-    y: Number(artworkYInput.value)
-  };
+  positions[game] = { ...artworkEditorPosition };
   saveArtworkPositionButton.disabled = true;
   artworkSettingsStatus.textContent = "Saving image framing…";
   try {
@@ -1312,6 +1418,8 @@ removeProfilePhotoButton.addEventListener("click", () =>
   saveProfilePicture(null, "Default avatar restored.")
 );
 
+window.addEventListener("resize", refreshVisibleArtworkPositions);
+
 document.querySelector("#sign-out-button").addEventListener("click", async () => {
   try {
     await firebaseAuth.signOut();
@@ -1326,6 +1434,7 @@ tournamentListingEditorForm.addEventListener("submit", saveTournamentListingEdit
 listingEditCancelButton.addEventListener("click", () => tournamentListingEditor.close());
 tournamentListingEditor.addEventListener("close", () => {
   editingTournamentListing = null;
+  editingTournamentPosition = { x: 50, y: 50, zoom: 100 };
   listingEditPreview.replaceChildren();
 });
 tournamentListingEditor.addEventListener("cancel", event => {
@@ -1335,14 +1444,25 @@ tournamentListingEditor.addEventListener("cancel", event => {
   listingEditNameInput,
   listingEditDateInput,
   listingEditLocationInput,
-  listingEditGameInput,
   listingEditDescriptionInput,
-  listingEditXInput,
-  listingEditYInput
 ].forEach(input => input.addEventListener("input", renderTournamentListingEditorPreview));
 listingEditGameInput.addEventListener("change", renderTournamentListingEditorPreview);
+listingEditZoomOutButton.addEventListener("click", () =>
+  adjustArtworkZoom(editingTournamentPosition, -artworkZoomStep, listingEditPreview,
+    listingEditPositionValue, listingEditZoomValue)
+);
+listingEditZoomInButton.addEventListener("click", () =>
+  adjustArtworkZoom(editingTournamentPosition, artworkZoomStep, listingEditPreview,
+    listingEditPositionValue, listingEditZoomValue)
+);
 artworkGameInput.addEventListener("change", loadTournamentArtworkEditorPosition);
-artworkXInput.addEventListener("input", renderTournamentArtworkPreview);
-artworkYInput.addEventListener("input", renderTournamentArtworkPreview);
+artworkZoomOutButton.addEventListener("click", () =>
+  adjustArtworkZoom(artworkEditorPosition, -artworkZoomStep, artworkPreview,
+    artworkPositionValue, artworkZoomValue)
+);
+artworkZoomInButton.addEventListener("click", () =>
+  adjustArtworkZoom(artworkEditorPosition, artworkZoomStep, artworkPreview,
+    artworkPositionValue, artworkZoomValue)
+);
 saveArtworkPositionButton.addEventListener("click", saveTournamentArtworkPosition);
 renderTournamentArtworkPreview();

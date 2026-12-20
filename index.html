@@ -169,14 +169,17 @@
                   <option value="Other">Other</option>
                 </select>
               </label>
-              <label for="artwork-x">Horizontal framing <output id="artwork-x-value" for="artwork-x">50%</output>
-                <input id="artwork-x" type="range" min="0" max="100" step="1" value="50">
-              </label>
-              <label for="artwork-y">Vertical framing <output id="artwork-y-value" for="artwork-y">50%</output>
-                <input id="artwork-y" type="range" min="0" max="100" step="1" value="50">
-              </label>
             </div>
             <h4>Preview before saving</h4>
+            <div class="artwork-pan-toolbar">
+              <output id="artwork-position-value">Pan 50%, 50%</output>
+              <span>Drag the image to pan</span>
+              <div class="artwork-zoom-controls" role="group" aria-label="Image zoom">
+                <button class="secondary" id="artwork-zoom-out" type="button" aria-label="Zoom out">−</button>
+                <output id="artwork-zoom-value">100%</output>
+                <button class="secondary" id="artwork-zoom-in" type="button" aria-label="Zoom in">+</button>
+              </div>
+            </div>
             <div id="artwork-preview"></div>
             <button class="secondary" id="save-artwork-position" type="button">Save image framing</button>
             <p class="artwork-settings-status" id="artwork-settings-status" role="status" aria-live="polite"></p>
@@ -225,14 +228,14 @@
             </div>
             <section class="listing-banner-editor" aria-labelledby="listing-banner-editor-title">
               <h3 id="listing-banner-editor-title">Banner framing</h3>
-              <p class="hint">Drag the framing sliders to choose which part of the game image appears.</p>
-              <div class="artwork-controls">
-                <label for="listing-edit-x">Horizontal framing <output id="listing-edit-x-value" for="listing-edit-x">50%</output>
-                  <input id="listing-edit-x" type="range" min="0" max="100" step="1" value="50">
-                </label>
-                <label for="listing-edit-y">Vertical framing <output id="listing-edit-y-value" for="listing-edit-y">50%</output>
-                  <input id="listing-edit-y" type="range" min="0" max="100" step="1" value="50">
-                </label>
+              <p class="hint">Drag the image to reposition it. Use the buttons to zoom in or out.</p>
+              <div class="artwork-pan-toolbar">
+                <output id="listing-edit-position-value">Pan 50%, 50%</output>
+                <div class="artwork-zoom-controls" role="group" aria-label="Image zoom">
+                  <button class="secondary" id="listing-edit-zoom-out" type="button" aria-label="Zoom out">−</button>
+                  <output id="listing-edit-zoom-value">100%</output>
+                  <button class="secondary" id="listing-edit-zoom-in" type="button" aria-label="Zoom in">+</button>
+                </div>
               </div>
               <h4>Preview</h4>
               <div id="listing-edit-preview"></div>

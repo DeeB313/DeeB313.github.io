@@ -23,6 +23,7 @@ p { line-height: 1.5; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 20px;
   margin-bottom: 18px;
 }
@@ -455,6 +456,7 @@ p { line-height: 1.5; }
   right: 0;
   bottom: 0;
   width: 92%;
+  overflow: hidden;
   clip-path: polygon(168px 0, 100% 0, 100% 100%, 0 100%);
   background:
     radial-gradient(ellipse at 75% 30%, rgba(255, 255, 255, .36), transparent 34%),
@@ -464,8 +466,23 @@ p { line-height: 1.5; }
   background-size: cover;
 }
 
+.cloud-tournament-art-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  transform-origin: center;
+  user-select: none;
+}
+
 .cloud-tournament-art::after {
   position: absolute;
+  z-index: 1;
   inset: 0;
   background: linear-gradient(
     90deg,
@@ -493,6 +510,28 @@ p { line-height: 1.5; }
 .cloud-tournament-art { background-position: center; background-repeat: no-repeat; background-size: cover; }
 
 .cloud-tournament-content { position: relative; z-index: 1; width: min(55%, 420px); }
+
+.artwork-pan-preview { cursor: grab; touch-action: none; user-select: none; }
+
+.artwork-pan-preview.is-dragging { cursor: grabbing; }
+
+.artwork-pan-preview .cloud-tournament-content { pointer-events: none; }
+
+.artwork-pan-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0;
+}
+
+.artwork-pan-toolbar > output { color: #53627a; font-weight: 650; }
+
+.artwork-zoom-controls { display: flex; align-items: center; gap: 8px; }
+
+.artwork-zoom-controls output { min-width: 46px; color: #53627a; font-weight: 700; text-align: center; }
+
+.artwork-zoom-controls button { width: 34px; height: 34px; margin: 0; padding: 0; font-size: 1.1rem; line-height: 1; }
 
 .tournament-edit-button {
   position: absolute;
@@ -568,8 +607,6 @@ p { line-height: 1.5; }
 
 #listing-edit-preview { margin-top: 8px; }
 
-#listing-edit-preview .cloud-tournament-card { pointer-events: none; }
-
 .listing-edit-status { min-height: 1.25em; margin: 12px 0 0; font-size: .86rem; }
 
 .listing-edit-actions { display: flex; justify-content: flex-end; gap: 8px; }
@@ -600,11 +637,7 @@ p { line-height: 1.5; }
 
 .artwork-controls output { float: right; color: #53627a; font-weight: 700; }
 
-.artwork-controls input[type="range"] { display: block; width: 100%; margin-top: 10px; }
-
 #artwork-preview { margin: 8px 0 12px; }
-
-#artwork-preview .cloud-tournament-card { pointer-events: none; }
 
 .artwork-settings-status { min-height: 1.2em; margin: 8px 0 0; font-size: .82rem; }
 
@@ -1135,6 +1168,9 @@ button:focus-visible { outline: 3px solid #89a3f4; outline-offset: 2px; }
 .dark-theme .artwork-editor { border-color: #334159; background: #172235; }
 
 .dark-theme .artwork-controls output { color: #c3cee0; }
+
+.dark-theme .artwork-pan-toolbar > output,
+.dark-theme .artwork-zoom-controls output { color: #c3cee0; }
 
 .dark-theme .tournament-listing-editor {
   border-color: #334159;
