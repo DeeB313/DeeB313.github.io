@@ -1,5 +1,21 @@
 // Authentication, profiles, and online tournament listings.
 
+const tournamentArtworkPaths = {
+  YGO: "./images/ygo_betb.png",
+  OPTCG: "./images/optcg_op18.png",
+  Other: "./images/other_naruto.png"
+};
+const defaultTournamentArtworkPositions = {
+  YGO: { x: 50, y: 50 },
+  OPTCG: { x: 50, y: 50 },
+  Other: { x: 50, y: 50 }
+};
+let tournamentArtworkPositions = {
+  YGO: { x: 50, y: 50 },
+  OPTCG: { x: 50, y: 50 },
+  Other: { x: 50, y: 50 }
+};
+
 function canManageTournaments() {
   return !cloudConfigured || signedInRole === "admin" || signedInRole === "approved";
 }
@@ -9,6 +25,11 @@ function canRegisterForTournaments() {
 }
 
 function stopTournamentListingsListener() {
+  if (tournamentArtworkUnsubscribe) {
+    tournamentArtworkUnsubscribe();
+    tournamentArtworkUnsubscribe = null;
+  }
+  tournamentArtworkPositions = normalizeTournamentArtworkPositions(null);
   if (tournamentListingsUnsubscribe) {
     tournamentListingsUnsubscribe();
     tournamentListingsUnsubscribe = null;
@@ -143,6 +164,7 @@ function updateAccessControls() {
     signedInUser && accountStatus.textContent.indexOf("Signed in.") === 0
   );
   createListingForm.hidden = !cloudConfigured || !signedInUser || !canManageTournaments();
+  artworkEditor.hidden = !cloudConfigured || signedInRole !== "admin";
   createTournamentTab.hidden = !cloudConfigured || !signedInUser || !canManageTournaments();
   adminUsersPanel.hidden = !cloudConfigured || signedInRole !== "admin";
   manageUsersTab.hidden = !cloudConfigured || !signedInUser || signedInRole !== "admin";
@@ -152,7 +174,6 @@ function updateAccessControls() {
   document.querySelector("#setup-screen > .view-tabs").hidden = cloudConfigured;
   document.querySelector(".results-folder-tools").hidden = cloudConfigured;
   chooseResultsFolderButton.hidden = cloudConfigured && !canManageTournaments();
-  chooseResultsFolderTournamentButton.hidden = cloudConfigured && !canManageTournaments();
   saveResultsButton.hidden = cloudConfigured;
   selectDashboardTab(activeDashboardTab, true);
   if (signedInUser) {
@@ -203,6 +224,9 @@ function updateAccessControls() {
   if (cloudConfigured && signedInUser && tournamentListingsUnsubscribe === null) {
     startTournamentListingsListener();
   }
+  if (cloudConfigured && signedInUser && tournamentArtworkUnsubscribe === null) {
+    startTournamentArtworkSettingsListener();
+  }
   if (signedInUser && cloudTournamentRecords.size) {
     renderCloudTournamentListings(Array.from(cloudTournamentRecords.values()));
   }
@@ -224,6 +248,7 @@ function selectDashboardTab(tabName, preserveDetails) {
     profilePage.hidden = true;
     setupScreen.hidden = false;
     tournament.hidden = true;
+    headerTimerGroup.hidden = true;
     openListingDetailsId = null;
     cloudListingDetails.hidden = true;
     listingStatus.hidden = false;
@@ -440,6 +465,24 @@ function startTournamentListingsListener() {
     });
 }
 
+function startTournamentArtworkSettingsListener() {
+    if (!firestore || !signedInUser || tournamentArtworkUnsubscribe) return;
+    tournamentArtworkUnsubscribe = firestore.collection("settings").doc("tournamentArtwork")
+      .onSnapshot(snapshot => {
+        const settings = snapshot.exists ? snapshot.data() : null;
+        tournamentArtworkPositions = normalizeTournamentArtworkPositions(
+          settings && settings.positions
+        );
+        loadTournamentArtworkEditorPosition();
+        if (cloudTournamentRecords.size) {
+          renderCloudTournamentListings(Array.from(cloudTournamentRecords.values()));
+        }
+      }, error => {
+        console.error("Could not load tournament artwork settings.", error);
+        listingStatus.textContent = "Could not load artwork framing settings: " + error.message;
+      });
+}
+
 function renderCloudTournamentListings(listings) {
   renderCurrentTournamentListings(listings.filter(listing =>
     listing.status === "registration" || listing.status === "active"
@@ -456,13 +499,82 @@ function createDashboardEmptyState(message) {
   return emptyState;
 }
 
-function createTournamentCard(listing) {
+function createTournamentCard(listing, positionOverride) {
   const card = document.createElement("article");
   card.className = "cloud-tournament-card";
+  const game = listing.game || (listing.state && listing.state.game) || "Other";
+  card.dataset.game = Object.prototype.hasOwnProperty.call(tournamentArtworkPaths, game)
+    ? game
+    : "Other";
+  const artwork = document.createElement("div");
+  artwork.className = "cloud-tournament-art";
+  artwork.setAttribute("aria-hidden", "true");
+  const artworkPath = tournamentArtworkPaths[card.dataset.game];
+  if (artworkPath) artwork.style.backgroundImage = 'url("' + artworkPath + '")';
+  const artworkPosition = positionOverride || tournamentArtworkPositions[card.dataset.game];
+  artwork.style.backgroundPosition = artworkPosition.x + "% " + artworkPosition.y + "%";
+  const content = document.createElement("div");
+  content.className = "cloud-tournament-content";
+  const gameLabel = document.createElement("span");
+  gameLabel.className = "cloud-tournament-game";
+  gameLabel.textContent = card.dataset.game;
   const title = document.createElement("h3");
   title.textContent = listing.name || "Untitled tournament";
-  card.append(title);
-  return card;
+  content.append(gameLabel, title);
+  card.append(artwork, content);
+  return { card, content };
+}
+
+function normalizedArtworkPosition(position, fallback) {
+  const x = position && position.x !== null && position.x !== undefined
+    ? Number(position.x)
+    : Number.NaN;
+  const y = position && position.y !== null && position.y !== undefined
+    ? Number(position.y)
+    : Number.NaN;
+  return {
+    x: Number.isFinite(x) ? Math.min(100, Math.max(0, Math.round(x))) : fallback.x,
+    y: Number.isFinite(y) ? Math.min(100, Math.max(0, Math.round(y))) : fallback.y
+  };
+}
+
+function normalizeTournamentArtworkPositions(positions) {
+  return {
+    YGO: normalizedArtworkPosition(positions && positions.YGO, defaultTournamentArtworkPositions.YGO),
+    OPTCG: normalizedArtworkPosition(positions && positions.OPTCG, defaultTournamentArtworkPositions.OPTCG),
+    Other: normalizedArtworkPosition(positions && positions.Other, defaultTournamentArtworkPositions.Other)
+  };
+}
+
+function renderTournamentArtworkPreview() {
+  const game = artworkGameInput.value;
+  const position = {
+    x: Number(artworkXInput.value),
+    y: Number(artworkYInput.value)
+  };
+  artworkXValue.value = position.x + "%";
+  artworkYValue.value = position.y + "%";
+  artworkXValue.textContent = position.x + "%";
+  artworkYValue.textContent = position.y + "%";
+
+  const { card, content } = createTournamentCard({
+    name: "Example " + game + " tournament",
+    game
+  }, position);
+  const details = document.createElement("p");
+  details.textContent = "Example date · Example venue · 24 registered";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "View details";
+  content.append(details, button);
+  artworkPreview.replaceChildren(card);
+}
+
+function loadTournamentArtworkEditorPosition() {
+  const position = tournamentArtworkPositions[artworkGameInput.value];
+  artworkXInput.value = String(position.x);
+  artworkYInput.value = String(position.y);
+  renderTournamentArtworkPreview();
 }
 
 function renderCurrentTournamentListings(listings) {
@@ -472,19 +584,18 @@ function renderCurrentTournamentListings(listings) {
     return;
   }
   listings.forEach(listing => {
-    const card = createTournamentCard(listing);
+    const { card, content } = createTournamentCard(listing);
     const details = document.createElement("p");
     details.textContent = [
       listing.date || "Date not set",
       listing.location || "Location not set",
       listing.registrations.length + " registered"
     ].join(" · ");
-    card.append(details);
     const viewButton = document.createElement("button");
     viewButton.type = "button";
     viewButton.textContent = "View details";
     viewButton.addEventListener("click", () => openCloudTournamentDetails(listing));
-    card.append(viewButton);
+    content.append(details, viewButton);
     cloudTournamentList.append(card);
   });
   if (openListingDetailsId) {
@@ -500,20 +611,19 @@ function renderPastTournamentListings(listings) {
     return;
   }
   listings.forEach(listing => {
-    const card = createTournamentCard(listing);
+    const { card, content } = createTournamentCard(listing);
     const details = document.createElement("p");
     const state = listing.state;
-    details.textContent = (listing.game || state.game || "Other") + " · " + (listing.date || "Date not set") + " · " +
+    details.textContent = (listing.date || "Date not set") + " · " +
       (listing.location || state.location || "Location not set") + " · " +
       ((state.players && state.players.length) || 0) + " players · " +
       ((state.swissRounds && state.swissRounds.length) || 0) + " Swiss rounds · " +
       ((state.cutRounds && state.cutRounds.length) || 0) + " top-cut rounds";
-    card.append(details);
     const viewButton = document.createElement("button");
     viewButton.type = "button";
     viewButton.textContent = "View standings and scores";
     viewButton.addEventListener("click", () => watchCloudTournament(listing.id, false));
-    card.append(viewButton);
+    content.append(details, viewButton);
     pastCloudTournamentList.append(card);
   });
 }
@@ -601,10 +711,6 @@ function renderCloudListingDetails(listing) {
   listingDetailFeedback.textContent = "";
 }
 
-document.querySelector("#back-to-current-button").addEventListener("click", () => {
-  selectDashboardTab("current");
-});
-
 async function registerForTournament(listing) {
   if (!signedInUser || !canRegisterForTournaments()) {
     listingDetailFeedback.textContent = "Sign in with a participant account to register.";
@@ -666,6 +772,35 @@ async function createTournamentListing() {
   } catch (error) {
     console.error("Could not create tournament listing.", error);
     listingStatus.textContent = "Could not create listing: " + error.message;
+  }
+}
+
+async function saveTournamentArtworkPosition() {
+  if (!firestore || !signedInUser || signedInRole !== "admin") {
+    artworkSettingsStatus.textContent = "Only an administrator can save artwork framing.";
+    return;
+  }
+  const game = artworkGameInput.value;
+  const positions = normalizeTournamentArtworkPositions(tournamentArtworkPositions);
+  positions[game] = {
+    x: Number(artworkXInput.value),
+    y: Number(artworkYInput.value)
+  };
+  saveArtworkPositionButton.disabled = true;
+  artworkSettingsStatus.textContent = "Saving image framing…";
+  try {
+    await firestore.collection("settings").doc("tournamentArtwork").set({
+      positions
+    });
+    tournamentArtworkPositions = positions;
+    loadTournamentArtworkEditorPosition();
+    renderCloudTournamentListings(Array.from(cloudTournamentRecords.values()));
+    artworkSettingsStatus.textContent = "Saved. Players will now see this image framing.";
+  } catch (error) {
+    console.error("Could not save tournament artwork framing.", error);
+    artworkSettingsStatus.textContent = "Could not save image framing: " + error.message;
+  } finally {
+    saveArtworkPositionButton.disabled = false;
   }
 }
 
@@ -1009,3 +1144,8 @@ document.querySelector("#sign-out-button").addEventListener("click", async () =>
 });
 
 document.querySelector("#create-listing-button").addEventListener("click", createTournamentListing);
+artworkGameInput.addEventListener("change", loadTournamentArtworkEditorPosition);
+artworkXInput.addEventListener("input", renderTournamentArtworkPreview);
+artworkYInput.addEventListener("input", renderTournamentArtworkPreview);
+saveArtworkPositionButton.addEventListener("click", saveTournamentArtworkPosition);
+renderTournamentArtworkPreview();

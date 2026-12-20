@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Swiss Bracket</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="src/styles.css">
 </head>
 <body class="dark-theme">
   <main>
@@ -13,7 +13,11 @@
       <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-navigation" hidden>
         <span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
-      <div class="site-brand"><h1>Swiss Bracket</h1></div>
+      <h1 class="site-brand">
+        <button class="site-brand-button" id="home-button" type="button" title="Show current tournaments">
+          Swiss Bracket
+        </button>
+      </h1>
       <div class="site-navigation" id="site-navigation" hidden>
         <nav class="dashboard-tabs" id="dashboard-navigation" role="tablist" aria-label="Tournament menu">
           <button class="dashboard-tab" id="current-tournaments-tab" type="button" role="tab" aria-selected="true" aria-controls="current-tournaments-panel">Current</button>
@@ -27,6 +31,15 @@
         </button>
       </div>
       <div class="site-header-actions">
+        <div class="header-timer-group" id="header-timer-group" hidden>
+          <div class="timer-widget" aria-label="Tournament timer">
+            <input class="timer-display" id="timer-display" type="text" value="20:00" aria-label="Tournament countdown" autocomplete="off" spellcheck="false">
+            <button class="tool-button" id="timer-toggle" type="button">Start</button>
+            <button class="tool-button" id="timer-reset" type="button" aria-label="Reset timer">↺</button>
+            <button class="tool-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">☀</button>
+          </div>
+          <p class="timer-sync-status" id="timer-sync-status" role="status" aria-live="polite" hidden></p>
+        </div>
         <button class="profile-menu-button" id="profile-menu-button" type="button" aria-label="Open profile" hidden>
           <img id="menu-profile-photo" alt="">
         </button>
@@ -142,13 +155,35 @@
             </label>
             <button id="create-listing-button" type="button">Create tournament</button>
           </div>
+          <section class="artwork-editor" id="tournament-artwork-editor" hidden>
+            <h3>Tournament card artwork</h3>
+            <p class="hint">Adjust the image framing players see on current and past tournament cards.</p>
+            <div class="artwork-controls">
+              <label for="artwork-game">Tournament type
+                <select id="artwork-game">
+                  <option value="YGO">YGO</option>
+                  <option value="OPTCG">OPTCG</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+              <label for="artwork-x">Horizontal framing <output id="artwork-x-value" for="artwork-x">50%</output>
+                <input id="artwork-x" type="range" min="0" max="100" step="1" value="50">
+              </label>
+              <label for="artwork-y">Vertical framing <output id="artwork-y-value" for="artwork-y">50%</output>
+                <input id="artwork-y" type="range" min="0" max="100" step="1" value="50">
+              </label>
+            </div>
+            <h4>Preview before saving</h4>
+            <div id="artwork-preview"></div>
+            <button class="secondary" id="save-artwork-position" type="button">Save image framing</button>
+            <p class="artwork-settings-status" id="artwork-settings-status" role="status" aria-live="polite"></p>
+          </section>
         </section>
         <section class="dashboard-panel" id="past-tournaments-panel" role="tabpanel" aria-labelledby="past-tournaments-tab" hidden>
           <h2>Past results</h2>
           <div class="cloud-tournament-list" id="past-cloud-tournament-list"></div>
         </section>
         <section class="cloud-detail-page" id="cloud-listing-details" hidden>
-          <button class="secondary" id="back-to-current-button" type="button">Back to current</button>
           <div class="cloud-detail-card">
             <h2 id="listing-detail-name"></h2>
             <p id="listing-detail-meta"></p>
@@ -214,16 +249,7 @@
           <p class="tournament-save-status" id="tournament-save-status" role="status" aria-live="polite"></p>
         </div>
         <div class="tournament-banner-actions">
-          <div class="timer-widget" aria-label="Tournament timer">
-            <input class="timer-display" id="timer-display" type="text" value="20:00" aria-label="Tournament countdown" autocomplete="off" spellcheck="false">
-            <button class="tool-button" id="timer-toggle" type="button">Start</button>
-            <button class="tool-button" id="timer-reset" type="button" aria-label="Reset timer">↺</button>
-            <button class="tool-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">☀</button>
-          </div>
-          <p class="timer-sync-status" id="timer-sync-status" role="status" aria-live="polite" hidden></p>
           <button class="secondary" id="save-results-button" type="button" hidden>Save results</button>
-          <button class="secondary" id="choose-results-folder-tournament" type="button">Choose app folder</button>
-          <button class="secondary" id="back-to-tournaments-button" type="button" hidden>Back to events</button>
         </div>
       </section>
       <section class="card" id="swiss-card">
@@ -304,9 +330,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="firebase-config.js"></script>
-  <script src="app-state.js"></script>
-  <script src="app-account.js"></script>
-  <script src="app-bracket.js"></script>
-  <script src="app-storage.js"></script>
+  <script src="src/app-state.js"></script>
+  <script src="src/app-account.js"></script>
+  <script src="src/app-bracket.js"></script>
+  <script src="src/app-storage.js"></script>
 </body>
 </html>

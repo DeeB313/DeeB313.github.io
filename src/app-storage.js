@@ -378,14 +378,13 @@ function applyCloudTournamentState(listing, canEdit) {
   currentTournamentRecord = state;
   tournamentSaved = true;
   viewingSavedTournament = !canEdit;
+  headerTimerGroup.hidden = false;
   activeTournamentName.textContent = tournamentName;
   activeTournamentDate.textContent = "Tournament date: " + tournamentDate +
     (tournamentLocation ? " · " + tournamentLocation : "");
   tournamentSaveStatus.textContent = (canEdit ? "Managing" : "Viewing") + " " +
-    tournamentGame + " · " + (listing.status || "active");
+    tournamentGame + " · " + (listing.status || "active") + " · Saved automatically to Firebase.";
   saveResultsButton.hidden = true;
-  backToTournamentsButton.hidden = false;
-  backToTournamentsButton.textContent = "Back to dashboard";
   setupScreen.hidden = true;
   tournament.hidden = false;
   selectIntroTab(false);
@@ -416,7 +415,6 @@ async function saveCompletedTournament(forceSave) {
   tournamentSaving = true;
   saveResultsButton.hidden = false;
   saveResultsButton.disabled = true;
-  backToTournamentsButton.hidden = false;
   try {
     if (!currentTournamentRecord) currentTournamentRecord = buildTournamentRecord();
     const record = currentTournamentRecord;
@@ -479,9 +477,9 @@ function viewSavedTournamentRecord(record) {
     saveResultsButton.hidden = false;
     saveResultsButton.disabled = false;
     saveResultsButton.textContent = "Save JSON again";
-    backToTournamentsButton.hidden = false;
     setupScreen.hidden = true;
     tournament.hidden = false;
+    headerTimerGroup.hidden = false;
     selectIntroTab(false);
     cutSetup.hidden = true;
     cutCard.hidden = false;
@@ -507,14 +505,21 @@ function setDefaultTournamentDate() {
 function returnToTournaments() {
   tournament.hidden = true;
   setupScreen.hidden = false;
+  headerTimerGroup.hidden = true;
+  profilePageOpen = false;
+  profilePage.hidden = true;
+  profileReturnToTournament = false;
+  closeMobileMenu();
   if (cloudTournamentUnsubscribe) {
     cloudTournamentUnsubscribe();
     cloudTournamentUnsubscribe = null;
   }
   cloudTournamentId = null;
   if (cloudConfigured) selectDashboardTab("current");
-  else selectIntroTab(true);
+  else selectIntroTab(false);
 }
+
+homeButton.addEventListener("click", returnToTournaments);
 
 function startTournament(options) {
   const settings = options || {};
@@ -574,13 +579,16 @@ function startTournament(options) {
   activeTournamentName.textContent = tournamentName;
   activeTournamentDate.textContent = "Tournament date: " + tournamentDate +
     (tournamentLocation ? " · " + tournamentLocation : "");
-  tournamentSaveStatus.textContent = resultsDirectoryHandle
-    ? "Results will be saved in tournament-results after the top-cut champion is decided."
-    : "Choose an app folder to save results.";
+  if (cloudTournamentId) {
+    tournamentSaveStatus.textContent = "Tournament progress and results save automatically to Firebase.";
+  } else if (resultsDirectoryHandle) {
+    tournamentSaveStatus.textContent = "Results will be saved locally after the champion is decided.";
+  } else {
+    tournamentSaveStatus.textContent = "Local tournament mode does not save results online.";
+  }
+  headerTimerGroup.hidden = false;
   saveResultsButton.hidden = true;
   saveResultsButton.textContent = "Save results";
-  backToTournamentsButton.hidden = !cloudTournamentId;
-  backToTournamentsButton.textContent = "Back to dashboard";
   players = names.map((name, order) => ({
     id: order,
     name,
@@ -616,9 +624,7 @@ function startTournament(options) {
 
 document.querySelector("#start-button").addEventListener("click", () => startTournament());
 chooseResultsFolderButton.addEventListener("click", chooseResultsFolder);
-chooseResultsFolderTournamentButton.addEventListener("click", chooseResultsFolder);
 saveResultsButton.addEventListener("click", () => saveCompletedTournament(true));
-backToTournamentsButton.addEventListener("click", returnToTournaments);
 
 nextRoundButton.addEventListener("click", () => {
   if (!commitRoundScores(swissRounds[swissRounds.length - 1], swissBracket, false)) {
@@ -690,4 +696,4 @@ setDefaultTournamentDate();
 document.querySelector("#listing-date").value = tournamentDateInput.value;
 setAccountMode("sign-in");
 initializeCloud();
-initializeResultsFolder();
+if (!cloudConfigured) initializeResultsFolder();
