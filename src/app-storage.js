@@ -345,6 +345,20 @@ function restoreTournamentRecord(record, allowIncomplete) {
   };
 }
 
+function updateTournamentHeaderSummary(status) {
+  const statusLabel = status === "completed" ? "Completed" : status === "active" ? "Live" : "Local";
+  const roundLabel = cutRounds.length
+    ? "Top cut · round " + cutRounds.length
+    : swissRounds.length ? "Swiss · round " + swissRounds.length : "No rounds yet";
+  tournamentSummaryStatus.textContent = statusLabel;
+  tournamentSummaryStatus.dataset.status = status;
+  tournamentSummaryGame.textContent = tournamentGame;
+  tournamentSummaryPlayers.textContent =
+    players.length + (players.length === 1 ? " player" : " players");
+  tournamentSummaryRound.textContent = roundLabel;
+  tournamentSummary.hidden = false;
+}
+
 async function persistCloudTournament(status) {
   if (!cloudConfigured || !firestore || !cloudTournamentId || !canManageTournaments()) return;
   try {
@@ -355,7 +369,8 @@ async function persistCloudTournament(status) {
       timer: serializeSharedTimer(),
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     }, { merge: true });
-    tournamentSaveStatus.textContent = "Live tournament updated.";
+    updateTournamentHeaderSummary(status);
+    tournamentSaveStatus.textContent = "";
   } catch (error) {
     console.error("Could not save live tournament results.", error);
     tournamentSaveStatus.textContent = "Could not save live results: " + error.message;
@@ -382,8 +397,8 @@ function applyCloudTournamentState(listing, canEdit) {
   activeTournamentName.textContent = tournamentName;
   activeTournamentDate.textContent = "Tournament date: " + tournamentDate +
     (tournamentLocation ? " · " + tournamentLocation : "");
-  tournamentSaveStatus.textContent = (canEdit ? "Managing" : "Viewing") + " " +
-    tournamentGame + " · " + (listing.status || "active") + " · Saved automatically to Firebase.";
+  updateTournamentHeaderSummary(listing.status || "active");
+  tournamentSaveStatus.textContent = "";
   saveResultsButton.hidden = true;
   setupScreen.hidden = true;
   tournament.hidden = false;
@@ -466,6 +481,7 @@ function viewSavedTournamentRecord(record) {
     tournamentName = record.name;
     tournamentDate = record.date;
     tournamentLocation = record.location || "";
+    tournamentGame = record.game || "Other";
     currentTournamentRecord = record;
     tournamentSaved = true;
     viewingSavedTournament = true;
@@ -473,6 +489,7 @@ function viewSavedTournamentRecord(record) {
     activeTournamentName.textContent = tournamentName;
     activeTournamentDate.textContent = "Tournament date: " + tournamentDate +
       (tournamentLocation ? " · " + tournamentLocation : "");
+    updateTournamentHeaderSummary("completed");
     tournamentSaveStatus.textContent = "Viewing saved results (read only).";
     saveResultsButton.hidden = false;
     saveResultsButton.disabled = false;
@@ -580,7 +597,7 @@ function startTournament(options) {
   activeTournamentDate.textContent = "Tournament date: " + tournamentDate +
     (tournamentLocation ? " · " + tournamentLocation : "");
   if (cloudTournamentId) {
-    tournamentSaveStatus.textContent = "Tournament progress and results save automatically to Firebase.";
+    tournamentSaveStatus.textContent = "";
   } else if (resultsDirectoryHandle) {
     tournamentSaveStatus.textContent = "Results will be saved locally after the champion is decided.";
   } else {
@@ -619,6 +636,7 @@ function startTournament(options) {
   refreshStandings();
   swissRounds.push(makeRound(standings(), previousSwissPairs(), 1, false));
   renderSwissBracket();
+  updateTournamentHeaderSummary(cloudTournamentId ? "active" : "local");
   if (cloudTournamentId) persistCloudTournament("active");
 }
 
