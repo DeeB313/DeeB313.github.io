@@ -1,8 +1,8 @@
 // Authentication, profiles, and online tournament listings.
 
 const tournamentArtworkPaths = {
-  YGO: "./images/ygo_betb.png",
-  OPTCG: "./images/optcg_op18.png",
+  YGO: "./images/ygo_yugikaiba.png",
+  OPTCG: "./images/optcg_op01.png",
   Other: "./images/other_naruto.png"
 };
 const defaultTournamentArtworkPositions = {
