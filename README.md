@@ -28,7 +28,7 @@ The app can use Firebase Authentication and Cloud Firestore for shared tournamen
 
 1. Create a Firebase project. In **Authentication**, enable the Email/Password provider. Create a **Cloud Firestore** database.
 2. Register a Firebase web app. Its configuration is currently in `firebase-config.js`; replace it if you use a different Firebase project.
-3. In Firestore **Rules**, publish the contents of `firestore.rules`. Do this before sharing the site; the rules enforce registration and editing permissions.
+3. In Firestore **Rules**, publish the rules from your local `firestore.rules` file. That file is intentionally excluded from GitHub; Firestore rules are deployed separately from the website. Do this before sharing the site.
 4. Create an account on the site. In Firebase Console → Authentication, copy that account's UID. In Firestore, create `users/{UID}` with fields `email`, `displayName`, and `role: "admin"` (plus `createdAt` if desired). This bootstraps the first administrator.
 5. Deploy from GitHub using **Repository Settings → Pages → Build and deployment → Deploy from a branch**, select the default branch and `/ (root)`. Add the published `*.github.io` domain to Firebase Authentication's authorized domains if Firebase requests it.
 
