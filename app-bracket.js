@@ -584,7 +584,7 @@ function renderBracket(rounds, bracket, isCut) {
     );
     const championDecided = completedCutRound && round.matches.length === 1;
     const column = document.createElement("section");
-    column.className = "round-column";
+    column.className = "round-column" + (isCurrent ? " is-current-round" : " is-previous-round");
     column.dataset.roundIndex = String(roundIndex);
 
     const heading = document.createElement("div");

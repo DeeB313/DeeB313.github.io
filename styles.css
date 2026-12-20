@@ -626,6 +626,20 @@ button:focus-visible { outline: 3px solid #89a3f4; outline-offset: 2px; }
 
 .player-slot.is-draw { color: #8a6413; background: #fff7e2; }
 
+.player-slot.is-current-user {
+  --current-user-highlight-start: #e9f7ee;
+  --current-user-highlight-end: #d5efde;
+  --current-user-highlight-glow: rgba(40, 139, 79, .16);
+  background-color: var(--current-user-highlight-start);
+  animation: current-player-highlight-breathe 2.8s ease-in-out infinite alternate;
+}
+
+.round-column.is-previous-round .player-slot.is-current-user {
+  animation: none;
+  background-color: var(--current-user-highlight-start);
+  box-shadow: inset 0 0 0 1px var(--current-user-highlight-glow);
+}
+
 .bye-badge {
   display: block;
   padding: 5px 12px;
@@ -674,32 +688,22 @@ button:focus-visible { outline: 3px solid #89a3f4; outline-offset: 2px; }
   white-space: nowrap;
 }
 
-.player-slot.is-current-user .player-name-label {
-  --current-user-highlight-start: #fff3d4;
-  --current-user-highlight-end: #ffe6a3;
-  --current-user-highlight-glow: rgba(189, 133, 13, .16);
-  padding: 3px 8px;
-  border-radius: 7px;
-  background-color: var(--current-user-highlight-start);
-  animation: current-player-highlight-breathe 2.8s ease-in-out infinite alternate;
-}
-
 @keyframes current-player-highlight-breathe {
   from {
     background-color: var(--current-user-highlight-start);
-    box-shadow: 0 0 0 0 var(--current-user-highlight-glow);
+    box-shadow: inset 0 0 0 1px var(--current-user-highlight-glow);
   }
   to {
     background-color: var(--current-user-highlight-end);
-    box-shadow: 0 0 0 3px var(--current-user-highlight-glow);
+    box-shadow: inset 0 0 0 2px var(--current-user-highlight-glow);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .player-slot.is-current-user .player-name-label {
+  .player-slot.is-current-user {
     animation: none;
     background-color: var(--current-user-highlight-start);
-    box-shadow: 0 0 0 1px var(--current-user-highlight-glow);
+    box-shadow: inset 0 0 0 1px var(--current-user-highlight-glow);
   }
 }
 
@@ -711,6 +715,8 @@ button:focus-visible { outline: 3px solid #89a3f4; outline-offset: 2px; }
   border-radius: 7px;
   text-align: center;
 }
+
+.player-slot.is-current-user .game-score { background-color: transparent; }
 
 .score-value {
   min-width: 24px;
@@ -969,10 +975,11 @@ button:focus-visible { outline: 3px solid #89a3f4; outline-offset: 2px; }
 
 .dark-theme .player-slot.is-draw { color: #f0cb78; background: #382f1a; }
 
-.dark-theme .player-slot.is-current-user .player-name-label {
-  --current-user-highlight-start: #40331d;
-  --current-user-highlight-end: #51411f;
-  --current-user-highlight-glow: rgba(242, 198, 93, .2);
+.dark-theme .player-slot.is-current-user {
+  --current-user-highlight-start: #183b2c;
+  --current-user-highlight-end: #23503a;
+  --current-user-highlight-glow: rgba(85, 201, 126, .22);
+  background-color: var(--current-user-highlight-start);
 }
 
 .dark-theme .bye-badge { color: #9caac0; background: #152034; }
@@ -1034,6 +1041,7 @@ button:focus-visible { outline: 3px solid #89a3f4; outline-offset: 2px; }
     color: #24334d;
     background: #fff;
   }
+
   .menu-lines { display: grid; width: 20px; gap: 4px; }
   .menu-lines span { display: block; height: 2px; border-radius: 2px; background: currentColor; }
   .site-header-actions { grid-column: 3; grid-row: 1; justify-self: end; }
