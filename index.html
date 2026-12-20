@@ -172,7 +172,74 @@
       text-transform: capitalize;
     }
 
-    #admin-users { grid-column: 1 / -1; }
+    .admin-panel {
+      grid-column: 1 / -1;
+      margin-top: 4px;
+      padding: 18px;
+      border: 1px solid #e0e5ef;
+      border-radius: 14px;
+      background: #f8faff;
+    }
+
+    .admin-panel-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .admin-panel-heading h3 { margin: 0; font-size: 1rem; }
+
+    .admin-user-count {
+      flex: 0 0 auto;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: #3156c6;
+      background: #edf2ff;
+      font-size: .76rem;
+      font-weight: 700;
+    }
+
+    .user-approval-list { display: grid; gap: 8px; margin-top: 14px; }
+
+    .user-approval-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(190px, 240px);
+      align-items: center;
+      gap: 16px;
+      padding: 12px 14px;
+      border: 1px solid #e0e5ef;
+      border-radius: 11px;
+      background: #fff;
+    }
+
+    .user-approval-person { display: flex; align-items: center; gap: 11px; min-width: 0; }
+
+    .user-approval-avatar {
+      display: grid;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 50%;
+      color: #3156c6;
+      background: #edf2ff;
+      font-size: .86rem;
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+
+    .user-approval-identity { min-width: 0; }
+
+    .user-approval-name { overflow: hidden; font-size: .88rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+
+    .user-approval-email { overflow: hidden; margin-top: 2px; color: #65728a; font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+
+    .user-approval-control label { display: block; margin: 0 0 4px; color: #65728a; font-size: .72rem; font-weight: 650; }
+
+    .user-approval-control select { width: 100%; min-height: 38px; margin: 0; padding: 6px 9px; font-size: .82rem; }
+
+    .admin-empty-state { margin: 0; padding: 18px 12px; color: #65728a; text-align: center; font-size: .86rem; }
 
     .cloud-tournament-list { display: grid; gap: 10px; margin-top: 12px; }
 
@@ -183,10 +250,6 @@
     .cloud-tournament-card p { margin: 4px 0; font-size: .84rem; }
 
     .cloud-tournament-card button { margin: 8px 6px 0 0; }
-
-    .user-approval-list { display: grid; gap: 8px; margin-top: 10px; }
-
-    .user-approval-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
     .past-event-card h3 { margin: 0 0 8px; overflow-wrap: anywhere; font-size: 1rem; }
 
@@ -447,10 +510,6 @@
 
     .standings-heading h3 { margin: 0 0 8px; font-size: .95rem; }
 
-    .standings-method { margin: 0 0 6px; color: #65728a; font-size: .74rem; }
-
-    .standings-explainer { margin: 8px 0 0; color: #65728a; font-size: .74rem; }
-
     #standings-round { color: #65728a; font-size: .78rem; }
 
     #standings table { width: 100%; border-collapse: collapse; font-size: .82rem; }
@@ -595,6 +654,15 @@
 
     .dark-theme .account-role { color: #b5c7ff; background: #25375c; }
 
+    .dark-theme .admin-panel { border-color: #334159; background: #101a2b; }
+
+    .dark-theme .user-approval-email,
+    .dark-theme .user-approval-control label, .dark-theme .admin-empty-state { color: #a0aec3; }
+
+    .dark-theme .admin-user-count, .dark-theme .user-approval-avatar { color: #b5c7ff; background: #25375c; }
+
+    .dark-theme .user-approval-row { border-color: #334159; background: #172235; }
+
     .dark-theme .tab-button[aria-selected="true"] {
       border-color: #29364b;
       border-bottom-color: #172235;
@@ -638,8 +706,7 @@
 
     .dark-theme .view-tabs, .dark-theme #standings th, .dark-theme #standings td { border-color: #29364b; }
 
-    .dark-theme #standings th, .dark-theme #standings-round, .dark-theme .standings-method,
-    .dark-theme .standings-explainer { color: #a0aec3; }
+    .dark-theme #standings th, .dark-theme #standings-round { color: #a0aec3; }
 
     .dark-theme .champion { color: #a8e8c5; }
 
@@ -659,7 +726,8 @@
       .account-access { max-width: none; justify-self: stretch; }
       .account-form { align-items: stretch; }
       .account-form input { width: 100%; }
-      .user-approval-row { align-items: flex-start; flex-direction: column; }
+      .user-approval-row { grid-template-columns: 1fr; gap: 10px; }
+      .admin-panel { padding: 14px; }
       .results-folder-tools { align-items: flex-start; flex-direction: column; }
     }
 
@@ -695,7 +763,7 @@
       <div class="account-intro">
         <p class="eyebrow">Swiss Bracket account</p>
         <h2 id="account-heading">Your tournament hub</h2>
-        <p id="account-description">Sign in to browse tournaments and live standings, or create an account to register as a player. You can spectate with a viewer account.</p>
+        <p id="account-description">Sign in to browse tournaments and standings. Player accounts can register; viewers are read-only.</p>
       </div>
       <div class="account-access">
         <p class="cloud-status" id="cloud-status" role="status" aria-live="polite"></p>
@@ -710,12 +778,12 @@
                 <input id="account-name" type="text" maxlength="60" autocomplete="name">
               </label>
               <label for="account-email">Email address
-                <input id="account-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                <input id="account-email" type="email" autocomplete="email" required>
               </label>
               <label for="account-password">Password
-                <input id="account-password" type="password" minlength="6" autocomplete="current-password" placeholder="Your password" aria-describedby="password-help" required>
+                <input id="account-password" type="password" minlength="6" autocomplete="current-password" aria-describedby="password-help" required>
               </label>
-              <p class="auth-help" id="password-help" hidden>Use at least 6 characters. Your password is kept private by Firebase.</p>
+              <p class="auth-help" id="password-help" hidden>At least 6 characters.</p>
               <button id="auth-submit-button" type="submit">Sign in</button>
             </form>
             <button class="auth-reset-button" id="reset-password-button" type="button">Forgot password?</button>
@@ -732,9 +800,11 @@
         </div>
         <p class="account-status" id="account-status" role="status" aria-live="polite"></p>
       </div>
-      <section id="admin-users" hidden>
-        <h3>Manage access</h3>
-        <p class="hint">Approved users can manage tournaments. Users can register; viewers can only watch.</p>
+      <section class="admin-panel" id="admin-users" hidden>
+        <div class="admin-panel-heading">
+          <h3>Manage access</h3>
+          <span class="admin-user-count" id="admin-user-count">0 accounts</span>
+        </div>
         <div class="user-approval-list" id="user-approval-list"></div>
       </section>
     </section>
@@ -742,10 +812,10 @@
     <div id="setup-screen">
       <section class="card cloud-tournament-panel" id="cloud-tournament-panel" hidden>
         <h2>Online tournaments</h2>
-        <p class="hint">Registered player display names are visible to everyone viewing the listing.</p>
+        <p class="hint">Registration names are public.</p>
         <div class="tournament-details" id="create-listing-form" hidden>
           <label for="listing-name">Tournament name
-            <input id="listing-name" type="text" maxlength="80" placeholder="e.g. Friday game night">
+            <input id="listing-name" type="text" maxlength="80">
           </label>
           <label for="listing-date">Tournament date
             <input id="listing-date" type="date">
@@ -760,7 +830,7 @@
         <button class="tab-button" id="past-events-tab" type="button" role="tab" aria-selected="false" aria-controls="past-events-panel" tabindex="-1">Past events</button>
       </div>
       <div class="results-folder-tools">
-        <p class="results-folder-status" id="results-folder-status" role="status" aria-live="polite">Choose the folder containing index.html. A tournament-results folder will be created inside it.</p>
+        <p class="results-folder-status" id="results-folder-status" role="status" aria-live="polite">Choose an app folder to save results.</p>
         <button class="secondary" id="choose-results-folder-button" type="button">Choose app folder</button>
       </div>
       <section id="new-event-panel" role="tabpanel" aria-labelledby="new-event-tab">
@@ -768,14 +838,14 @@
           <h2>Players</h2>
           <div class="tournament-details">
             <label for="tournament-name">Tournament name
-              <input id="tournament-name" type="text" maxlength="80" placeholder="e.g. Friday game night">
+              <input id="tournament-name" type="text" maxlength="80">
             </label>
             <label for="tournament-date">Tournament date
               <input id="tournament-date" type="date">
             </label>
           </div>
           <label for="player-names">One player per line</label>
-          <textarea id="player-names" placeholder="Alex&#10;Jordan&#10;Sam"></textarea>
+          <textarea id="player-names"></textarea>
           <button id="start-button">Start tournament</button>
           <p class="error" id="setup-error" role="alert"></p>
         </section>
@@ -783,7 +853,6 @@
       <section id="past-events-panel" role="tabpanel" aria-labelledby="past-events-tab" hidden>
         <section class="card">
           <h2>Past events</h2>
-          <p class="hint">Completed tournaments stored in the tournament-results folder appear here.</p>
           <div class="past-event-cards" id="past-event-cards"></div>
           <p class="history-status" id="history-status" role="status" aria-live="polite"></p>
         </section>
@@ -833,9 +902,7 @@
             <h3>Standings if the tournament ended now</h3>
             <span id="standings-round"></span>
           </div>
-          <p class="standings-method">Players with the same points are ranked by how many points their opponents earned.</p>
           <div id="standings"></div>
-          <p class="standings-explainer"><strong>Opponent strength:</strong> Higher means your opponents won more matches.</p>
         </section>
       </section>
       <section class="card" id="cut-setup" hidden>
@@ -870,7 +937,7 @@
           <img class="preview-image" id="preview-image" alt="Full tournament bracket preview">
         </div>
         <div class="preview-actions">
-          <p class="preview-status" id="preview-status" role="status" aria-live="polite">Preview is ready to copy.</p>
+          <p class="preview-status" id="preview-status" role="status" aria-live="polite"></p>
           <button id="copy-bracket-image-button" type="button">Copy image</button>
         </div>
       </div>
@@ -957,6 +1024,7 @@
     const createListingForm = document.querySelector("#create-listing-form");
     const adminUsersPanel = document.querySelector("#admin-users");
     const userApprovalList = document.querySelector("#user-approval-list");
+    const adminUserCount = document.querySelector("#admin-user-count");
     const firebaseConfig = window.FIREBASE_CONFIG;
     const cloudConfigured = Boolean(firebaseConfig && firebaseConfig.apiKey &&
       firebaseConfig.authDomain && firebaseConfig.projectId && firebaseConfig.appId &&
@@ -1053,8 +1121,8 @@
           ? "Create your player account"
           : "Your tournament hub";
         accountDescription.textContent = accountMode === "create-account"
-          ? "Create an account to register for tournaments. Ask an admin if you need viewer-only access."
-          : "Sign in to browse published tournaments and live standings. Player accounts can register; viewer accounts are read-only.";
+          ? "Create an account to register for tournaments."
+          : "Sign in to browse tournaments and standings. Player accounts can register; viewers are read-only.";
       }
       if (cloudConfigured && signedInRole === "admin") {
         startAdminUsersListener();
@@ -1076,27 +1144,58 @@
       if (!firestore || adminUsersUnsubscribe) return;
       adminUsersUnsubscribe = firestore.collection("users").orderBy("email").onSnapshot(snapshot => {
         userApprovalList.replaceChildren();
+        adminUserCount.textContent = snapshot.size + " account" + (snapshot.size === 1 ? "" : "s");
+        if (snapshot.empty) {
+          const emptyState = document.createElement("p");
+          emptyState.className = "admin-empty-state";
+          emptyState.textContent = "No registered accounts yet.";
+          userApprovalList.append(emptyState);
+          return;
+        }
         snapshot.forEach(userDocument => {
           const user = userDocument.data();
           const row = document.createElement("div");
           row.className = "user-approval-row";
-          const identity = document.createElement("span");
-          identity.textContent = (user.displayName || user.email || userDocument.id) +
-            (user.email && user.displayName ? " · " + user.email : "");
+          const person = document.createElement("div");
+          person.className = "user-approval-person";
+          const avatar = document.createElement("span");
+          avatar.className = "user-approval-avatar";
+          avatar.setAttribute("aria-hidden", "true");
+          avatar.textContent = (user.displayName || user.email || "?").trim().charAt(0) || "?";
+          const identity = document.createElement("div");
+          identity.className = "user-approval-identity";
+          const displayName = document.createElement("div");
+          displayName.className = "user-approval-name";
+          displayName.textContent = user.displayName || "Unnamed account";
+          const email = document.createElement("div");
+          email.className = "user-approval-email";
+          email.textContent = user.email || "No email address";
+          identity.append(displayName, email);
+          person.append(avatar, identity);
+          const roleControl = document.createElement("div");
+          roleControl.className = "user-approval-control";
+          const roleLabel = document.createElement("label");
+          roleLabel.textContent = "Access level";
           const roleSelect = document.createElement("select");
-          ["user", "viewer", "approved", "admin"].forEach(role => {
+          [
+            { value: "user", label: "Player · can register" },
+            { value: "viewer", label: "Viewer · watch only" },
+            { value: "approved", label: "Approved · manage events" },
+            { value: "admin", label: "Admin · full access" }
+          ].forEach(role => {
             const option = document.createElement("option");
-            option.value = role;
-            option.textContent = role;
+            option.value = role.value;
+            option.textContent = role.label;
             roleSelect.append(option);
           });
           roleSelect.value = user.role || "user";
-          roleSelect.setAttribute("aria-label", "Access level for " + identity.textContent);
+          roleSelect.setAttribute("aria-label", "Access level for " + (user.email || user.displayName || userDocument.id));
+          roleControl.append(roleLabel, roleSelect);
           roleSelect.addEventListener("change", async () => {
             roleSelect.disabled = true;
             try {
               await firestore.collection("users").doc(userDocument.id).update({ role: roleSelect.value });
-              accountStatus.textContent = "Updated access for " + identity.textContent + ".";
+              accountStatus.textContent = "Updated access for " + (user.displayName || user.email || "account") + ".";
             } catch (error) {
               console.error("Could not update user access.", error);
               accountStatus.textContent = "Could not update user access: " + error.message;
@@ -1105,7 +1204,7 @@
               roleSelect.disabled = false;
             }
           });
-          row.append(identity, roleSelect);
+          row.append(person, roleControl);
           userApprovalList.append(row);
         });
       }, error => {
@@ -1378,7 +1477,6 @@
       accountNameInput.required = creatingAccount;
       accountPasswordInput.minLength = creatingAccount ? 6 : 0;
       accountPasswordInput.autocomplete = creatingAccount ? "new-password" : "current-password";
-      accountPasswordInput.placeholder = creatingAccount ? "At least 6 characters" : "Your password";
       passwordHelp.hidden = !creatingAccount;
       resetPasswordButton.hidden = creatingAccount;
       authSubmitButton.textContent = creatingAccount ? "Create account" : "Sign in";
@@ -1388,8 +1486,8 @@
       if (!signedInUser) {
         accountHeading.textContent = creatingAccount ? "Create your player account" : "Your tournament hub";
         accountDescription.textContent = creatingAccount
-          ? "Create an account to register for tournaments. Ask an admin if you need viewer-only access."
-          : "Sign in to browse published tournaments and live standings. Player accounts can register; viewer accounts are read-only.";
+          ? "Create an account to register for tournaments."
+          : "Sign in to browse tournaments and standings. Player accounts can register; viewers are read-only.";
       }
     }
 
@@ -2550,7 +2648,7 @@
     async function refreshPastEvents() {
       pastEventCards.replaceChildren();
       if (!resultsDirectoryHandle) {
-        historyStatus.textContent = "Choose the app folder to see saved events.";
+        historyStatus.textContent = "Choose an app folder to view saved events.";
         return;
       }
       let jsonFiles = [];
@@ -2590,8 +2688,8 @@
       try {
         resultsDirectoryHandle = await readStoredDirectoryHandle();
         if (!resultsDirectoryHandle) {
-          setResultsFolderStatus("Choose the folder containing index.html. A tournament-results folder will be created inside it.", false);
-          historyStatus.textContent = "Choose the app folder to see saved events.";
+          setResultsFolderStatus("Choose an app folder to save results.", false);
+          historyStatus.textContent = "Choose an app folder to view saved events.";
           return;
         }
         const permission = await resultsDirectoryHandle.queryPermission({ mode: "readwrite" });
@@ -2790,7 +2888,7 @@
         const record = currentTournamentRecord;
         const targetDirectory = resultsDirectoryHandle;
         if (!targetDirectory) {
-          tournamentSaveStatus.textContent = "Choose the app folder to create tournament-results, then save this event.";
+          tournamentSaveStatus.textContent = "Choose an app folder to save results.";
           return;
         }
         tournamentSaveStatus.textContent = "Saving tournament JSON…";
@@ -2929,7 +3027,7 @@
       activeTournamentDate.textContent = "Tournament date: " + tournamentDate;
       tournamentSaveStatus.textContent = resultsDirectoryHandle
         ? "Results will be saved in tournament-results after the top-cut champion is decided."
-        : "Choose the app folder to save results when the tournament is complete.";
+        : "Choose an app folder to save results.";
       saveResultsButton.hidden = true;
       saveResultsButton.textContent = "Save results";
       backToTournamentsButton.hidden = !cloudTournamentId;
