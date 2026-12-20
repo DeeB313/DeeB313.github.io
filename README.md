@@ -32,7 +32,7 @@ The app can use Firebase Authentication and Cloud Firestore for shared tournamen
 4. Create an account on the site. In Firebase Console → Authentication, copy that account's UID. In Firestore, create `users/{UID}` with fields `email`, `displayName`, and `role: "admin"` (plus `createdAt` if desired). This bootstraps the first administrator.
 5. Deploy from GitHub using **Repository Settings → Pages → Build and deployment → Deploy from a branch**, select the default branch and `/ (root)`. Add the published `*.github.io` domain to Firebase Authentication's authorized domains if Firebase requests it.
 
-The Firebase web config is public client configuration, not a secret. Do not put service-account keys in this repository. Signed-in accounts can view tournament listings and live standings. New accounts default to `user` and may register; admins can set an account to `approved` (tournament management) or `viewer` (spectator only). Admins can manage access levels. Tournament scores and round changes are written to Firestore when an authorized manager proceeds the event.
+The Firebase web config is public client configuration, not a secret. Do not put service-account keys in this repository. Signed-in accounts use separate **Current**, **Create**, **Past results**, and admin-only **Users** tabs. Tournament listings can be tagged as YGO, OPTCG, or Other. New accounts default to `user` and may register; admins can set an account to `approved` (tournament management) or `viewer` (spectator only). Tournament scores and round changes are written to Firestore when an authorized manager proceeds the event.
 
 ## Suggested next additions
 

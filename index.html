@@ -173,7 +173,6 @@
     }
 
     .admin-panel {
-      grid-column: 1 / -1;
       margin-top: 4px;
       padding: 18px;
       border: 1px solid #e0e5ef;
@@ -241,11 +240,47 @@
 
     .admin-empty-state { margin: 0; padding: 18px 12px; color: #65728a; text-align: center; font-size: .86rem; }
 
+    .dashboard-tabs { display: flex; gap: 6px; margin: 4px 0 16px; overflow-x: auto; border-bottom: 1px solid #e0e5ef; }
+
+    .dashboard-tab {
+      flex: 0 0 auto;
+      margin: 0 0 -1px;
+      padding: 10px 14px;
+      border: 1px solid transparent;
+      border-radius: 10px 10px 0 0;
+      color: #596579;
+      background: transparent;
+      font-size: .86rem;
+    }
+
+    .dashboard-tab:hover:not(:disabled) { color: #182238; background: #edf2ff; transform: none; }
+
+    .dashboard-tab[aria-selected="true"] { border-color: #e0e5ef; border-bottom-color: #fff; color: #3156c6; background: #fff; }
+
+    .dashboard-panel[hidden] { display: none; }
+
+    .dashboard-panel h2 { margin-bottom: 12px; }
+
     .cloud-tournament-list { display: grid; gap: 10px; margin-top: 12px; }
 
-    .cloud-tournament-card { padding: 12px; border: 1px solid #e0e5ef; border-radius: 12px; background: #f8faff; }
+    .dashboard-empty { margin: 0; padding: 24px 12px; color: #65728a; text-align: center; }
 
-    .cloud-tournament-card h3 { margin: 0 0 5px; font-size: 1rem; }
+    .cloud-tournament-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+
+    .cloud-tournament-heading h3 { margin: 0; overflow-wrap: anywhere; font-size: 1rem; }
+
+    .cloud-tournament-status {
+      flex: 0 0 auto;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: #3156c6;
+      background: #edf2ff;
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    .cloud-tournament-card { padding: 12px; border: 1px solid #e0e5ef; border-radius: 12px; background: #f8faff; }
 
     .cloud-tournament-card p { margin: 4px 0; font-size: .84rem; }
 
@@ -663,6 +698,18 @@
 
     .dark-theme .user-approval-row { border-color: #334159; background: #172235; }
 
+    .dark-theme .dashboard-tabs { border-color: #29364b; }
+
+    .dark-theme .dashboard-tab { color: #a0aec3; }
+
+    .dark-theme .dashboard-tab:hover:not(:disabled) { color: #e4eaf5; background: #25375c; }
+
+    .dark-theme .dashboard-tab[aria-selected="true"] { border-color: #29364b; border-bottom-color: #172235; color: #b5c7ff; background: #172235; }
+
+    .dark-theme .dashboard-empty { color: #a0aec3; }
+
+    .dark-theme .cloud-tournament-status { color: #b5c7ff; background: #25375c; }
+
     .dark-theme .tab-button[aria-selected="true"] {
       border-color: #29364b;
       border-bottom-color: #172235;
@@ -800,30 +847,54 @@
         </div>
         <p class="account-status" id="account-status" role="status" aria-live="polite"></p>
       </div>
-      <section class="admin-panel" id="admin-users" hidden>
-        <div class="admin-panel-heading">
-          <h3>Manage access</h3>
-          <span class="admin-user-count" id="admin-user-count">0 accounts</span>
-        </div>
-        <div class="user-approval-list" id="user-approval-list"></div>
-      </section>
     </section>
 
     <div id="setup-screen">
       <section class="card cloud-tournament-panel" id="cloud-tournament-panel" hidden>
-        <h2>Online tournaments</h2>
-        <p class="hint">Registration names are public.</p>
-        <div class="tournament-details" id="create-listing-form" hidden>
-          <label for="listing-name">Tournament name
-            <input id="listing-name" type="text" maxlength="80">
-          </label>
-          <label for="listing-date">Tournament date
-            <input id="listing-date" type="date">
-          </label>
-          <button id="create-listing-button" type="button">Create tournament listing</button>
+        <div class="dashboard-tabs" role="tablist" aria-label="Tournament dashboard">
+          <button class="dashboard-tab" id="current-tournaments-tab" type="button" role="tab" aria-selected="true" aria-controls="current-tournaments-panel">Current</button>
+          <button class="dashboard-tab" id="create-tournament-tab" type="button" role="tab" aria-selected="false" aria-controls="create-tournament-panel" hidden>Create</button>
+          <button class="dashboard-tab" id="past-tournaments-tab" type="button" role="tab" aria-selected="false" aria-controls="past-tournaments-panel" tabindex="-1">Past results</button>
+          <button class="dashboard-tab" id="manage-users-tab" type="button" role="tab" aria-selected="false" aria-controls="manage-users-panel" tabindex="-1" hidden>Users</button>
         </div>
         <p class="account-status" id="listing-status" role="status" aria-live="polite"></p>
-        <div class="cloud-tournament-list" id="cloud-tournament-list"></div>
+        <section class="dashboard-panel" id="current-tournaments-panel" role="tabpanel" aria-labelledby="current-tournaments-tab">
+          <h2>Current tournaments</h2>
+          <div class="cloud-tournament-list" id="cloud-tournament-list"></div>
+        </section>
+        <section class="dashboard-panel" id="create-tournament-panel" role="tabpanel" aria-labelledby="create-tournament-tab" hidden>
+          <h2>Create a tournament</h2>
+          <p class="hint">Registration names are public.</p>
+          <div class="tournament-details" id="create-listing-form" hidden>
+            <label for="listing-name">Tournament name
+              <input id="listing-name" type="text" maxlength="80">
+            </label>
+            <label for="listing-date">Tournament date
+              <input id="listing-date" type="date">
+            </label>
+            <label for="listing-game">Game
+              <select id="listing-game">
+                <option value="YGO">YGO</option>
+                <option value="OPTCG">OPTCG</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <button id="create-listing-button" type="button">Create tournament</button>
+          </div>
+        </section>
+        <section class="dashboard-panel" id="past-tournaments-panel" role="tabpanel" aria-labelledby="past-tournaments-tab" hidden>
+          <h2>Past results</h2>
+          <div class="cloud-tournament-list" id="past-cloud-tournament-list"></div>
+        </section>
+        <section class="dashboard-panel" id="manage-users-panel" role="tabpanel" aria-labelledby="manage-users-tab" hidden>
+          <div class="admin-panel">
+            <div class="admin-panel-heading">
+              <h2>Users</h2>
+              <span class="admin-user-count" id="admin-user-count">0 accounts</span>
+            </div>
+            <div class="user-approval-list" id="user-approval-list"></div>
+          </div>
+        </section>
       </section>
       <div class="view-tabs" role="tablist" aria-label="Tournament menu">
         <button class="tab-button" id="new-event-tab" type="button" role="tab" aria-selected="true" aria-controls="new-event-panel">New tournament</button>
@@ -1021,10 +1092,19 @@
     const createAccountTab = document.querySelector("#create-account-tab");
     const cloudTournamentPanel = document.querySelector("#cloud-tournament-panel");
     const cloudTournamentList = document.querySelector("#cloud-tournament-list");
+    const pastCloudTournamentList = document.querySelector("#past-cloud-tournament-list");
     const createListingForm = document.querySelector("#create-listing-form");
-    const adminUsersPanel = document.querySelector("#admin-users");
+    const listingGameInput = document.querySelector("#listing-game");
+    const adminUsersPanel = document.querySelector("#manage-users-panel");
     const userApprovalList = document.querySelector("#user-approval-list");
     const adminUserCount = document.querySelector("#admin-user-count");
+    const currentTournamentsTab = document.querySelector("#current-tournaments-tab");
+    const createTournamentTab = document.querySelector("#create-tournament-tab");
+    const pastTournamentsTab = document.querySelector("#past-tournaments-tab");
+    const manageUsersTab = document.querySelector("#manage-users-tab");
+    const currentTournamentsPanel = document.querySelector("#current-tournaments-panel");
+    const createTournamentPanel = document.querySelector("#create-tournament-panel");
+    const pastTournamentsPanel = document.querySelector("#past-tournaments-panel");
     const firebaseConfig = window.FIREBASE_CONFIG;
     const cloudConfigured = Boolean(firebaseConfig && firebaseConfig.apiKey &&
       firebaseConfig.authDomain && firebaseConfig.projectId && firebaseConfig.appId &&
@@ -1037,6 +1117,7 @@
     let tournamentId = null;
     let tournamentName = "";
     let tournamentDate = "";
+    let tournamentGame = "Other";
     let currentTournamentRecord = null;
     let tournamentSaved = false;
     let tournamentSaving = false;
@@ -1063,6 +1144,7 @@
     let cloudTournamentId = null;
     let cloudTournamentCompleted = false;
     let accountMode = "sign-in";
+    let activeDashboardTab = "current";
 
     function canManageTournaments() {
       return !cloudConfigured || signedInRole === "admin" || signedInRole === "approved";
@@ -1102,7 +1184,9 @@
       authControls.hidden = !cloudConfigured || Boolean(signedInUser);
       signedInControls.hidden = !cloudConfigured || !signedInUser;
       createListingForm.hidden = !cloudConfigured || !signedInUser || !canManageTournaments();
+      createTournamentTab.hidden = !cloudConfigured || !signedInUser || !canManageTournaments();
       adminUsersPanel.hidden = !cloudConfigured || signedInRole !== "admin";
+      manageUsersTab.hidden = !cloudConfigured || !signedInUser || signedInRole !== "admin";
       cloudTournamentPanel.hidden = !cloudConfigured || !signedInUser;
       document.querySelector("#setup").hidden = cloudConfigured;
       newEventPanel.hidden = cloudConfigured;
@@ -1111,6 +1195,7 @@
       chooseResultsFolderButton.hidden = cloudConfigured && !canManageTournaments();
       chooseResultsFolderTournamentButton.hidden = cloudConfigured && !canManageTournaments();
       saveResultsButton.hidden = cloudConfigured;
+      selectDashboardTab(activeDashboardTab);
       if (signedInUser) {
         accountIdentity.textContent = signedInUser.email + " · " + signedInRole;
         accountRole.textContent = signedInRole;
@@ -1139,6 +1224,54 @@
       }
       if (!signedInUser) stopTournamentListingsListener();
     }
+
+    function selectDashboardTab(tabName) {
+      if (tabName === "create" && (!signedInUser || !canManageTournaments())) tabName = "current";
+      if (tabName === "users" && (!signedInUser || signedInRole !== "admin")) tabName = "current";
+      activeDashboardTab = tabName;
+      const tabs = [
+        { name: "current", button: currentTournamentsTab, panel: currentTournamentsPanel },
+        { name: "create", button: createTournamentTab, panel: createTournamentPanel },
+        { name: "past", button: pastTournamentsTab, panel: pastTournamentsPanel },
+        { name: "users", button: manageUsersTab, panel: adminUsersPanel }
+      ];
+      tabs.forEach(tab => {
+        const selected = tab.name === tabName;
+        tab.button.setAttribute("aria-selected", String(selected));
+        tab.button.tabIndex = selected ? 0 : -1;
+        tab.panel.hidden = !selected || tab.button.hidden;
+      });
+    }
+
+    function moveDashboardTab(direction) {
+      const tabs = [currentTournamentsTab, createTournamentTab, pastTournamentsTab, manageUsersTab]
+        .filter(tab => !tab.hidden);
+      const currentIndex = tabs.findIndex(tab => tab.getAttribute("aria-selected") === "true");
+      const nextIndex = (currentIndex + direction + tabs.length) % tabs.length;
+      const nextTab = tabs[nextIndex];
+      const tabNames = new Map([
+        [currentTournamentsTab, "current"],
+        [createTournamentTab, "create"],
+        [pastTournamentsTab, "past"],
+        [manageUsersTab, "users"]
+      ]);
+      selectDashboardTab(tabNames.get(nextTab));
+      nextTab.focus();
+    }
+
+    [currentTournamentsTab, createTournamentTab, pastTournamentsTab, manageUsersTab]
+      .forEach((tab, index, tabs) => {
+        tab.addEventListener("click", () => {
+          const names = ["current", "create", "past", "users"];
+          selectDashboardTab(names[index]);
+        });
+        tab.addEventListener("keydown", event => {
+          if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            moveDashboardTab(event.key === "ArrowRight" ? 1 : -1);
+          }
+        });
+      });
 
     function startAdminUsersListener() {
       if (!firestore || adminUsersUnsubscribe) return;
@@ -1260,21 +1393,47 @@
     }
 
     function renderCloudTournamentListings(listings) {
+      renderCurrentTournamentListings(listings.filter(listing =>
+        listing.status === "registration" || listing.status === "active"
+      ));
+      renderPastTournamentListings(listings.filter(listing =>
+        listing.status === "completed" && listing.state
+      ));
+    }
+
+    function createDashboardEmptyState(message) {
+      const emptyState = document.createElement("p");
+      emptyState.className = "dashboard-empty";
+      emptyState.textContent = message;
+      return emptyState;
+    }
+
+    function createTournamentCard(listing) {
+      const card = document.createElement("article");
+      card.className = "cloud-tournament-card";
+      const heading = document.createElement("div");
+      heading.className = "cloud-tournament-heading";
+      const title = document.createElement("h3");
+      title.textContent = listing.name || "Untitled tournament";
+      const status = document.createElement("span");
+      status.className = "cloud-tournament-status";
+      status.textContent = listing.status === "registration" ? "Registration open" : listing.status;
+      heading.append(title, status);
+      card.append(heading);
+      return card;
+    }
+
+    function renderCurrentTournamentListings(listings) {
       cloudTournamentList.replaceChildren();
       if (!listings.length) {
-        listingStatus.textContent = "No online tournaments have been listed yet.";
+        cloudTournamentList.append(createDashboardEmptyState("No current tournaments."));
         return;
       }
-      listingStatus.textContent = "";
       listings.forEach(listing => {
-        const card = document.createElement("article");
-        card.className = "cloud-tournament-card";
-        const title = document.createElement("h3");
-        title.textContent = listing.name || "Untitled tournament";
-        card.append(title);
+        const card = createTournamentCard(listing);
         const details = document.createElement("p");
-        details.textContent = (listing.date || "Date not set") + " · " +
-          (listing.status || "registration") + " · " + listing.registrations.length + " registered";
+        details.textContent = (listing.game || "Other") + " · " + (listing.date || "Date not set") + " · " +
+          listing.registrations.length + " registered";
         card.append(details);
         if (listing.registrations.length) {
           const names = document.createElement("p");
@@ -1305,20 +1464,47 @@
             startTournament({
               name: listing.name,
               date: listing.date,
+              game: listing.game || "Other",
               playerNames: uniqueRegistrationNames(listing.registrations),
               cloudId: listing.id
             });
           });
           card.append(startButton);
         }
-        if (listing.state && (listing.status === "active" || listing.status === "completed")) {
+        if (listing.state && listing.status === "active") {
           const viewButton = document.createElement("button");
           viewButton.type = "button";
-          viewButton.textContent = "View live standings";
-          viewButton.addEventListener("click", () => watchCloudTournament(listing.id));
+          viewButton.textContent = canManageTournaments() ? "Manage tournament" : "View live scores";
+          viewButton.addEventListener("click", () =>
+            watchCloudTournament(listing.id, canManageTournaments())
+          );
           card.append(viewButton);
         }
         cloudTournamentList.append(card);
+      });
+    }
+
+    function renderPastTournamentListings(listings) {
+      pastCloudTournamentList.replaceChildren();
+      if (!listings.length) {
+        pastCloudTournamentList.append(createDashboardEmptyState("No previous results."));
+        return;
+      }
+      listings.forEach(listing => {
+        const card = createTournamentCard(listing);
+        const details = document.createElement("p");
+        const state = listing.state;
+        details.textContent = (listing.game || state.game || "Other") + " · " + (listing.date || "Date not set") + " · " +
+          ((state.players && state.players.length) || 0) + " players · " +
+          ((state.swissRounds && state.swissRounds.length) || 0) + " Swiss rounds · " +
+          ((state.cutRounds && state.cutRounds.length) || 0) + " top-cut rounds";
+        card.append(details);
+        const viewButton = document.createElement("button");
+        viewButton.type = "button";
+        viewButton.textContent = "View standings and scores";
+        viewButton.addEventListener("click", () => watchCloudTournament(listing.id, false));
+        card.append(viewButton);
+        pastCloudTournamentList.append(card);
       });
     }
 
@@ -1348,6 +1534,7 @@
     async function createTournamentListing() {
       const name = document.querySelector("#listing-name").value.trim();
       const date = document.querySelector("#listing-date").value;
+      const game = listingGameInput.value;
       if (!name || !date) {
         listingStatus.textContent = "Enter a tournament name and date.";
         return;
@@ -1360,6 +1547,7 @@
         await firestore.collection("tournaments").add({
           name,
           date,
+          game,
           status: "registration",
           createdBy: signedInUser.uid,
           createdAt: firebase.firestore.FieldValue.serverTimestamp(),
@@ -1367,13 +1555,14 @@
         });
         document.querySelector("#listing-name").value = "";
         listingStatus.textContent = "Tournament listing created.";
+        selectDashboardTab("current");
       } catch (error) {
         console.error("Could not create tournament listing.", error);
         listingStatus.textContent = "Could not create listing: " + error.message;
       }
     }
 
-    async function watchCloudTournament(id) {
+    async function watchCloudTournament(id, allowEditing) {
       if (!firestore || !signedInUser) {
         accountStatus.textContent = "Sign in to view tournament details.";
         return;
@@ -1393,7 +1582,10 @@
           return;
         }
         try {
-          applyCloudTournamentState(data);
+          const canEditThisTournament = Boolean(
+            allowEditing && data.status === "active" && canManageTournaments()
+          );
+          applyCloudTournamentState(data, canEditThisTournament);
           listingStatus.textContent = "";
         } catch (error) {
           console.error("Could not display the online tournament.", error);
@@ -2508,6 +2700,7 @@
         id: tournamentId,
         name: tournamentName,
         date: tournamentDate,
+        game: tournamentGame,
         finalized,
         completedAt: new Date().toISOString(),
         players: players.map(player => ({
@@ -2834,7 +3027,7 @@
       }
     }
 
-    function applyCloudTournamentState(listing) {
+    function applyCloudTournamentState(listing, canEdit) {
       const state = listing.state;
       const restored = restoreTournamentRecord(state, true);
       players = restored.players;
@@ -2844,21 +3037,24 @@
       tournamentId = state.id || cloudTournamentId;
       tournamentName = listing.name || state.name;
       tournamentDate = listing.date || state.date;
+      tournamentGame = listing.game || state.game || "Other";
       currentTournamentRecord = state;
       tournamentSaved = true;
-      viewingSavedTournament = false;
+      viewingSavedTournament = !canEdit;
       activeTournamentName.textContent = tournamentName;
       activeTournamentDate.textContent = "Tournament date: " + tournamentDate;
-      tournamentSaveStatus.textContent = "Live results · " + (listing.status || "active");
+      tournamentSaveStatus.textContent = (canEdit ? "Managing" : "Viewing") + " " +
+        tournamentGame + " · " + (listing.status || "active");
       saveResultsButton.hidden = true;
       backToTournamentsButton.hidden = false;
+      backToTournamentsButton.textContent = "Back to dashboard";
       setupScreen.hidden = true;
       tournament.hidden = false;
       selectIntroTab(false);
-      cutSetup.hidden = !finalized || cutRounds.length > 0 || !canManageTournaments();
+      cutSetup.hidden = !canEdit || !finalized || cutRounds.length > 0;
       cutCard.hidden = !cutRounds.length;
       cutError.textContent = "";
-      selectSwissTab(false);
+      selectSwissTab(listing.status === "completed");
       refreshStandings();
       renderSwissBracket();
       if (cutRounds.length) renderCut();
@@ -2976,7 +3172,8 @@
         cloudTournamentUnsubscribe = null;
       }
       cloudTournamentId = null;
-      selectIntroTab(true);
+      if (cloudConfigured) selectDashboardTab("current");
+      else selectIntroTab(true);
     }
 
     function startTournament(options) {
@@ -3019,6 +3216,7 @@
       cloudTournamentCompleted = false;
       tournamentName = eventName;
       tournamentDate = eventDate;
+      tournamentGame = settings.game || "Other";
       currentTournamentRecord = null;
       tournamentSaved = false;
       tournamentSaving = false;
@@ -3031,6 +3229,7 @@
       saveResultsButton.hidden = true;
       saveResultsButton.textContent = "Save results";
       backToTournamentsButton.hidden = !cloudTournamentId;
+      backToTournamentsButton.textContent = "Back to dashboard";
       players = names.map((name, order) => ({
         id: order,
         name,
