@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "id": "mxkmpfqa-uehe3gdl",
+  "name": "123123",
+  "date": "2026-12-13",
+  "completedAt": "2026-12-12T16:31:53.678Z",
+  "players": [
+    {
+      "id": 0,
+      "name": "1",
+      "order": 0,
+      "wins": 1,
+      "losses": 1,
+      "draws": 0,
+      "matchPoints": 3,
+      "opponentPoints": 3,
+      "opponentStrength": 0.25,
+      "opponents": [
+        5,
+        6
+      ],
+      "hadBye": false
+    },
+    {
+      "id": 1,
+      "name": "2",
+      "order": 1,
+      "wins": 2,
+      "losses": 0,
+      "draws": 0,
+      "matchPoints": 6,
+      "opponentPoints": 3,
+      "opponentStrength": 0.25,
+      "opponents": [
+        6,
+        5
+      ],
+      "hadBye": false
+    },
+    {
+      "id": 2,
+      "name": "3",
+      "order": 2,
+      "wins": 2,
+      "losses": 0,
+      "draws": 0,
+      "matchPoints": 6,
+      "opponentPoints": 3,
+      "opponentStrength": 0.25,
+      "opponents": [
+        7,
+        8
+      ],
+      "hadBye": false
+    },
+    {
+      "id": 3,
+      "name": "4",
+      "order": 3,
+      "wins": 2,
+      "losses": 0,
+      "draws": 0,
+      "matchPoints": 6,
+      "opponentPoints": 0,
+      "opponentStrength": 0,
+      "opponents": [
+        8,
+        9
+      ],
+      "hadBye": false
+    },
+    {
+      "id": 4,
+      "name": "5",
+      "order": 4,
+      "wins": 1,
+      "losses": 1,
+      "draws": 0,
+      "matchPoints": 3,
+      "opponentPoints": 3,
+      "opponentStrength": 0.25,
+      "opponents": [
+        9,
+        7
+      ],
+      "hadBye": false
+    },
+    {
+      "id": 5,
+      "name": "6",
+      "order": 5,
+      "wins": 0,
+      "losses": 2,
+      "draws": 0,
+      "matchPoints": 0,
+      "opponentPoints": 9,
+      "opponentStrength": 0.75,
+      "opponents": [
+        0,
+        1
+      ],
+      "hadBye": false
+    },
+    {
+      "id": 6,
+      "name": "7",
+      "order": 6,
+      "wins": 1,
+      "losses": 1,
+      "draws": 0,
+      "matchPoints": 3,
+      "opponentPoints": 9,
+      "opponentStrength": 0.75,
+      "opponents": [
+        1,
+        0
+      ],
+      "hadBye": false
+    },
+    {
+      "id": 7,
+      "name": "8",
+      "order": 7,
+      "wins": 1,
+      "losses": 1,
+      "draws": 0,
+      "matchPoints": 3,
+      "opponentPoints": 9,
+      "opponentStrength": 0.75,
+      "opponents": [
+        2,
+        4
+      ],
+      "hadBye": false
+    },
+    {
+      "id": 8,
+      "name": "9",
+      "order": 8,
+      "wins": 0,
+      "losses": 2,
+      "draws": 0,
+      "matchPoints": 0,
+      "opponentPoints": 12,
+      "opponentStrength": 1,
+      "opponents": [
+        3,
+        2
+      ],
+      "hadBye": false
+    },
+    {
+      "id": 9,
+      "name": "0",
+      "order": 9,
+      "wins": 0,
+      "losses": 2,
+      "draws": 0,
+      "matchPoints": 0,
+      "opponentPoints": 9,
+      "opponentStrength": 0.75,
+      "opponents": [
+        4,
+        3
+      ],
+      "hadBye": false
+    }
+  ],
+  "cutSeeds": [
+    {
+      "id": 1,
+      "seed": 1
+    },
+    {
+      "id": 2,
+      "seed": 2
+    }
+  ],
+  "swissRounds": [
+    {
+      "number": 1,
+      "matches": [
+        {
+          "player1Id": 0,
+          "player2Id": 5,
+          "result": "player1",
+          "score": {
+            "player1": 2,
+            "player2": 1
+          },
+          "advancingPlayerId": null
+        },
+        {
+          "player1Id": 1,
+          "player2Id": 6,
+          "result": "player1",
+          "score": {
+            "player1": 2,
+            "player2": 1
+          },
+          "advancingPlayerId": null
+        },
+        {
+          "player1Id": 2,
+          "player2Id": 7,
+          "result": "player1",
+          "score": {
+            "player1": 2,
+            "player2": 0
+          },
+          "advancingPlayerId": null
+        },
+        {
+          "player1Id": 3,
+          "player2Id": 8,
+          "result": "player1",
+          "score": {
+            "player1": 2,
+            "player2": 0
+          },
+          "advancingPlayerId": null
+        },
+        {
+          "player1Id": 4,
+          "player2Id": 9,
+          "result": "player1",
+          "score": {
+            "player1": 1,
+            "player2": 0
+          },
+          "advancingPlayerId": null
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "matches": [
+        {
+          "player1Id": 0,
+          "player2Id": 6,
+          "result": "player2",
+          "score": {
+            "player1": 1,
+            "player2": 2
+          },
+          "advancingPlayerId": null
+        },
+        {
+          "player1Id": 1,
+          "player2Id": 5,
+          "result": "player1",
+          "score": {
+            "player1": 2,
+            "player2": 1
+          },
+          "advancingPlayerId": null
+        },
+        {
+          "player1Id": 2,
+          "player2Id": 8,
+          "result": "player1",
+          "score": {
+            "player1": 2,
+            "player2": 1
+          },
+          "advancingPlayerId": null
+        },
+        {
+          "player1Id": 3,
+          "player2Id": 9,
+          "result": "player1",
+          "score": {
+            "player1": 2,
+            "player2": 1
+          },
+          "advancingPlayerId": null
+        },
+        {
+          "player1Id": 4,
+          "player2Id": 7,
+          "result": "player2",
+          "score": {
+            "player1": 1,
+            "player2": 2
+          },
+          "advancingPlayerId": null
+        }
+      ]
+    }
+  ],
+  "cutRounds": [
+    {
+      "number": 1,
+      "matches": [
+        {
+          "player1Id": 1,
+          "player2Id": 2,
+          "result": "player1",
+          "score": {
+            "player1": 1,
+            "player2": 0
+          },
+          "advancingPlayerId": null
+        }
+      ]
+    }
+  ]
+}
